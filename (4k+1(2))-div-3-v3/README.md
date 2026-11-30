@@ -2,9 +2,10 @@
 
 ![Research](https://img.shields.io/badge/Research-Number%20Theory-blue)
 ![Version](https://img.shields.io/badge/Version-V3-orange)
-![Verification](https://img.shields.io/badge/Finite%20Verification-10%5E11-green)
+![Verification](https://img.shields.io/badge/Verification-10%5E11-green)
 ![Cycles](https://img.shields.io/badge/Observed%20Cycles-2-purple)
-![Inverse Basin](https://img.shields.io/badge/Basin%20Exponent-0.383-blue)
+![Inverse](https://img.shields.io/badge/Inverse%20Trees-Certified-blue)
+![Basin](https://img.shields.io/badge/Basin%20Exponent-0.383-green)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24200922.svg)](https://doi.org/10.5281/zenodo.24200922)
 
 ## 1. Research Overview
@@ -27,36 +28,52 @@ The historical exhaustive computation covers every admissible starting integer u
 
 Let
 
-$$D=\{n\in\mathbb Z_{>0}:3\nmid n\}.$$
+```math
+D=\left\{n\in\mathbb Z_{>0}:3\nmid n\right\}.
+```
 
 Define the pre-reduction map
 
-$$G(n)=\left\lfloor\frac{4n+2}{3}\right\rfloor.$$
+```math
+G(n)=\left\lfloor\frac{4n+2}{3}\right\rfloor.
+```
 
 Equivalently,
 
-$$G(3p+1)=4p+2,$$
+```math
+G(3p+1)=4p+2,
+```
 
-$$G(3p+2)=4p+3.$$
+```math
+G(3p+2)=4p+3.
+```
 
 The completely compressed map is
 
-$$T(n)=\frac{G(n)}{3^{v_3(G(n))}}.$$
+```math
+T(n)=\frac{G(n)}{3^{v_3(G(n))}}.
+```
 
 An equivalent affine representation is
 
-$$T(n)=\frac{4n+c(n)}{3^{b(n)}},$$
+```math
+T(n)=\frac{4n+c(n)}{3^{b(n)}},
+```
 
 where
 
-$$c(n)=\begin{cases}
+```math
+c(n)=\begin{cases}
 2,&n\equiv1\pmod3,\\
 1,&n\equiv2\pmod3,
-\end{cases}$$
+\end{cases}
+```
 
 and
 
-$$b(n)=v_3(4n+c(n)).$$
+```math
+b(n)=v_3(4n+c(n)).
+```
 
 The exponent b includes the mandatory first division by 3.
 
@@ -64,15 +81,21 @@ The exponent b includes the mandatory first division by 3.
 
 ### Cycle C₁ — Period 2
 
-$$1\longrightarrow2\longrightarrow1.$$
+```math
+1\longrightarrow2\longrightarrow1.
+```
 
 ### Cycle C₇ — Period 7
 
-$$7\longrightarrow10\longrightarrow14\longrightarrow19\longrightarrow26\longrightarrow35\longrightarrow47\longrightarrow7.$$
+```math
+7\longrightarrow10\longrightarrow14\longrightarrow19\longrightarrow26\longrightarrow35\longrightarrow47\longrightarrow7.
+```
 
 The final transition of the seven-cycle follows from
 
-$$G(47)=63=3^2\cdot7.$$
+```math
+G(47)=63=3^2\cdot7.
+```
 
 These two cycles are verified exactly. Their existence does not by itself establish that no other positive cycles exist.
 
@@ -100,11 +123,15 @@ These two cycles are verified exactly. Their existence does not by itself establ
 
 The archived computation covers
 
-$$1\leq n\leq10^{11},\qquad 3\nmid n.$$
+```math
+1\leq n\leq10^{11},\qquad3\nmid n.
+```
 
 The total number of admissible starting values is
 
-$$66,666,666,667.$$
+```math
+66{,}666{,}666{,}667.
+```
 
 ### Computational Results
 
@@ -137,25 +164,39 @@ These results are finite computational evidence, not a proof of universal conver
 
 Let
 
-$$x_0=n,\qquad x_{j+1}=T(x_j),$$
+```math
+x_0=n,\qquad x_{j+1}=T(x_j),
+```
 
 and define
 
-$$B_j=\sum_{i=0}^{j-1}b(x_i).$$
+```math
+B_j=\sum_{i=0}^{j-1}b(x_i).
+```
 
 The manuscript establishes
 
-$$\boxed{3^{B_j}x_j=4^jn+C_j},$$
+```math
+3^{B_j}x_j=4^jn+C_j,
+```
 
 where
 
-$$C_0=0,$$
+```math
+C_0=0,
+```
 
-$$C_{j+1}=4C_j+c(x_j)3^{B_j}.$$
+```math
+C_{j+1}=4C_j+c(x_j)3^{B_j}.
+```
 
 Consequently, the exact descent criterion is
 
-$$x_j<n\iff(3^{B_j}-4^j)n>C_j.$$
+```math
+x_j\lt n
+\quad\Longleftrightarrow\quad
+(3^{B_j}-4^j)n>C_j.
+```
 
 This identity separates the multiplicative valuation mechanism from the accumulated positive affine corrections.
 
@@ -163,41 +204,59 @@ This identity separates the multiplicative valuation mechanism from the accumula
 
 Under normalized Haar measure on the 3-adic units, the mandatory-inclusive valuation symbols satisfy
 
-$$\Pr(b=k)=\frac{2}{3^k},\qquad k\geq1.$$
+```math
+\Pr(b=k)=\frac{2}{3^k},\qquad k\geq1.
+```
 
 Their moments are
 
-$$\mathbb E[b]=\frac32,$$
+```math
+\mathbb E[b]=\frac32,
+```
 
-$$\mathbb E[b^2]=3,$$
+```math
+\mathbb E[b^2]=3,
+```
 
-$$\operatorname{Var}(b)=\frac34.$$
+```math
+\mathrm{Var}(b)=\frac34.
+```
 
 For the extra valuation
 
-$$a=b-1,$$
+```math
+a=b-1,
+```
 
 the corresponding distribution is
 
-$$\Pr(a=k)=\frac{2}{3^{k+1}},\qquad k\geq0.$$
+```math
+\Pr(a=k)=\frac{2}{3^{k+1}},\qquad k\geq0.
+```
 
 The manuscript establishes exact limiting arithmetic averages over admissible initial integers.
 
 The logarithmic drift is
 
-$$\delta=\log4-\frac32\log3\approx-0.2616240719.$$
+```math
+\mu=\log4-\frac32\log3\approx-0.2616240719.
+```
 
 The associated geometric mean factor is
 
-$$e^\delta=\frac{4}{3\sqrt3}\approx0.7698.$$
+```math
+e^\mu=\frac{4}{3\sqrt3}\approx0.7698.
+```
 
 The negative drift supports a contraction mechanism but does not establish convergence along every deterministic trajectory.
 
 ## 8. Density-One First Descent
 
-The exact Haar symbolic law and finite-horizon density analysis establish that
+The exact Haar symbolic law and finite-horizon density analysis establish that the set
 
-$$\{n\in D:\exists j\geq1,\ T^j(n)<n\}$$
+```math
+\left\{n\in D:\exists j\geq1,\quad T^j(n)\lt n\right\}
+```
 
 has relative natural density one in D.
 
@@ -209,11 +268,15 @@ This is a density-one first-descent theorem, not a universal first-descent theor
 
 For a periodic orbit of length ℓ, the iteration identity yields
 
-$$(3^{B_\ell}-4^\ell)n=C_\ell>0.$$
+```math
+(3^{B_\ell}-4^\ell)n=C_\ell>0.
+```
 
 In particular,
 
-$$\frac{B_\ell}{\ell}>\log_3 4.$$
+```math
+\frac{B_\ell}{\ell}>\log_3 4.
+```
 
 The manuscript develops exact cycle reconstruction and finite-period exclusion methods based on integer arithmetic, valuation constraints, and residue consistency.
 
@@ -223,25 +286,35 @@ The two known cycles are treated separately from the unresolved question of whet
 
 Define
 
-$$S=\{n\in\mathbb Z_{>0}:3\nmid n,\ 4\nmid n\}.$$
+```math
+S=\left\{n\in\mathbb Z_{>0}:3\nmid n,\quad4\nmid n\right\}.
+```
 
 The exact image of the map is
 
-$$\boxed{T(D)=S}.$$
+```math
+T(D)=S.
+```
 
 Moreover,
 
-$$T(S)\subseteq S.$$
+```math
+T(S)\subseteq S.
+```
 
 Thus no multiple of four can belong to a periodic orbit.
 
 The relative natural density of S in D is
 
-$$d_D(S)=\frac34.$$
+```math
+d_D(S)=\frac34.
+```
 
 The inverse-fiber analysis classifies all direct predecessors through the affine equation
 
-$$n=\frac{3^bm-c}{4}.$$
+```math
+n=\frac{3^bm-c}{4}.
+```
 
 The manuscript establishes infinite inverse fibers for admissible target states in S, together with logarithmic counting laws and refined congruence restrictions.
 
@@ -249,7 +322,11 @@ The manuscript establishes infinite inverse fibers for admissible target states 
 
 For a fixed target state y in S, define
 
-$$B_y(X)=\#\{n\in S:n\leq X,\ \exists j\geq0,\ T^j(n)=y\}.$$
+```math
+B_y(X)=\left|\left\{n\in S:n\leq X,\quad\exists j\geq0,\quad T^j(n)=y\right\}\right|.
+```
+
+The outer vertical bars denote the cardinality of the finite set.
 
 The weighted inverse-tree method constructs positive periodic weights satisfying certified inequalities over admissible inverse branches.
 
@@ -263,11 +340,15 @@ The strongest positive certificate presented in this edition uses
 
 The resulting quantitative theorem establishes
 
-$$\boxed{B_y(X)\gg_y X^{383/1000}}.$$
+```math
+B_y(X)\gg_y X^{383/1000}.
+```
 
 Equivalently,
 
-$$B_y(X)\gg_y X^{0.383}.$$
+```math
+B_y(X)\gg_y X^{0.383}.
+```
 
 This lower bound concerns the growth of inverse basins of fixed admissible target states.
 
@@ -291,11 +372,15 @@ The strongest verified infinite-branch obstruction uses
 
 The resulting obstruction excludes positive weights depending only on the residue modulo 4096 for
 
-$$\beta\geq0.38973.$$
+```math
+\beta\geq0.38973.
+```
 
 Together with the positive certificate, this gives
 
-$$\boxed{0.383\leq\beta_{\mathrm{crit}}(4096,\infty)<0.38973}.$$
+```math
+0.383\leq\beta_{\mathrm{crit}}(4096,\infty)\lt0.38973.
+```
 
 This interval concerns the specified periodic-weight certification method.
 
@@ -327,11 +412,15 @@ Historical large-scale computations are retained as previously reported and were
 
 The computational and theoretical results motivate the conjecture that every positive integer, after the appropriate 3-adic normalization, eventually enters one of the two cycles
 
-$$C_1=(1,2),$$
+```math
+C_1=(1,2),
+```
 
 or
 
-$$C_7=(7,10,14,19,26,35,47).$$
+```math
+C_7=(7,10,14,19,26,35,47).
+```
 
 The conjecture remains open.
 
