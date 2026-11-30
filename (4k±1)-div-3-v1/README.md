@@ -1,4 +1,4 @@
-# A Ternary (4k±1)/3 Collatz-Type Map — Version 1
+# A Ternary (4k ± 1)/3 Collatz-Type Map — Version 1
 
 ![Research](https://img.shields.io/badge/Research-Number%20Theory-blue)
 ![Version](https://img.shields.io/badge/Version-v1-orange)
