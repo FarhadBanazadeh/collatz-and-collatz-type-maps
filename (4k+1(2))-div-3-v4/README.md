@@ -58,7 +58,7 @@ The offset rule is essential to the arithmetic and symbolic structure developed 
 
 ## 3. Previously Observed Cycles
 
-The two cycles established in the preceding studies are
+The two cycles established in the preceding studies are:
 
 ### Cycle C₁ — Period 2
 
@@ -68,7 +68,7 @@ $$1\longrightarrow2\longrightarrow1.$$
 
 $$7\longrightarrow10\longrightarrow14\longrightarrow19\longrightarrow26\longrightarrow35\longrightarrow47\longrightarrow7.$$
 
-These cycles are inherited from the author's earlier research and are not presented as new discoveries in V4.
+These cycles were documented in the author's earlier research and are not presented as new discoveries in V4.
 
 The existence or absence of additional positive-integer cycles remains an open global question.
 
@@ -135,15 +135,15 @@ $$t\in\{1,2\}.$$
 
 The absolute natural density is
 
-$$\boxed{\operatorname{dens}(C_D(w))=\frac{2}{3^{B+1}}}.$$
+$$\boxed{\mathrm{dens}(C_D(w))=\frac{2}{3^{B+1}}}.$$
 
 The relative natural density within D is
 
-$$\boxed{\operatorname{dens}_D(C_D(w))=3^{-B}}.$$
+$$\boxed{\mathrm{dens}_D(C_D(w))=3^{-B}}.$$
 
 Equivalently,
 
-$$\operatorname{dens}_D(C_D(w))=\prod_{j=0}^{m-1}3^{-b_j}.$$
+$$\mathrm{dens}_D(C_D(w))=\prod_{j=0}^{m-1}3^{-b_j}.$$
 
 For a prescribed valuation word without specified offsets, the relative density becomes
 
@@ -251,7 +251,7 @@ $$\mathbb E[b]=\frac32,$$
 
 $$\mathbb E[b^2]=3,$$
 
-$$\operatorname{Var}(b)=\frac34.$$
+$$\mathrm{Var}(b)=\frac34.$$
 
 The one-step valuation distribution and its moments already appear in the preceding research.
 
@@ -275,7 +275,7 @@ This establishes an exact connection between arithmetic cylinders and finite-com
 
 Let
 
-$$M=\max_{0\leq j<m}b_j.$$
+$$M=\max_{0\leq j\leq m-1}b_j.$$
 
 Conditional on total valuation B, the exact distribution is
 
@@ -309,7 +309,11 @@ $$h_{m,q}(r)=\frac1q\sum_{k=0}^{q-1}\omega^{-kr}A_k^m.$$
 
 For
 
-$$\lambda_q=\max_{1\leq k<q}|A_k|<1,$$
+$$\lambda_q=\max_{1\leq k\leq q-1}|A_k|,$$
+
+where the constant satisfies
+
+$$\lambda_q\lt1,$$
 
 the deviation from uniformity satisfies
 
@@ -346,12 +350,12 @@ is a martingale under the conditional bridge law.
 
 For distinct valuation positions,
 
-$$\operatorname{Cov}(b_i,b_j\mid S_t=N)
+$$\mathrm{Cov}(b_i,b_j\mid S_t=N)
 =-\frac{N(N-t)}{t^2(t+1)}.$$
 
 The conditional variance is
 
-$$\operatorname{Var}(b_i\mid S_t=N)
+$$\mathrm{Var}(b_i\mid S_t=N)
 =\frac{N(N-t)(t-1)}{t^2(t+1)}.$$
 
 These identities describe finite conditional arithmetic statistics rather than an assumed stochastic evolution of individual integer trajectories.
@@ -513,6 +517,10 @@ The initial residue classes satisfy
 $$n\equiv16^{-1}(27t-11)\pmod{81},$$
 
 where t is either 1 or 2.
+
+Explicitly, these classes are
+
+$$n\equiv1,28\pmod{81}.$$
 
 The combined absolute natural density is
 
