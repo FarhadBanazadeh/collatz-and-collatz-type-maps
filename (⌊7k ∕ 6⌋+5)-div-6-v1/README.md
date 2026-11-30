@@ -1429,31 +1429,38 @@ The manuscript does not establish:
 
 The exact analytical results, finite computational evidence, probabilistic interpretation, and global conjecture must remain distinct.
 
-## 44. Repository Materials
+## 44. Research Materials and Computational Archive
 
-This directory is dedicated to Version V1 of the reduced floor-7/6 Collatz-type research program.
+The Version 1 research materials are preserved through GitHub and the original Zenodo publication.
 
-The intended archival materials are:
+### Research Manuscript and LaTeX Source
 
-- Original research manuscript in PDF format.
-- Original Zenodo source and computational archive.
+The following materials are maintained in this research directory:
+
+- Original Version 1 research manuscript (PDF).
 - Revised LaTeX source.
-- Computational engine source.
-- Run-management and finalization programs.
-- Supporting record-processing modules.
-- Aggregate computational results.
-- Historical record data.
-- Compressed record-orbit archive.
-- Computational configuration and integrity manifests.
-- Research documentation.
+- Comprehensive mathematical and computational documentation (README.md).
 
-The manuscript identifies source, aggregate, final aggregate, record history, configuration, and manifest materials as the basis of its computational reporting.
+### Original Zenodo Computational Archive
 
-The final computational pack is described as a separately assembled archive.
+The original computational ZIP archive associated with Version 1 is distributed as a GitHub Release asset because its size exceeds the standard browser-based repository upload limit.
 
-The exact contents of the accompanying ZIP should be checked against the actual archived files.
+**[Download the Original Computational Archive (ZIP)](https://github.com/FarhadBanazadeh/collatz-and-collatz-type-maps/releases/download/floor-7k-6-plus-5-div-6-v1/Farhad_Banazadeh_Zenodo24550398_Reduced_Floor_7k_over_6_plus_5_over_6_Collatz_Type_up_to_1e10_Computational_Pack.zip)**
 
-The Zenodo record identified by the manuscript is the intended authoritative publication reference for this edition.
+**[GitHub Release — Version 1](https://github.com/FarhadBanazadeh/collatz-and-collatz-type-maps/releases/tag/floor-7k-6-plus-5-div-6-v1)**
+
+### Original Archival Publication
+
+- Publication platform: Zenodo
+- Version: V1
+- Publication date: November 26, 2026
+- DOI: 10.5281/zenodo.24550398
+
+**[Original Zenodo Publication](https://doi.org/10.5281/zenodo.24550398)**
+
+The Zenodo DOI remains the canonical archival reference for this research version.
+
+The GitHub Release provides an additional distribution channel for the original computational archive, supporting research accessibility, long-term preservation, and computational reproducibility.
 
 ## 45. Publication and Citation
 
