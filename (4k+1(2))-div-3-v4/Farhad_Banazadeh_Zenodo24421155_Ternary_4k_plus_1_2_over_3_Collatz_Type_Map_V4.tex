@@ -1,0 +1,1205 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype,hyperref,tikz,graphicx,lmodern,xcolor}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+ pdftitle={Arithmetic Cylinders, Bernoulli Coding, and Finite-Word Statistics for the Ternary (4k+1(2))/3 Collatz-Type Map},
+ pdfauthor={Farhad Banazadeh},
+ pdfsubject={Version 4 (V4); ternary Collatz-type map; 3-adic Bernoulli coding},
+ pdfkeywords={Collatz-type map, 3-adic dynamics, Bernoulli coding, finite-word statistics},
+ pdfcreator={Farhad Banazadeh; 21 November 2026; Zenodo 10.5281/zenodo.24421155}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\U}{\Z_3^\times}
+\newcommand{\muU}{\mu_{\!U}}
+\newcommand{\dd}{\operatorname{dens}}
+\newcommand{\PH}{\mathbb P_{\mathrm H}}
+\newcommand{\EH}{\mathbb E_{\mathrm H}}
+\title{Arithmetic Cylinders, Bernoulli Coding, and Finite-Word Statistics for the Ternary $\boldsymbol{(4k+1(2))/3}$ Collatz-Type Map}
+\author{Farhad Banazadeh\\\small \texttt{fn.bana@hotmail.com}\\\small ORCID: 0009-0004-7023-0298}
+\date{21 November 2026}
+\newcommand{\zenodosidebar}{%
+\begin{tikzpicture}[remember picture,overlay]
+  % Sidebar typography, color, coordinates and spacing follow the supplied V3 PDF.
+  % The three annotations below have deliberately generous, nonoverlapping hit areas.
+  \node[rotate=90,anchor=south west,inner sep=0pt,text=blue] at ([xshift=18.2pt,yshift=-608pt]current page.north west)
+    {{\fontfamily{lmr}\fontsize{7.5}{9}\selectfont 10.5281/zenodo.24421155}};
+  \node[rotate=90,anchor=south west,inner sep=0pt,text=black] at ([xshift=18.2pt,yshift=-513pt]current page.north west)
+    {{\fontfamily{lmr}\fontsize{7.5}{9}\selectfont V4 [NT] 21 Nov 2026}};
+  \node[rotate=90,anchor=south west,inner sep=0pt,text={rgb,255:red,0;green,140;blue,0}] at ([xshift=18.2pt,yshift=-434pt]current page.north west)
+    {{\fontfamily{lmr}\fontsize{7.5}{9}\selectfont ORCID / GITHUB}};
+  % Broad click areas: DOI, ORCID and GITHUB; no overlaps.
+  \node[anchor=north west,inner sep=0pt] at ([xshift=6pt,yshift=-515pt]current page.north west)
+    {\href{https://doi.org/10.5281/zenodo.24421155}{\phantom{\rule{21pt}{94pt}}}};
+  \node[anchor=north west,inner sep=0pt] at ([xshift=6pt,yshift=-401pt]current page.north west)
+    {\href{https://orcid.org/0009-0004-7023-0298}{\phantom{\rule{21pt}{38pt}}}};
+  \node[anchor=north west,inner sep=0pt] at ([xshift=6pt,yshift=-354pt]current page.north west)
+    {\href{https://github.com/FarhadBanazadeh/sequence-computations}{\phantom{\rule{21pt}{43pt}}}};
+\end{tikzpicture}%
+}
+\AddToHook{shipout/foreground}{\zenodosidebar}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the accelerated map $T(n)=(4n+d(n))/3^{v_3(4n+d(n))}$ on positive integers prime to $3$, where $d(n)=2$ for $n\equiv1\pmod3$ and $d(n)=1$ for $n\equiv2\pmod3$. Exact affine formulas describe every prescribed finite itinerary, its congruence classes, and its natural density. We also establish a measurable coding of the corresponding map on the $3$-adic units by a countable-alphabet one-sided Bernoulli shift, with entropy $(3/2)\log3$. Consequences include exact conditional composition laws, maximum-valuation distributions, and joint formulas for runs of high valuations in the $3$-adic model. A mixed $2$-adic/$3$-adic congruence theorem gives explicit finite-word successor fibers. These are finite-word arithmetic and $3$-adic measure results; they do not establish global convergence or probabilistic behavior of individual positive-integer trajectories. Priority relative to the full literature remains to be determined.
+\end{abstract}
+\section{The map and the scope of the results}
+Throughout, the combinatorial convention $\binom{u}{v}=0$ is used whenever $u<0$, $v<0$, or $v>u$ for integer indices. In particular, all inclusion--exclusion formulas below are interpreted with this convention, including their boundary cases.\par
+Put $D=\{n\in\N:3\nmid n\}$ and
+\begin{equation}\label{eq:map}
+d(n)=\begin{cases}2,&n\equiv1\pmod3,\\1,&n\equiv2\pmod3,\end{cases}\qquad
+b(n)=v_3(4n+d(n)),\qquad T(n)=\frac{4n+d(n)}{3^{b(n)}}.
+\end{equation}
+Because $4n+d(n)\equiv0\pmod3$, we have $b(n)\geq1$. The quotient is a positive integer prime to $3$, so $T:D\to D$ is well defined. The offset rule in \eqref{eq:map} is essential: replacing it by another ternary rule changes the map and invalidates the claims below.
+
+For $E\subseteq\N$, its natural density is $\dd(E)=\lim_{X\to\infty}X^{-1}\#(E\cap[1,X])$, when the limit exists. Relative density in $D$ is $\dd_D(E)=\dd(E)/(2/3)$ for $E\subseteq D$. Integer-density claims requiring no additional tightness hypothesis concern \emph{fixed finite itineraries} or finite unions thereof. In particular, the $3$-adic Bernoulli model is not identified with the empirical statistics of an arbitrary positive-integer orbit.
+
+\section{Exact arithmetic itineraries}
+Let $\mathcal A=\{(d,b):d\in\{1,2\},\ b\in\N\}$. For a word $w=((d_0,b_0),\ldots,(d_{m-1},b_{m-1}))$ put
+\begin{equation}\label{eq:BC}
+B_j=\sum_{i<j}b_i,\quad B=B_m,\quad C_w=\sum_{j=0}^{m-1}4^{m-1-j}3^{B_j}d_j.
+\end{equation}
+Let $\mathcal C_D(w)$ be the set of $n\in D$ whose first $m$ offset--valuation symbols equal $w$.
+
+\begin{lemma}[Affine iterate identity]\label{lem:affine}
+For every $n\in\mathcal C_D(w)$,
+\begin{equation}\label{eq:affine}
+3^B T^m(n)=4^m n+C_w.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The step equation is $3^{b_j}n_{j+1}=4n_j+d_j$. Substitution and induction give \eqref{eq:affine}, with the coefficient of $d_j$ equal to $4^{m-1-j}3^{B_j}$.
+\end{proof}
+
+\begin{theorem}[Exact finite cylinders]\label{thm:cyl}
+For every word $w\in\mathcal A^m$, $\mathcal C_D(w)$ consists of exactly two residue classes modulo $3^{B+1}$. For each $t\in\{1,2\}$ the corresponding class is
+\begin{equation}\label{eq:residue}
+n\equiv 4^{-m}(3^B t-C_w)\pmod{3^{B+1}}.
+\end{equation}
+Consequently
+\begin{equation}\label{eq:dens}
+\dd(\mathcal C_D(w))=\frac{2}{3^{B+1}},\qquad
+\dd_D(\mathcal C_D(w))=3^{-B}=\prod_{j=0}^{m-1}3^{-b_j}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+On the $3$-adic units define the inverse branch $F_{d,b}(y)=(3^b y-d)/4$. It belongs to $\Z_3^\times$, has offset $d$, and satisfies $v_3(4F_{d,b}(y)+d)=b$ whenever $y$ is a unit. Thus the composite $F_w=F_{d_0,b_0}\circ\cdots\circ F_{d_{m-1},b_{m-1}}$ maps $\U$ bijectively onto the exact $3$-adic word cylinder. By \eqref{eq:affine}, its value is $(3^B y-C_w)/4^m$. The two possible terminal unit residues $y\bmod3$ give precisely the two classes \eqref{eq:residue}; they are distinct because $3^B$ is not divisible by $3^{B+1}$. Membership is determined by $n\bmod3^{B+1}$, so the same two classes characterize positive integer starts. Every class has natural density $3^{-(B+1)}$, proving \eqref{eq:dens}.
+\end{proof}
+
+\begin{corollary}[Valuation words and offset words]\label{cor:words}
+For any $b_0,\ldots,b_{m-1}\geq1$,
+\begin{equation}
+\dd_D\{n:(b(T^j n))_{j<m}=(b_j)_{j<m}\}=\prod_{j<m}\frac{2}{3^{b_j}}.
+\end{equation}
+Conditional on that valuation word, the $2^m$ offset words have equal relative density $2^{-m}$.
+\end{corollary}
+\begin{proof}
+The offset cylinders are disjoint, and each has relative density $3^{-B}$. Sum over $2^m$ choices.
+\end{proof}
+
+\begin{theorem}[Terminal $3$-adic precision]\label{thm:terminal}
+Fix a word $w$ and $s\geq1$. For every unit residue $t\bmod3^s$, the simultaneous conditions that $n$ realizes $w$ and $T^m(n)\equiv t\pmod{3^s}$ select exactly one class modulo $3^{B+s}$, namely
+\begin{equation}\label{eq:terminal}
+n\equiv4^{-m}(3^B t-C_w)\pmod{3^{B+s}}.
+\end{equation}
+Its absolute natural density is $3^{-(B+s)}$.
+\end{theorem}
+\begin{proof}
+The affine inverse $F_w$ takes the prescribed terminal unit ball bijectively onto the indicated initial residue class. The coefficient $4^{-m}$ is a unit modulo $3^{B+s}$, and the inverse branches enforce every intermediate exact valuation. Counting one arithmetic progression gives the density.
+\end{proof}
+
+\section{Mixed-modulus terminal constraints}
+The exact affine formula also controls a terminal residue modulo a power of $2$. The result is a local congruence theorem; it does not impose orbit closure.
+\begin{theorem}[Mixed-modulus fiber criterion]\label{thm:mixed}
+Fix $w\in\mathcal A^m$, $k\geq1$, $s\geq1$, a unit residue $t\bmod3^s$, and $r\bmod2^k$. Put $g=2^{\min(2m,k)}$. There exists an initial integer $n>0$ realizing $w$ and satisfying
+$T^m(n)\equiv t\pmod{3^s}$ and $T^m(n)\equiv r\pmod{2^k}$ if and only if
+\begin{equation}\label{eq:mixed}
+3^B r\equiv C_w\pmod g.
+\end{equation}
+If compatible, there are exactly $g$ initial residue classes modulo $2^k3^{B+s}$, of total absolute density $g/(2^k3^{B+s})$; otherwise the set is empty.
+\end{theorem}
+\begin{proof}
+The terminal $3$-adic condition is the unique initial class \eqref{eq:terminal}. Modulo $2^k$, the affine relation \eqref{eq:affine} is equivalent to $4^m n\equiv3^B r-C_w\pmod{2^k}$. This linear congruence is solvable precisely when $\gcd(4^m,2^k)=g$ divides the right side, and then has $g$ solutions modulo $2^k$. The Chinese remainder theorem pairs each with the unique $3$-adic class. The positive representatives realize the prescribed word by Theorem~\ref{thm:terminal}, so the congruence is sufficient as well as necessary.
+\end{proof}
+
+\section{\texorpdfstring{The $3$-adic dynamical system}{The 3-adic dynamical system}}
+The natural setting for an infinite itinerary is $\U=\Z_3^\times$, endowed with normalized additive Haar measure $\muU$, so $\muU(\U)=1$. At the two roots $-d/4$ of the numerators the valuation is infinite. Let $E$ consist of these roots and all their finite inverse-branch preimages. It is countable and $\muU(E)=0$. Define $T$ by \eqref{eq:map} on $\U\setminus E$.
+
+\begin{lemma}[Branch partition and measure]\label{lem:branches}
+For every $(d,b)\in\mathcal A$, $F_{d,b}(\U)$ is exactly the set of units with symbol $(d,b)$, and
+\begin{equation}
+\muU(F_{d,b}(\U))=3^{-b}.
+\end{equation}
+These sets are pairwise disjoint and their union is $\U$ minus the two exceptional roots. For a word $w$, $\muU(F_w(\U))=3^{-B}$.
+\end{lemma}
+\begin{proof}
+The inverse formula proves the branch identification. The image of $\U$ under $y\mapsto(3^b y-d)/4$ is a union of two balls modulo $3^{b+1}$, each of normalized $\U$-measure $3^{-b}/2$, giving total $3^{-b}$. Composition multiplies the $3$-adic contraction ratios, yielding two balls modulo $3^{B+1}$ and measure $3^{-B}$. Every unit except the exceptional roots has one finite valuation and hence lies in one branch.
+\end{proof}
+
+\begin{theorem}[Measurable one-sided Bernoulli coding]\label{thm:bernoulli}
+Give $\mathcal A$ the probability mass function $p(d,b)=3^{-b}$, and equip $\mathcal A^{\N_0}$ with the product measure $\nu=p^{\otimes\N_0}$ and left shift $\sigma$. The itinerary map
+\begin{equation}
+\Phi(x)=\bigl((d(T^j x),b(T^j x))\bigr)_{j\geq0}
+\end{equation}
+is a measure-theoretic isomorphism, modulo null sets, from $(\U,\muU,T)$ to $(\mathcal A^{\N_0},\nu,\sigma)$. In particular, $T$ preserves $\muU$, is strongly mixing (indeed mixing of all finite orders), and has Kolmogorov--Sinai entropy
+\begin{equation}\label{eq:entropy}
+h_{\muU}(T)=\frac32\log3.
+\end{equation}
+\end{theorem}
+\begin{proof}
+For each infinite word $\omega$, the sets $F_{\omega|m}(\U)$ are nested, nonempty, compact, and of diameter at most $3^{-B_m}$, which tends to zero because $B_m\geq m$. Their intersection is a singleton $x(\omega)\in\U$. By the exact branch identities, the successive symbols of this point are precisely $\omega$, so it never reaches an exceptional root. Conversely, a regular unit lies in every cylinder specified by its itinerary; the shrinking-intersection property proves injectivity. The inverse $\omega\mapsto x(\omega)$ is measurable as the limit of finite-prefix inverse-branch maps applied to any fixed unit. The coding map is measurable because its finite-coordinate preimages are clopen cylinders.
+
+By Lemma~\ref{lem:branches}, $\muU(\Phi^{-1}[w])=3^{-B}=\prod_{j<m}p(d_j,b_j)=\nu([w])$. Cylinder sets generate the product sigma algebra, hence $\Phi_*\muU=\nu$. The intertwining relation $\Phi\circ T=\sigma\circ\Phi$ holds on the invariant regular set. Independence of disjoint coordinate blocks gives mixing of all finite orders for cylinder events; approximation in measure extends it to arbitrary measurable events. Finally, the entropy of a countable-alphabet Bernoulli shift with finite Shannon entropy is $-\sum p\log p$. Thus
+\[
+h_{\muU}(T)=2\sum_{b\geq1}3^{-b}b\log3=2\cdot\frac34\log3=\frac32\log3.
+\]
+\end{proof}
+
+\begin{remark}[The distinction between measures]
+The Bernoulli theorem concerns normalized Haar measure on $\Z_3^\times$. Theorem~\ref{thm:cyl} independently gives the same finite-cylinder weights as natural densities of positive integer starts. Neither statement alone implies that an arbitrary integer orbit has limiting Bernoulli frequencies, or that every orbit reaches a known cycle. In particular, the two exceptional roots are $3$-adic points, not positive integer counterexamples.
+\end{remark}
+
+\section{Conditional valuation compositions}
+The finite-cylinder formula yields exact statistics without any infinite-orbit hypothesis.
+\begin{theorem}[Uniform compositions at fixed total valuation]\label{thm:composition}
+Fix $m\geq1$ and $B\geq m$. Conditional, in relative natural density on $D$, on $\sum_{j<m}b(T^j n)=B$, every positive ordered composition $(b_0,\ldots,b_{m-1})$ of $B$ has probability
+\begin{equation}\label{eq:uniform}
+\binom{B-1}{m-1}^{-1}.
+\end{equation}
+The conditioning event itself has relative density $\binom{B-1}{m-1}2^m3^{-B}$.
+\end{theorem}
+\begin{proof}
+There are $\binom{B-1}{m-1}$ positive ordered compositions. By Corollary~\ref{cor:words}, each has the same relative density $2^m3^{-B}$. These are finitely many disjoint residue-cylinder events.
+\end{proof}
+
+Define $M=\max_{j<m}b(T^j n)$, and use the convention $\binom ak=0$ for $a<k$ or $a<0$, with $\binom00=1$.
+\begin{corollary}[Maximum valuation and a tail bound]\label{cor:max}
+For $H\geq1$,
+\begin{equation}\label{eq:max}
+\Pr_D(M\leq H\mid \textstyle\sum b_j=B)=
+\frac{\displaystyle\sum_{i=0}^m(-1)^i\binom mi\binom{B-iH-1}{m-1}}{\binom{B-1}{m-1}}.
+\end{equation}
+Moreover,
+\begin{equation}\label{eq:tail}
+\Pr_D(M>H\mid \textstyle\sum b_j=B)\leq
+\min\!\left\{1,\frac{m\binom{B-H-1}{m-1}}{\binom{B-1}{m-1}}\right\}.
+\end{equation}
+The support of $M$ is $\lceil B/m\rceil\leq M\leq B-m+1$.
+\end{corollary}
+\begin{proof}
+Write $x_j=b_j-1\geq0$, with $\sum x_j=B-m$. Requiring $b_j\leq H$ means $x_j\leq H-1$. Inclusion--exclusion over coordinates with $x_j\geq H$ gives the numerator of \eqref{eq:max}. For a fixed coordinate, $b_j>H$ leaves $\binom{B-H-1}{m-1}$ compositions after subtracting $H$ from that part. The union bound gives \eqref{eq:tail}. The support endpoints follow from the sum constraint.
+\end{proof}
+
+
+\section{Modular laws for cumulative valuations}
+For $m\geq0$ let $S_m(n)=\sum_{j<m}b(T^j n)$, with $S_0=0$. The following unbounded-valuation events are evaluated under normalized $3$-adic Haar measure. A corresponding natural-density assertion for positive integers would require an additional uniform-tail argument.
+\begin{theorem}[Exact residue law and Fourier decay]\label{thm:modsum}
+Fix $q\geq2$ and $r\in\Z/q\Z$. The normalized Haar probability
+\[
+ h_{m,q}(r)=\muU\{x\in\U:S_m(x)\equiv r\pmod q\}
+\]
+is well defined. Put $h_{0,q}(r)=\mathbf1_{\{r=0\}}$ and
+\[
+ a_0=\frac{2}{3^q-1},\qquad a_j=\frac{2\cdot3^{q-j}}{3^q-1}\quad(1\leq j<q).
+\]
+Then $h_{m,q}=a^{*m}$ under cyclic convolution. If $\omega=e^{2\pi i/q}$ and $A_k=2\omega^k/(3-\omega^k)$, then
+\[
+ h_{m,q}(r)=\frac1q\sum_{k=0}^{q-1}\omega^{-kr}A_k^m,
+ \qquad
+ \left|h_{m,q}(r)-\frac1q\right|\leq\frac{q-1}{q}\lambda_q^m,
+ \quad \lambda_q=\max_{1\leq k<q}|A_k|<1.
+\]
+In particular $h_{m,2}(0)=(1+(-1/2)^m)/2$ and $h_{m,2}(1)=(1-(-1/2)^m)/2$.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{thm:bernoulli}, the valuation symbols are independent under $\muU$, each with probability $2/3^b$. Countable additivity of Haar measure justifies summing the corresponding countably many disjoint cylinders. The residue distribution of a single valuation is $a$, obtained by summing $2/3^b$ over $b\equiv j\pmod q$. The product-cylinder law implies cyclic convolution for independent finite blocks under Haar measure. Its discrete Fourier transform is $\sum_{b\geq1}(2/3^b)\omega^{kb}=A_k$. Fourier inversion gives the identity. Since $|3-\omega^k|>2$ for $k\not\equiv0\pmod q$, $\lambda_q<1$; bounding the nontrivial Fourier terms gives the inequality. The parity formula follows from $A_1=-1/2$ when $q=2$.
+\end{proof}
+
+\begin{theorem}[Joint modular observations and character correlations]\label{thm:jointmod}
+For $0=t_0<t_1<\cdots<t_\ell$ and residues $r_1,\ldots,r_\ell\pmod q$, set $r_0=0$. The joint Haar probability of $S_{t_j}\equiv r_j\pmod q$ for all $j$ equals
+\[
+ \prod_{j=1}^{\ell}h_{t_j-t_{j-1},q}(r_j-r_{j-1}).
+\]
+For $0\leq s<t$ and integers $k,l$, define $X_{j,k}=\omega^{kS_j}$. Then the corresponding Haar expectation and nonconjugated covariance satisfy
+\[
+ \mathbb E_{\muU}[X_{s,k}X_{t,l}]=A_{k+l}^{s}A_l^{t-s},\qquad
+ \operatorname{Cov}_{\muU}(X_{s,k},X_{t,l})
+ =A_l^{t-s}(A_{k+l}^{s}-A_k^{s}A_l^{s}),
+\]
+where subscripts on $A$ are reduced modulo $q$. For $l\not\equiv0\pmod q$, the covariance has absolute value at most $2\lambda_q^{t-s}$; for $l\equiv0$ it is zero.
+\end{theorem}
+\begin{proof}
+Each increment $S_{t_j}-S_{t_{j-1}}$ depends only on the valuations in its disjoint block. Haar cylinder probabilities factor across these blocks, and countable additivity permits summation over all valuation words. This proves the joint formula. Writing $kS_s+lS_t=(k+l)S_s+l(S_t-S_s)$ and applying the Fourier transform of the two blocks proves the mean identity. Subtracting the product of the marginal means proves the covariance formula. All $|A_j|\leq1$, and $|A_l|\leq\lambda_q$ for nonzero $l$, yielding the bound.
+\end{proof}
+
+\section{Valuation bridges and occupancy statistics}
+\begin{theorem}[Exact bridge law]\label{thm:bridge}
+Let $1\leq s<t$, $N\geq t$, and $s\leq a\leq N-(t-s)$. Conditional on $S_t=N$, the relative-density distribution of $S_s$ is
+\[
+ \Pr_D(S_s=a\mid S_t=N)=
+ \frac{\binom{a-1}{s-1}\binom{N-a-1}{t-s-1}}{\binom{N-1}{t-1}}.
+\]
+More generally, for $0=t_0<\cdots<t_\ell=t$ and $0=N_0<N_1<\cdots<N_\ell=N$ with $N_j-N_{j-1}\geq t_j-t_{j-1}$, the conditional joint mass of $S_{t_j}=N_j$ for $1\leq j<\ell$ is
+\[
+ \frac{\displaystyle\prod_{j=1}^{\ell}\binom{N_j-N_{j-1}-1}{t_j-t_{j-1}-1}}{\binom{N-1}{t-1}}.
+\]
+\end{theorem}
+\begin{proof}
+Theorem~\ref{thm:composition} makes all positive compositions of $N$ into $t$ parts equiprobable. For the first formula there are $\binom{a-1}{s-1}$ compositions of the first block and $\binom{N-a-1}{t-s-1}$ of the second. For the joint formula, count compositions separately in each disjoint block and divide by the total $\binom{N-1}{t-1}$.
+\end{proof}
+
+\begin{proposition}[Level occupancy and conditional expected maximum]\label{prop:occupancy}
+Under $S_m=N$, let $K_q=\#\{j<m:b(T^j n)=q\}$ for $q\geq1$, and let $M=\max_{j<m}b(T^j n)$. Then for $0\leq k\leq m$,
+\[
+ \Pr_D(K_q=k\mid S_m=N)=
+ \frac{\binom mk}{\binom{N-1}{m-1}}
+ [z^{N-kq}]\left(\frac{z}{1-z}-z^q\right)^{m-k}.
+\]
+For $1\leq a\leq N-m+1$,
+\[
+ \Pr_D(b(n)\geq a\mid S_m=N)
+ =\frac{\binom{N-a}{m-1}}{\binom{N-1}{m-1}},
+ \quad
+ \mathbb E_D[M\mid S_m=N]
+ =\sum_{a=1}^{N-m+1}\bigl(1-\Pr_D(M\leq a-1\mid S_m=N)\bigr).
+\]
+Here $[z^j]$ extracts a formal-power-series coefficient and the maximum distribution is given by Corollary~\ref{cor:max}.
+\end{proposition}
+\begin{proof}
+Choose the $k$ positions with valuation $q$. Each remaining valuation is a positive integer other than $q$, with generating series $z/(1-z)-z^q$, proving the coefficient formula. For the single-coordinate tail, subtract $a-1$ from that coordinate and count the remaining positive compositions. The final identity is the tail-sum formula for a bounded positive integer random variable.
+\end{proof}
+
+
+\section{Finite valuation bridges and extremal-position clusters}
+All probabilities in this section are conditional relative natural densities of positive seeds in $D$ at fixed word length $t$ and fixed total valuation $S_t=N\geq t$. Thus the underlying law is uniform on the $\binom{N-1}{t-1}$ positive compositions of $N$, rather than an independence assumption on individual orbits. Write $b_1,\ldots,b_t$ for the successive valuations and $S_s=\sum_{i=1}^s b_i$.
+
+\begin{theorem}[Bridge transition, fluctuations and conditional interpolation]\label{thm:bridgefluct}
+Suppose $0\leq s<t$ and $S_s=a$. Set $m=t-s$ and $Q=N-a\geq m$. For $m\geq2$ and $1\leq q\leq Q-m+1$,
+\[
+ \Pr_D(b_{s+1}=q\mid S_s=a,S_t=N)
+ =\frac{\binom{Q-q-1}{m-2}}{\binom{Q-1}{m-1}};
+\]
+for $m=1$, the next valuation equals $Q$. The conditional expectation of the next valuation is $Q/m$, and $A_s=(N-S_s)/(t-s)$, $0\leq s<t$, is a martingale for the bridge filtration. For $t\geq2$,
+\[
+ \operatorname{Var}(b_i\mid S_t=N)=\frac{N(N-t)(t-1)}{t^2(t+1)},\qquad
+ \operatorname{Cov}(b_i,b_j\mid S_t=N)=-\frac{N(N-t)}{t^2(t+1)}\quad(i\ne j),
+\]
+\[
+ \operatorname{Cov}(S_r,S_s\mid S_t=N)
+ =\frac{\min(r,s)\,[t-\max(r,s)]N(N-t)}{t^2(t+1)}.
+\]
+In particular, conditional on $S_r=x,S_u=y$ for $0\leq r<s<u\leq t$,
+\[
+ \mathbb E_D[S_s\mid S_r=x,S_u=y,S_t=N]
+ =x+\frac{s-r}{u-r}(y-x).
+\]
+\end{theorem}
+\begin{proof}
+The remaining $m$ positive parts form a uniform composition of $Q$. Fixing the next part to be $q$ leaves $\binom{Q-q-1}{m-2}$ choices. Exchangeability yields its mean $Q/m$ and the martingale assertion, since the expected remaining average after the next part is again $Q/m$. Put $X_i=b_i-1$ and $M=N-t$. Their joint generating function is
+\[
+ \mathbb E\!\left[\prod_{i=1}^t z_i^{X_i}\,\middle|\,S_t=N\right]
+ =\frac{[u^M]\prod_{i=1}^t(1-uz_i)^{-1}}{\binom{M+t-1}{t-1}}.
+\]
+Differentiating gives $\mathbb E X_i=M/t$, $\mathbb E[X_i(X_i-1)]=2M(M-1)/(t(t+1))$ and $\mathbb E[X_iX_j]=M(M-1)/(t(t+1))$ for $i\ne j$. These yield the displayed covariance identities by summation. Conditioning on two partial sums leaves the intervening block a uniform composition of $y-x$ into $u-r$ parts, whose first $s-r$ parts have the displayed expected sum.
+\end{proof}
+
+\begin{theorem}[Extremal valuations and the positions attaining them]\label{thm:extremalpositions}
+Let $L=\max_i b_i$, $K=\#\{i:b_i=L\}$, and $J=\min\{i:b_i=L\}$. For $h\geq1$, $1\leq k\leq t$ and $1\leq j\leq t-k+1$, the exact joint mass is
+\[
+ \Pr_D(L=h,K=k,J=j\mid S_t=N)
+ =\frac{\binom{t-j}{k-1}}{\binom{N-1}{t-1}}
+ [z^{N-kh}](z+z^2+\cdots+z^{h-1})^{t-k}.
+\]
+We use the convention that a zeroth power equals $1$, and its coefficient at degree zero is $1$. Conditional on any feasible $L=h,K=k$, the set of maximizing positions is a uniform $k$-subset of $\{1,\ldots,t\}$. Consequently
+\[
+ \Pr_D(J=j\mid K=k,S_t=N)
+ =\frac{\binom{t-j}{k-1}}{\binom tk},\qquad
+ \mathbb E_D[J\mid K=k,S_t=N]=\frac{t+1}{k+1}.
+\]
+For $k\geq2$, if $U$ and $V$ denote the first and last maximizing positions, then
+\[
+ \Pr_D(U=u,V=v\mid K=k,S_t=N)
+ =\frac{\binom{v-u-1}{k-2}}{\binom tk}\quad(1\leq u<v\leq t).
+\]
+The expected span is $(k-1)(t+1)/(k+1)$; for $k=1$ the span is zero.
+\end{theorem}
+\begin{proof}
+Choose $k-1$ maximizing positions strictly after $j$, and assign the remaining $t-k$ positive valuations values at most $h-1$ summing to $N-kh$. This gives the coefficient formula. Permuting positions preserves the uniform-composition law, so every maximizing $k$-subset has the same conditional mass. Counting $k$-subsets with minimum $j$ or with endpoints $u,v$ gives the two position laws. The expectations follow from the elementary spacing identities for a uniform subset: its expected minimum is $(t+1)/(k+1)$ and expected maximum is $k(t+1)/(k+1)$.
+\end{proof}
+
+\begin{theorem}[Clusters of maximal valuations]\label{thm:maxclusters}
+With $K=k$ as above, let $R$ be the number of maximal consecutive runs of indices attaining $L$, and $H$ their longest length. For $1\leq r\leq\min(k,t-k+1)$,
+\[
+ \Pr_D(R=r\mid K=k,S_t=N)
+ =\frac{\binom{k-1}{r-1}\binom{t-k+1}{r}}{\binom tk},
+\]
+\[
+\begin{aligned}
+ \mathbb E_D[R\mid K=k,S_t=N]&=\frac{k(t-k+1)}{t},\\
+ \operatorname{Var}_D(R\mid K=k,S_t=N)
+ &=\frac{k(k-1)(t-k)(t-k+1)}{t^2(t-1)}\quad(t\geq2).
+ \end{aligned}
+\]
+For $\ell\geq1$, put
+\[
+ A(k,r,\ell)=[z^k](z+z^2+\cdots+z^\ell)^r
+ =\sum_{a=0}^r(-1)^a\binom ra\binom{k-a\ell-1}{r-1},
+\]
+where binomial coefficients with inadmissible upper arguments are zero. Then
+\[
+ \Pr_D(H\leq\ell,R=r\mid K=k,S_t=N)
+ =\frac{\binom{t-k+1}{r}A(k,r,\ell)}{\binom tk}.
+\]
+The same formulas hold after also conditioning on any feasible maximum $L=h$.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{thm:extremalpositions}, the maximizing positions form a uniform $k$-subset. A subset with $r$ runs is specified by an ordered composition of $k$ into $r$ positive run lengths (there are $\binom{k-1}{r-1}$), and the positions of the $r$ runs among the $t-k$ unselected sites (there are $\binom{t-k+1}{r}$). Bounding all run lengths by $\ell$ replaces the first factor by $A(k,r,\ell)$; the inclusion--exclusion expression follows from $z^r(1-z^\ell)^r/(1-z)^r$. The mean and variance follow by writing $R$ as the sum of indicators that a selected position begins a run, and counting one- and two-position inclusion events; the case $t=1$ is deterministic.
+\end{proof}
+
+\section{Runs of high valuations}
+For a fixed $m$ and threshold $h\geq2$, set $X_j=\mathbf1_{\{b(T^j x)\geq h\}}$ for $x\in\U$ regular. By Theorem~\ref{thm:bernoulli}, the $X_j$ are iid Bernoulli with
+\begin{equation}\label{eq:p}
+p_h=\sum_{d=1}^2\sum_{b\geq h}3^{-b}=3^{1-h}.
+\end{equation}
+This section gives exact finite-dimensional Haar probabilities; it makes no infinite-orbit claim for positive integers.
+
+For a binary word $X_0,\ldots,X_{m-1}$ with $q$ occupied sites, let $R$ be its number of maximal occupied runs, $L$ their maximum length, $J$ the number of runs of length $L$, and $E=X_0+X_{m-1}$ the number of occupied endpoints. The endpoints are counted separately, including when $m=1$.
+
+\begin{theorem}[Joint run-count and longest-run multiplicity]\label{thm:runs}
+Assume $m\geq2$, $1\leq q\leq m-1$, and set $z=m-q$. For integers $r,\ell,j\geq1$ and $e\in\{0,1,2\}$ define
+\begin{align}
+A(q,r,\ell,j)&=\binom rj[x^{q-j\ell}](x+x^2+\cdots+x^{\ell-1})^{r-j},\label{eq:A}\\
+G(z,r,0)&=\binom{z-1}{r},\quad G(z,r,1)=2\binom{z-1}{r-1},\quad G(z,r,2)=\binom{z-1}{r-2}.\label{eq:G}
+\end{align}
+Here the empty polynomial product equals $1$ and impossible coefficients vanish. Then the number of binary words with $(\sum X_i,R,L,J,E)=(q,r,\ell,j,e)$ is exactly $A(q,r,\ell,j)G(z,r,e)$. Consequently their Haar probability under the accelerated map equals
+\begin{equation}\label{eq:runs}
+A(q,r,\ell,j)G(z,r,e)\,p_h^q(1-p_h)^{m-q}.
+\end{equation}
+Conditional on $\sum X_i=q$, divide the count by $\binom mq$.
+\end{theorem}
+\begin{proof}
+Decompose a nontrivial binary word uniquely into $r$ positive occupied-run lengths, $r-1$ positive interior vacant gaps, and two nonnegative boundary vacant gaps. Choose the $j$ runs of maximal length $\ell$ in $\binom rj$ ways. The remaining $r-j$ run lengths belong to $\{1,\ldots,\ell-1\}$ and sum to $q-j\ell$, counted by the coefficient in \eqref{eq:A}. To count zero gaps, first allocate one vacant site to each interior gap, leaving $z-r+1$ sites for $r+1$ nonnegative gaps. If neither endpoint is occupied, both boundary gaps must be positive, giving $\binom{z-1}r$ assignments; if exactly one is occupied, one boundary gap is zero and the other positive, giving $2\binom{z-1}{r-1}$; if both are occupied, both boundary gaps are zero, giving $\binom{z-1}{r-2}$. Thus the total is $A G$. The product Bernoulli law \eqref{eq:p} assigns each word with $q$ ones the same probability $p_h^q(1-p_h)^{m-q}$. Conditional uniformity follows by dividing by $\binom mq$.
+\end{proof}
+
+\begin{remark}[Boundary words]
+For $q=0$ there is one all-zero word with $(R,L,J,E)=(0,0,0,0)$. For $q=m$ there is one all-one word with $(R,L,J,E)=(1,m,1,2)$ for $m\geq2$. The theorem excludes these two degenerate cases.
+\end{remark}
+
+
+
+\section{Refined maximal-site run compositions and threshold profiles}
+Fix a valuation word of length $t$ and total valuation $N$. Let $k$ be the number of sites at its maximum valuation. Theorem~\ref{thm:extremalpositions} makes their locations a uniform $k$-subset of $\{1,\ldots,t\}$, conditional on any feasible $(t,N,k)$ and also on a feasible specified maximum value. Write $z=t-k$. When the subset has $r$ runs, denote their ordered positive lengths by $(A_1,\ldots,A_r)$, their longest length by $H$, the number of singleton runs by $J$, and the number of occupied endpoints by $E$. The notation $\mathcal C_+(s,a)$ means $\binom{s-1}{a-1}$ for $s\ge a\ge1$, $1$ for $(s,a)=(0,0)$, and $0$ otherwise.
+
+\begin{theorem}[Boundary contact, longest run and singleton multiplicity]\label{thm:boundaryrun}
+For $1\le k\le t$, $1\le r\le\min(k,z+1)$, $e\in\{0,1,2\}$ and $\ell\ge1$, put
+\[
+ G(z,r,e)=\begin{cases}1,&z=0,\ r=1,\ e=2,\\ \binom{z-1}{r-e},&z\ge1,\\0,&\text{otherwise},\end{cases}
+ \quad F_{\ell}(x,u)=ux+\sum_{a=2}^{\ell}x^a.
+\]
+Then, conditional on $(t,N,k)$ and optionally on any feasible maximum valuation,
+\[
+ \Pr(R=r,E=e,J=j,H\le\ell)
+ =\frac{\binom2e G(z,r,e)}{\binom tk}
+ [x^ku^j]F_{\ell}(x,u)^r.
+\]
+The distribution of $E$ is independent of the ordered run-length composition conditional on $(k,r)$, and
+\[
+ \Pr(E=e\mid k,r)=\frac{\binom2eG(z,r,e)}{\binom{z+1}r}.
+\]
+For $t\ge2$, $\Pr(E=2)=k(k-1)/(t(t-1))$, $\Pr(E=1)=2k(t-k)/(t(t-1))$, and $\Pr(E=0)=(t-k)(t-k-1)/(t(t-1))$. For $t=1$, $E=2$.
+\end{theorem}
+\begin{proof}
+Every subset with $r$ runs is specified uniquely by an ordered positive composition of $k$ into $r$ run lengths and $r+1$ gaps containing $z$ nonmaximal positions, with the $r-1$ interior gaps positive. For $z\ge1$, requiring exactly $e$ occupied endpoints forces $e$ endpoint gaps to vanish and the other $2-e$ to be positive. After reserving the compulsory vacant sites, stars and bars yields $\binom{z-1}{r-e}$ possibilities for each choice of occupied endpoints. For $z=0$ there is one full subset. The coefficient counts run lengths, marking singletons by $u$ and restricting their maximum by $\ell$. Divide by $\binom tk$. The factorization establishes independence, and the endpoint marginals follow by uniform subset symmetry.
+\end{proof}
+
+\begin{theorem}[Complete run-length occupancy and factorial moments]\label{thm:runoccupancy}
+Conditional on $K=k,R=r$ and any feasible valuation-sum and maximum conditions, the ordered run-length vector is uniform over the $\binom{k-1}{r-1}$ positive compositions of $k$ into $r$ parts. For $M_a=\#\{i:A_i=a\}$,
+\[
+ \mathbb E\!\left[\prod_{a\ge1}v_a^{M_a}\right]
+ =\frac{[x^k](\sum_{a\ge1}v_ax^a)^r}{\binom{k-1}{r-1}},
+\quad
+ \Pr((M_a)=(m_a))=\frac{r!}{\binom{k-1}{r-1}\prod_a m_a!}
+\]
+when $\sum_a m_a=r$ and $\sum_a am_a=k$, and zero otherwise. For nonnegative $c_a$ with $c=\sum_a c_a\le r$ and $w=\sum_a ac_a$,
+\[
+ \mathbb E\!\left[\prod_a(M_a)_{\underline{c_a}}\right]
+ =\frac{(r)_{\underline c}\,\mathcal C_+(k-w,r-c)}{\binom{k-1}{r-1}}.
+\]
+In particular, for $J=M_1$,
+\[
+ \mathbb E[u^J\mathbf1_{H\le\ell}]
+ =\frac{[x^k](ux+x^2+\cdots+x^\ell)^r}{\binom{k-1}{r-1}},
+\quad
+ \mathbb E[J]=\begin{cases}r(r-1)/(k-1),&k>1,\\1,&k=r=1.\end{cases}
+\]
+The generating functions and moments remain unchanged upon further feasible conditioning on endpoint contact $E$.
+\end{theorem}
+\begin{proof}
+The gap count $\binom{z+1}{r}$ does not depend on the ordered run lengths, so each positive composition has the same number of realizations. For a specified histogram $(m_a)$ there are $r!/\prod m_a!$ orderings. To obtain the factorial moment, select $c$ distinct labeled run positions and prescribe $c_a$ of them to have length $a$; the remaining $r-c$ positive parts sum to $k-w$ and have $\mathcal C_+(k-w,r-c)$ completions. Marking a singleton by $u$ gives the last generating function, and differentiating at $u=1$ gives its expectation. Independence from endpoint contact follows from the gap/run factorization.
+\end{proof}
+
+\begin{theorem}[All finite threshold-occupancy distributions]\label{thm:thresholdprofile}
+For $q\ge1$ let $U_q=\#\{i:A_i\ge q\}$. Choose $1=q_0<q_1<\cdots<q_h$ and integers $r=u_0\ge u_1\ge\cdots\ge u_h\ge0$. Set $m_j=u_j-u_{j+1}$ for $j<h$, $m_h=u_h$, and
+\[
+ F_j(x)=\sum_{a=q_j}^{q_{j+1}-1}x^a\quad(j<h),
+ \qquad F_h(x)=\frac{x^{q_h}}{1-x}.
+\]
+Then
+\[
+ \Pr(U_{q_0}=u_0,\ldots,U_{q_h}=u_h\mid k,r)
+ =\frac{r!}{\binom{k-1}{r-1}\prod_{j=0}^h m_j!}
+ [x^k]\prod_{j=0}^hF_j(x)^{m_j}.
+\]
+For $q\ge1$ and $0\le a\le r$, the falling-factorial moments satisfy
+\[
+ \mathbb E[(U_q)_{\underline a}\mid k,r]
+ =\frac{(r)_{\underline a}\binom{k-a(q-1)-1}{r-1}}{\binom{k-1}{r-1}}.
+\]
+For $1\le p\le q$, with $P_q=\binom{k-q}{r-1}/\binom{k-1}{r-1}$ and $Q_{p,q}=\binom{k-p-q+1}{r-1}/\binom{k-1}{r-1}$,
+\[
+ \operatorname{Cov}(U_p,U_q\mid k,r)
+ =rP_q+r(r-1)Q_{p,q}-r^2P_pP_q.
+\]
+Here out-of-range binomial coefficients vanish. The longest-run distribution is $\Pr(H<q)=\Pr(U_q=0)$, including the boundary $q=1$.
+\end{theorem}
+\begin{proof}
+The threshold counts partition the labeled run positions into disjoint bins of allowed lengths $[q_j,q_{j+1}-1]$ and $[q_h,\infty)$. The multinomial factor assigns positions to bins, and coefficient extraction imposes total length $k$. To compute the factorial moment, mark $a$ distinct positions with length at least $q$ and subtract $q-1$ from each, leaving a positive composition of $k-a(q-1)$. For the covariance, expand $U_pU_q$ into same-position contributions (requiring length at least $q$) and distinct-position contributions (requiring lengths at least $p$ and $q$), then subtract the product of means.
+\end{proof}
+
+\begin{theorem}[Sampling and deletion of maximal runs]\label{thm:rundeletion}
+For $0\le a\le r$, any $a$ fixed distinct run positions and prescribed positive lengths $v_1,\ldots,v_a$ with $s=\sum_i v_i$ satisfy
+\[
+ \Pr(A_{i_1}=v_1,\ldots,A_{i_a}=v_a\mid k,r)
+ =\frac{\mathcal C_+(k-s,r-a)}{\mathcal C_+(k,r)}.
+\]
+After deleting these positions, conditional on their total deleted length $s$, the retained ordered lengths are uniform over the positive compositions of $k-s$ into $r-a$ parts. Moreover
+\[
+ \Pr(S=s\mid k,r,a)
+ =\frac{\mathcal C_+(s,a)\mathcal C_+(k-s,r-a)}{\mathcal C_+(k,r)}.
+\]
+For $r\ge2$ the mean, variance and distinct-coordinate covariance are
+\[
+ \mathbb E[A_i]=\frac kr,\quad
+ \operatorname{Var}(A_i)=\frac{k(r-1)(k-r)}{r^2(r+1)},\quad
+ \operatorname{Cov}(A_i,A_j)=-\frac{k(k-r)}{r^2(r+1)}\quad(i\ne j).
+\]
+For $r=1$, $A_1=k$ deterministically.
+\end{theorem}
+\begin{proof}
+A prescribed coordinate vector leaves $\mathcal C_+(k-s,r-a)$ completions; all full compositions are equally likely. Summing over the $\mathcal C_+(s,a)$ deleted positive compositions yields the sum distribution, while conditioning on the deleted total leaves all retained completions equiprobable. The mean follows from exchangeability and $\sum A_i=k$. For the variance write $X_i=A_i-1$; the vector is uniform over weak compositions of $k-r$. Stars and bars gives $\mathbb E[X_i]=(k-r)/r$ and $\mathbb E[(X_i)_{\underline2}]=2(k-r)(k-r-1)/(r(r+1))$. Simplifying yields the variance. Since the sum is fixed, exchangeability gives $\operatorname{Cov}(A_i,A_j)=-\operatorname{Var}(A_i)/(r-1)$.
+\end{proof}
+
+\begin{remark}[Interpretation]
+The finite run-composition formulas above are elementary exact enumerations transferred to arithmetic-density conditioning by the cylinder theorem. They neither assert independence along any fixed integer orbit nor establish priority over the existing combinatorics literature. The threshold-profile theorem subsumes the adjacent-threshold and three-threshold marginal formulas without duplicating their statements.
+\end{remark}
+
+\section{Multiplicity profiles and coefficient extraction}
+The uniform-composition theorem also permits exact joint counts of the number of distinct valuations, the number of singleton valuation levels, and the sums of singleton levels. These are finite combinatorial statistics, not claims about the asymptotic behavior of any fixed orbit.
+
+Fix $m,B,H\geq1$. For a valuation composition $\mathbf b=(b_0,\ldots,b_{m-1})$ with all $b_i\leq H$, let $a_j=\#\{i:b_i=j\}$, and define
+\[
+K=\#\{j:a_j>0\},\qquad P=\#\{j:a_j=1\},\qquad W=\sum_{j:a_j=1}j,\qquad V=\sum_{j:a_j=1}j^2.
+\]
+\begin{theorem}[Exact multiplicity-profile generating function]\label{thm:profile}
+For integers $k,p,w,v$, the number $N_{m,B,H}(k,p,w,v)$ of ordered compositions with total $B$, maximum at most $H$, and $(K,P,W,V)=(k,p,w,v)$ equals
+\begin{equation}\label{eq:profile}
+ m!\,[x^B y^m z^k u^p a^w c^v]
+ \prod_{j=1}^{H}\left(1+z\left(uyx^j a^j c^{j^2}+\sum_{r=2}^{m}\frac{(yx^j)^r}{r!}\right)\right).
+\end{equation}
+The corresponding conditional relative natural-density probability, given total valuation $B$, is $N_{m,B,H}(k,p,w,v)/\binom{B-1}{m-1}$.
+\end{theorem}
+\begin{proof}
+For each valuation level $j$, the factor $1$ selects multiplicity zero; the first term inside the parentheses selects multiplicity one and records the singleton statistics; the sum selects multiplicities $r\geq2$. Extraction of $y^m x^B$ imposes the number of parts and their total. A selected multiplicity vector contributes $1/\prod_j a_j!$, and multiplication by $m!$ counts its permutations as an ordered composition. The other variables record $K,P,W,V$. Theorem~\ref{thm:composition} assigns equal conditional density to every composition of $B$, proving the last assertion.
+\end{proof}
+\begin{corollary}[Necessary singleton constraints]
+For $p\geq1$, the singleton levels are distinct positive integers at most $H$. Hence
+\[
+\frac{p(p+1)}2\leq W\leq\frac{p(2H-p+1)}2,\qquad
+\frac{p(p+1)(2p+1)}6\leq V\leq\sum_{j=H-p+1}^{H}j^2,
+\]
+and
+\begin{equation}\label{eq:dispersion}
+pV-W^2=\sum_{i<j}(s_i-s_j)^2\geq\frac{p^2(p^2-1)}{12},
+\end{equation}
+where $s_1<\cdots<s_p$ are the singleton levels. For $p=0$, $W=V=0$.
+\end{corollary}
+\begin{proof}
+The extreme sums are attained by choosing the $p$ smallest or largest levels. Expansion gives the identity in \eqref{eq:dispersion}. Since $s_j-s_i\geq j-i$, its right-hand side is at least $\sum_{i<j}(j-i)^2=p^2(p^2-1)/12$.
+\end{proof}
+
+
+\section{Extreme run lengths and refined distinct-length profiles}
+The preceding finite-word cylinder laws imply uniformity of ordered positive
+compositions under the stated finite-depth conditioning. We record the
+resulting exact combinatorial laws. These are conditional arithmetic-density
+identities, not time-series claims for any individual orbit.
+
+Fix $1\le r\le k$, and let $(A_1,\ldots,A_r)$ range uniformly over the
+$D_{k,r}=\binom{k-1}{r-1}$ ordered positive compositions of $k$ into $r$
+parts. In applications, the $A_i$ are lengths of maximal-site runs under
+the finite-depth conditioning described above. We use the conventions
+$\binom ab=0$ if $a<0$ or $b<0$ or $b>a$, and $[x^0]1=1$.
+
+\begin{theorem}[Joint extremes of run lengths]\label{thm:extremes}
+For integers $1\le L\le H$ set
+\[
+ C_{k,r}(L,H)=[x^k](x^L+\cdots+x^H)^r
+ =\sum_{j=0}^r(-1)^j\binom rj
+ \binom{k-rL-j(H-L+1)+r-1}{r-1}.
+\]
+Writing $m=\min_i A_i$ and $M=\max_i A_i$, one has
+\[
+ \Pr(m\ge L,M\le H\mid k,r)=\frac{C_{k,r}(L,H)}{D_{k,r}},
+\]
+\[
+\begin{aligned}
+ \Pr(m=L,M=H\mid k,r)=\frac{1}{D_{k,r}}\bigl[&C_{k,r}(L,H)-C_{k,r}(L+1,H)\\
+ &-C_{k,r}(L,H-1)+C_{k,r}(L+1,H-1)\bigr],
+ \end{aligned}
+\]
+where $C_{k,r}(L,H)=0$ for $L>H$. In particular the distribution of
+$M-m$, its moments, and $\operatorname{Cov}(m,M)$ are obtained by finite
+sums of these joint masses.
+\end{theorem}
+\begin{proof}
+After writing $A_i=L+Y_i$, the variables $Y_i$ are nonnegative, sum
+to $k-rL$, and satisfy $Y_i\le H-L$. Inclusion--exclusion on the
+violations $Y_i\ge H-L+1$ gives the coefficient formula. Subtracting
+the two events $m\ge L+1$ and $M\le H-1$ and restoring their
+intersection gives the joint mass. All expectations are finite sums.
+\end{proof}
+
+\begin{theorem}[Highest distinct lengths and their multiplicities]\label{thm:topdistinct}
+Fix $1\le j\le r$, distinct positive integers
+$h_1>\cdots>h_j$, and multiplicities $q_i\ge1$. Put
+\[
+ Q=\sum_{i=1}^j q_i,\quad z=r-Q,\quad
+ S=k-\sum_{i=1}^j q_i h_i,\quad H=h_j-1.
+\]
+If $Q\le r$, the number of compositions whose $j$ largest
+\emph{distinct} lengths are exactly $h_1,\ldots,h_j$, with multiplicities
+$q_1,\ldots,q_j$, is
+\begin{equation}\label{eq:topdistinct}
+ \frac{r!}{z!\prod_i q_i!}[x^S](x+x^2+\cdots+x^H)^z.
+\end{equation}
+An empty sum of powers is zero, while its zeroth power is one. If
+$Q>r$ the count is zero. The corresponding conditional probability is
+\eqref{eq:topdistinct} divided by $D_{k,r}$.
+\end{theorem}
+\begin{proof}
+Choose disjoint labelled positions for the prescribed $h_i$ in
+$r!/(z!\prod_i q_i!)$ ways. Each remaining part must be smaller than
+$h_j$, and the coefficient enforces its contribution to the sum.
+The highest distinct values and their multiplicities identify each
+composition uniquely, so there is no overcounting. The case $z=0$
+requires $S=0$ and is covered by the stated convention.
+\end{proof}
+
+The cases $j=1,2,3$ yield the joint laws for the longest run and its
+multiplicity, the two highest distinct lengths, and the three highest
+distinct lengths, respectively. Summing \eqref{eq:topdistinct} over
+all specifications with $Q=r$ and exactly $j$ distinct lengths counts
+compositions with precisely $j$ distinct part values. Summing over
+$j$ gives $D_{k,r}$; marginalizing a fixed $j$ without adding the
+compositions having fewer than $j$ distinct values would be incorrect.
+
+\begin{theorem}[Residual multiplicities and singleton power sums]
+\label{thm:singletonrefine}
+In the setting of Theorem~\ref{thm:topdistinct}, let the $z$ residual
+parts use exactly $\ell$ distinct lengths, of which exactly $p$ occur
+once. Let $W$ be the sum and $U$ the sum of squares of those singleton
+lengths. The number of compositions with these additional statistics is
+\begin{equation}\label{eq:singletonrefine}
+ \frac{r!}{\prod_i q_i!}
+ [x^S y^z v^\ell u^p w^W t^U]
+ \prod_{a=1}^{H}\left(1+v\left(
+ uy x^a w^a t^{a^2}+\sum_{m=2}^{z}\frac{(yx^a)^m}{m!}
+ \right)\right).
+\end{equation}
+The product and sums are formal, truncated to the indicated finite
+powers. Setting $t=w=1$ and/or $u=v=1$ recovers, by summation over
+statistics, the distributions of the number of residual distinct
+lengths, residual singleton counts, and singleton-length sums.
+For $p\ge1$ the necessary bounds include
+\[
+ \frac{p(p+1)}2\le W\le\frac{p(2H-p+1)}2,
+ \qquad
+ \frac{p(p+1)(2p+1)}6\le U\le\sum_{a=H-p+1}^{H}a^2,
+\]
+and the stronger dispersion inequality
+\begin{equation}\label{eq:residual-dispersion}
+ pU-W^2\ge\frac{p^2(p^2-1)}{12}.
+\end{equation}
+These bounds are necessary, not sufficient, for feasibility.
+\end{theorem}
+\begin{proof}
+For each residual length $a\in\{1,\ldots,H\}$, let $m_a$ be its
+multiplicity. The three possibilities $m_a=0$, $m_a=1$, and $m_a\ge2$
+contribute the three terms in the factor in \eqref{eq:singletonrefine}.
+For a specified multiplicity vector, the $z$ residual labelled slots
+have $z!/\prod_a m_a!$ assignments. Multiplication by the
+$r!/(z!\prod_iq_i!)$ choices of the prescribed slots gives the
+coefficient formula. The lower and upper bounds for $W,U$ follow
+from choosing $p$ distinct integers in $[1,H]$. If those singleton
+lengths are $a_1<\cdots<a_p$, then
+\[
+ pU-W^2=\sum_{i<j}(a_j-a_i)^2
+ \ge\sum_{i<j}(j-i)^2=\frac{p^2(p^2-1)}{12},
+\]
+since distinct positive integers satisfy $a_j-a_i\ge j-i$.
+\end{proof}
+
+\begin{remark}
+The generating functions above package elementary finite-composition
+counts. They are included for their exact conditional applications and
+not asserted to be independently new combinatorial identities. Their
+use for the ternary map depends on the specified finite arithmetic
+conditioning; no orbitwise independence assumption is made.
+\end{remark}
+
+
+\section{Exact residual feasibility and finite-depth valuation concentration}
+The preceding generating functions admit an integer-only coefficient algorithm and quantitative cutoff control. Conditional probabilities at a fixed total valuation are relative natural densities on $D$, since the conditioning event is a finite union of arithmetic cylinders. Unconditional laws involving unbounded valuations and their moment generating functions are asserted under normalized Haar measure on $\U$; their transfer to natural density is not assumed.
+
+\begin{proposition}[Integer recurrence for residual occupancy and singleton moments]\label{prop:integerrecurrence}
+For $h\geq0$, let $A_h(n,s,\ell,p,W,U)$ count ordered words of length $n$ over $\{1,\ldots,h\}$, of total $s$, with $\ell$ distinct symbols, $p$ symbols occurring exactly once, and singleton first and second power sums $W,U$. Negative-index values vanish and the only nonzero value of $A_0$ is $A_0(0,0,0,0,0,0)=1$. Then
+\[
+\begin{aligned}
+ A_h(n,s,\ell,p,W,U)=\sum_{q=0}^{n}\binom nq\,A_{h-1}\!\bigl(&n-q,s-hq,\ell-\mathbf1_{q>0},\\
+ &p-\mathbf1_{q=1},W-h\mathbf1_{q=1},U-h^2\mathbf1_{q=1}\bigr).
+ \end{aligned}
+\]
+In particular, a prescribed residual profile is feasible if and only if its $A_h$ value is positive. If $j$ distinct larger lengths $h_1>\cdots>h_j>h$ have fixed multiplicities $q_i$, with $z=r-\sum_iq_i$ residual entries and residual sum $S$, the number of complete ordered words with the residual profile is
+\[
+ \frac{r!}{z!\prod_{i=1}^j q_i!}\,A_h(z,S,\ell,p,W,U).
+\]
+\end{proposition}
+\begin{proof}
+Partition each word by the number $q$ of occurrences of the largest allowed symbol $h$. Deleting these entries leaves a uniquely determined word on $\{1,\ldots,h-1\}$; conversely the deleted copies can be inserted in $\binom nq$ position sets. Occupancy increases precisely when $q>0$, while singleton statistics change precisely when $q=1$. For the last formula, interleave the residual word with the fixed top symbols, in $r!/(z!\prod_iq_i!)$ ways. Both operations are bijections.
+\end{proof}
+
+\begin{proposition}[Singleton spectrum and an arithmetic obstruction]\label{prop:singletonspectrum}
+For $H\geq0$, put
+\[
+ F_H(u,w,t)=\prod_{a=1}^H(1+uw^at^{a^2}).
+\]
+The coefficient $[u^pw^Wt^U]F_H$ counts $p$-element subsets of $\{1,\ldots,H\}$ with first and second power sums $W,U$. In particular, a feasible singleton spectrum necessarily satisfies $U\equiv W\pmod2$. This subset condition alone is not sufficient for a complete residual composition; exact feasibility is decided by Proposition~\ref{prop:integerrecurrence}.
+\end{proposition}
+\begin{proof}
+Each factor records the choice to include or exclude its length once. The parity congruence follows from $a^2\equiv a\pmod2$. The residual non-singleton entries and the total length impose additional constraints that are absent from $F_H$.
+\end{proof}
+
+\begin{theorem}[Joint total--maximum law and cutoff error]\label{thm:jointtotalmax}
+For $m\geq1$, let $B_m=\sum_{i<m}b(T^i n)$ and $M_m=\max_{i<m}b(T^i n)$. Set
+\[
+ C_H(m,B)=[x^B](x+\cdots+x^H)^m
+ =\sum_{j=0}^m(-1)^j\binom mj\binom{B-jH-1}{m-1},
+\]
+where $C_0(m,B)=0$ for $m\geq1$. For $B\geq m$ and $H\geq1$,
+\[
+ \Pr_D(B_m=B,M_m\leq H)=\frac{2^m}{3^B}C_H(m,B),\qquad
+ \Pr_D(B_m=B,M_m=H)=\frac{2^m}{3^B}\bigl(C_H-C_{H-1}\bigr).
+\]
+Unconditionally,
+\[
+ \PH(M_m\leq H)=(1-3^{-H})^m,\qquad
+ \PH(M_m>H)\leq\min\{1,m3^{-H}\}.
+\]
+For every function $G$ of the first $m$ valuation symbols with $|G|\leq K$, truncating its Haar expectation to words with all symbols at most $H$ changes the expectation by at most $K[1-(1-3^{-H})^m]$. Conditional on $B_m=B$, the analogous bound is $K[1-C_H(m,B)/\binom{B-1}{m-1}]$.
+\end{theorem}
+\begin{proof}
+Every positive valuation word with sum $B$ has relative density $2^m3^{-B}$ by Theorem~\ref{thm:composition}. Counting bounded compositions gives the joint laws. Write $x+\cdots+x^H=x(1-x^H)/(1-x)$ and expand the numerator to obtain the inclusion--exclusion formula. Summing the Haar weights over bounded words without conditioning gives $(\sum_{a=1}^H2/3^a)^m=(1-3^{-H})^m$. The union bound proves the displayed tail estimate. For either the Haar truncation or the fixed-total conditional truncation, the omitted mass is exactly the corresponding tail; bounding the omitted summands by $K$ completes the proof.
+\end{proof}
+
+\begin{corollary}[Finite-depth generating function and extremal mean]\label{cor:totalsum}
+For $m\geq1$ and $B\geq m$,
+\[
+ \Pr_D(B_m=B)=\binom{B-1}{m-1}\frac{2^m}{3^B},\qquad
+ \EH[z^{B_m}]=\left(\frac{2z}{3-z}\right)^m\quad(|z|<3).
+\]
+Consequently $\EH[B_m]=3m/2$, $\operatorname{Var}_{\mathrm H}(B_m)=3m/4$, and
+\[
+ \EH[M_m]=\sum_{H=0}^{\infty}\bigl[1-(1-3^{-H})^m\bigr]
+ =\sum_{j=1}^m\frac{(-1)^{j+1}\binom mj}{1-3^{-j}}.
+\]
+\end{corollary}
+\begin{proof}
+Sum the equal weights of the $\binom{B-1}{m-1}$ compositions, then sum the geometric series for each of the $m$ coordinates under Haar measure. Differentiating the probability generating function at $z=1$ gives the moments. The extremal mean follows from the tail-sum formula and a finite binomial expansion; the tail bound in Theorem~\ref{thm:jointtotalmax} justifies interchange of the convergent series.
+\end{proof}
+
+\begin{theorem}[Exact finite-depth exponential concentration]\label{thm:concentration}
+For $a>1$, define
+\[
+ I(a)=a\log\frac{3(a-1)}{a}-\log\bigl(2(a-1)\bigr).
+\]
+If $a>3/2$, then $\PH(B_m\geq ma)\leq e^{-mI(a)}$; if $1<a<3/2$, then $\PH(B_m\leq ma)\leq e^{-mI(a)}$. At $a=1$, $\Pr_D(B_m\leq m)=(2/3)^m$. Moreover $I(a)\geq0$, with equality only at $a=3/2$, and $I''(a)=1/[a(a-1)]>0$.
+\end{theorem}
+\begin{proof}
+For $\theta<\log3$, Corollary~\ref{cor:totalsum} gives
+$\EH[e^{\theta B_m}]=(2e^\theta/(3-e^\theta))^m$.
+Apply Markov's inequality with positive $\theta$ for the upper tail and negative $\theta$ for the lower tail. Optimizing yields $e^\theta=3(a-1)/a$, which has the requisite sign of $\theta$ in the respective ranges. Substitution gives $I(a)$. Direct differentiation gives $I'(a)=\log(3(a-1)/a)$ and $I''(a)=1/[a(a-1)]>0$. Thus $I$ has its unique minimum $I(3/2)=0$. The endpoint is the single valuation word $(1,\ldots,1)$.
+\end{proof}
+
+\begin{theorem}[Conditional covariance and pairwise difference law]\label{thm:pairdifference}
+Fix $m\geq2$ and $B\geq m$, and put $N=B-m$. Conditional on $B_m=B$, for distinct $i,j$,
+\[
+\begin{aligned}
+ \mathbb E_D[b_i\mid B_m=B]&=\frac Bm,\\
+ \operatorname{Var}_D(b_i\mid B_m=B)&=\frac{N(m-1)B}{m^2(m+1)},\\
+ \operatorname{Cov}_D(b_i,b_j\mid B_m=B)&=-\frac{NB}{m^2(m+1)}.
+ \end{aligned}
+\]
+For $m\geq3$ and integer $h$,
+\[
+ \Pr_D(b_i-b_j=h\mid B_m=B)=
+ \frac{\displaystyle\sum_{v=\max(0,-h)}^{\lfloor(N-h)/2\rfloor}
+ \binom{N-2v-h+m-3}{m-3}}{\binom{N+m-1}{m-1}}.
+\]
+For $m=2$, this probability is $1/(B-1)$ if $h\equiv B\pmod2$ and $|h|\leq B-2$, and zero otherwise. In every case,
+$\mathbb E_D[(b_i-b_j)^2\mid B_m=B]=2NB/[m(m+1)]$.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{thm:composition} makes the weak compositions $x_i=b_i-1$ of $N$ equiprobable. Symmetry gives $\mathbb E[x_i]=N/m$; differentiating the single-coordinate generating function gives $\mathbb E[x_i(x_i-1)]=2N(N-1)/[m(m+1)]$. The variance follows by subtraction, and the deterministic constraint $\sum_i x_i=N$ forces the covariance. To count $x_i-x_j=h$, set $x_j=v$, $x_i=v+h$ and distribute the remaining $N-2v-h$ among $m-2$ coordinates. Stars-and-bars gives the sum for $m\geq3$; for $m=2$ the two coordinates are uniquely determined when integral and nonnegative. The second moment follows from the variance and covariance identities.
+\end{proof}
+
+\begin{remark}
+The conditional formulas in this section are exact consequences of finite arithmetic-cylinder densities and elementary composition counting; the unconditional tail and moment statements are Haar-measure identities. They do not assert temporal independence for any individual positive integer orbit, nor do the classical counting and Chernoff identities alone establish novelty over earlier literature.
+\end{remark}
+
+\section{Multiplicity, spacing, and full cluster profiles of maximal valuations}
+The uniform-composition law permits a refinement of Theorem~\ref{thm:extremalpositions} that retains both the value and multiplicity of the maximum, as well as the complete spatial pattern of its occurrences. The statements below concern conditional natural densities of fixed finite integer cylinders, not time averages along an individual orbit. Throughout, $t\ge1$, $N\ge t$, $L=\max_{1\le i\le t}b_i$, and $K=\#\{i:b_i=L\}$.
+
+\begin{theorem}[Joint maximum and multiplicity]\label{thm:jointmaxmultiplicity}
+For $h\ge1$ and $1\le k\le t$, define
+\[
+ C_{t,N}(h,k)=\binom tk [z^{N-kh}](z+\cdots+z^{h-1})^{t-k},
+\]
+where the zeroth power is interpreted as $1$, including when $h=1$. Then
+\[
+ \Pr_D(L=h,K=k\mid S_t=N)=\frac{C_{t,N}(h,k)}{\binom{N-1}{t-1}}.
+\]
+For $p=t-k\ge1$ and $h\ge2$, the numerator can alternatively be evaluated by
+\[
+ C_{t,N}(h,k)=\binom tk\sum_{a=0}^{p}(-1)^a\binom pa
+ \binom{N-kh-p-a(h-1)+p-1}{p-1},
+\]
+with out-of-range binomial coefficients zero. If $p=0$, the count is $1$ precisely when $N=th$ and is $0$ otherwise. If $h=1$, it is $1$ precisely when $N=t$ and $k=t$.
+\end{theorem}
+\begin{proof}
+Choose the $k$ positions carrying the value $h$. The other $p$ positions must lie in $\{1,\ldots,h-1\}$ and have sum $N-kh$, giving the coefficient formula. For $p\ge1$, subtract one from each of the other positions and use inclusion--exclusion to bound each resulting part by $h-2$. The exceptional cases are immediate. Uniformity of positive compositions of $N$ into $t$ parts supplies the denominator.
+\end{proof}
+
+\begin{theorem}[Uniform gaps and endpoint fluctuations]\label{thm:maxgaprefinement}
+Condition on any feasible $(S_t=N,L=h,K=k)$. Let $1\le X_1<\cdots<X_k\le t$ be the maximizing positions and put
+\[
+ G_0=X_1-1,\quad G_i=X_{i+1}-X_i-1\ (1\le i<k),\quad G_k=t-X_k.
+\]
+Then $(G_0,\ldots,G_k)$ is uniform over the weak compositions of $t-k$ into $k+1$ parts. Write $U=X_1$, $V=X_k$ and $W=V-U$. Their exact moments are
+\[
+ \mathbb E[W]=\frac{(k-1)(t+1)}{k+1},\qquad
+ \operatorname{Var}(W)=\frac{2(k-1)(t-k)(t+1)}{(k+1)^2(k+2)},
+\]
+\[
+ \operatorname{Var}(U)=\operatorname{Var}(V)
+ =\frac{k(t-k)(t+1)}{(k+1)^2(k+2)},\qquad
+ \operatorname{Cov}(U,V)=\frac{(t-k)(t+1)}{(k+1)^2(k+2)}.
+\]
+For $1\le k<t$, $\operatorname{Corr}(U,V)=1/k$; for $k=t$ the endpoints are deterministic and their correlation is undefined. For $k\ge2$, the conditional span law is
+\[
+ \Pr(W=w\mid N,h,k)=\frac{(t-w)\binom{w-1}{k-2}}{\binom tk}
+ \quad(k-1\le w\le t-1).
+\]
+For $k=1$, $W=0$.
+\end{theorem}
+\begin{proof}
+Each $k$-subset corresponds bijectively to a weak composition of $t-k$ by recording the $k+1$ gaps, and every subset has the same conditional mass. Put $A=t-k$ and $r=k+1$. For a uniform weak composition of $A$ into $r$ parts, symmetry and the standard two-coordinate stars-and-bars counts give
+\[
+ \mathbb E G_i=A/r,\quad
+ \operatorname{Var}(G_i)=\frac{A(r-1)(A+r)}{r^2(r+1)},\quad
+ \operatorname{Cov}(G_i,G_j)=-\frac{A(A+r)}{r^2(r+1)}\ (i\ne j).
+\]
+Since $U=1+G_0$, $V=t-G_k$, and $W=t-1-G_0-G_k$, substitution proves all displayed moments and the correlation assertion. For $k\ge2$, a span of $w$ has $t-w$ choices of its left endpoint and $\binom{w-1}{k-2}$ choices of its interior maximizing positions.
+\end{proof}
+
+\begin{theorem}[Unconditioned run-length profile and its moments]\label{thm:fullmaxprofile}
+Under the same conditioning, let $C_j$ count maximal consecutive runs of exactly $j$ maximizing positions. For any nonnegative integer profile $(c_j)_{j\ge1}$ satisfying $\sum_j jc_j=k$, put $r=\sum_j c_j$. Then
+\[
+ \Pr(C_j=c_j\ \text{for all }j\mid N,h,k)
+ =\frac{r!}{\prod_jc_j!}\frac{\binom{t-k+1}{r}}{\binom tk},
+\]
+with value zero for infeasible profiles. The joint probability generating polynomial is
+\[
+ \mathcal G_{t,k}(z_1,\ldots,z_k)=\frac1{\binom tk}
+ \sum_{r=1}^{\min(k,t-k+1)}\binom{t-k+1}{r}
+ \sum_{\substack{\ell_1+\cdots+\ell_r=k\\\ell_i\ge1}}
+ \prod_{i=1}^r z_{\ell_i}.
+\]
+For $k<t$ and $1\le j\le k$,
+\[
+ \mathbb E[C_j\mid N,h,k]
+ =\frac{(t-k+1)\binom{t-j-1}{k-j}}{\binom tk}.
+\]
+For $k=t$, the sole run has length $t$. Every mixed falling-factorial moment of the $C_j$ is obtained by differentiating $\mathcal G_{t,k}$ at $z_1=\cdots=z_k=1$.
+\end{theorem}
+\begin{proof}
+Choose an ordering of the $r$ run lengths, in $r!/\prod c_j!$ ways. Insert the $t-k$ unselected sites into the $r+1$ gaps, requiring at least one in each interior gap. The number of placements is $\binom{t-k+1}{r}$, independent of the run lengths. Summing the corresponding monomials gives the generating polynomial. To compute $\mathbb E C_j$, count a marked run of length $j$ across all $k$-subsets. The two boundary starts each admit $\binom{t-j-1}{k-j}$ completions; the $t-j-1$ interior starts each admit $\binom{t-j-2}{k-j}$ completions. Their sum equals $(t-k+1)\binom{t-j-1}{k-j}$ by Pascal's identity. Divide by $\binom tk$. The case $k=t$ is immediate, and differentiating a finite probability generating polynomial yields its mixed factorial moments.
+\end{proof}
+
+\begin{remark}
+The run-count law of Theorem~\ref{thm:maxclusters} and the run-length occupancy law of Theorem~\ref{thm:runoccupancy} are marginals or conditional refinements of Theorem~\ref{thm:fullmaxprofile}; they are not independent novelty claims. All results here rely on the finite-cylinder conditional-uniformity theorem, and no global orbit-distribution conclusion follows.
+\end{remark}
+
+
+\section{Threshold-exceedance runs and longest-run multiplicity}
+The preceding results concern sites attaining the \emph{maximum} valuation in a finite word. We now give a complementary, directly arithmetic application to the sites whose valuation exceeds a fixed threshold. This avoids interpreting a finite-word density as a time-frequency assertion for a single trajectory.
+
+\begin{theorem}[Haar threshold Bernoulli law]\label{thm:thresholdbridge}
+Fix $m\ge1$ and $h\ge2$. For $0\le j<m$ let $X_j(y)=\mathbf 1_{\{b(T^j(y))\ge h\}}$ for Haar-almost every $y\in\U$. For each $x\in\{0,1\}^m$, the Haar probability of $(X_0,\ldots,X_{m-1})=x$ equals
+\[
+ p_h^{\sum_j x_j}(1-p_h)^{m-\sum_jx_j},\qquad p_h=3^{1-h}.
+\]
+Consequently, conditional on $\sum_jX_j=q$, the set of occupied positions is uniform among the $\binom mq$ subsets of $\{1,\ldots,m\}$.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{thm:bernoulli}, the symbol pairs are independent under $\muU$ with probabilities $3^{-b}$. Hence the valuation symbols are independent with masses $2\cdot3^{-b}$. The threshold event at any coordinate has probability $p_h=\sum_{b\ge h}2\cdot3^{-b}=3^{1-h}$ by countable additivity. Independence gives the displayed product law. Conditional on $q$ successes, every binary word with $q$ ones has the same probability.
+\end{proof}
+
+\begin{theorem}[Joint run, endpoint and longest-run law]\label{thm:thresholdruns}
+Fix $m\ge2$, $1\le q<m$, and put $z=m-q$. For a binary word with $q$ occupied positions let $R$ be the number of occupied runs, $L$ their longest length, $M$ the number of runs of length $L$, and $E$ the number of occupied endpoints (left and right positions counted separately). Define
+\[
+ H(z,r,0)=\binom{z-1}{r},\quad H(z,r,1)=2\binom{z-1}{r-1},\quad H(z,r,2)=\binom{z-1}{r-2},
+\]
+with out-of-range binomial coefficients zero. Write $A_{\ell}(u)=u+\cdots+u^{\ell}$ for $\ell\ge1$ and $A_0(u)=0$. For $1\le a\le r$ define
+\[
+ B(q,r,\ell,a)=\binom ra[u^{q-a\ell}]A_{\ell-1}(u)^{r-a}.
+\]
+Then the number of $q$-subsets with $(R,L,M,E)=(r,\ell,a,e)$ is exactly
+\[
+ N_m(q;r,\ell,a,e)=H(z,r,e)B(q,r,\ell,a).
+\]
+In particular, the Haar probability that the threshold indicators in Theorem~\ref{thm:thresholdbridge} have these statistics is
+\[
+ N_m(q;r,\ell,a,e)\,p_h^q(1-p_h)^{m-q}.
+\]
+For $q=0$ the statistics $(R,L,M,E)$ are $(0,0,0,0)$; for $q=m$ they are $(1,m,1,2)$, including $m=1$ under the two-endpoint convention.
+\end{theorem}
+\begin{proof}
+A word with $r$ occupied runs is uniquely specified by $r$ positive run lengths summing to $q$, $r-1$ positive interior vacant gaps, and two nonnegative boundary vacant gaps. Exactly $e$ boundary gaps vanish, in $\binom2e$ choices; distributing the $z$ vacant positions among the remaining $r+1-e$ positive gaps gives $H(z,r,e)$. Independently, choose the $a$ longest runs in $\binom ra$ ways, give each length $\ell$, and give each other run a length between $1$ and $\ell-1$, with total remaining length $q-a\ell$. Coefficient extraction gives $B$. Multiplying proves the count. Theorem~\ref{thm:thresholdbridge} assigns the same Haar probability $p_h^q(1-p_h)^{m-q}$ to every word with $q$ occupied sites.
+\end{proof}
+
+\begin{proposition}[Boundary-sensitive moments and generating polynomials]\label{prop:thresholdmoments}
+Under the uniform $q$-subset law, for $m\ge2$, let $A$ count adjacent pairs of occupied positions and put $E=\mathbf1_{\{1\text{ occupied}\}}+\mathbf1_{\{m\text{ occupied}\}}$. With $p_j=(q)_j/(m)_j$ for $j\le\min(q,m)$ and $p_j=0$ otherwise,
+\[
+ \mathbb EA=(m-1)p_2,\quad
+ \mathbb EA^2=(m-1)p_2+2(m-2)p_3+(m-2)(m-3)p_4,
+\]
+\[
+ \mathbb EE=2q/m,\quad
+ \mathbb E(AE)=2p_2+2(m-2)p_3,\quad
+ \operatorname{Var}(E)=2q/m+2p_2-(2q/m)^2.
+\]
+The run count satisfies $R=q-A$, hence $\operatorname{Var}(R)=\operatorname{Var}(A)$ and $\operatorname{Cov}(R,E)=-\operatorname{Cov}(A,E)$. More explicitly,
+\[
+ \mathbb ER=\frac{q(m-q+1)}m,\qquad
+ \operatorname{Var}(R)=\frac{q(m-q)(q-1)(m-q+1)}{m^2(m-1)},
+\]
+\[
+ \operatorname{Cov}(R,E)=\frac{2q(m-q)(q-1)}{m^2(m-1)}.
+\]
+The joint polynomial $F_m(x,y,v)=\sum_{S\subseteq[m]}x^{|S|}y^{A(S)}v^{E(S)}$ is computed, for $m\ge2$, by $U_1=1$, $V_1=xv$ and
+\[
+ U_i=U_{i-1}+V_{i-1},\qquad V_i=x(U_{i-1}+yV_{i-1}),\qquad F_m=U_m+vV_m.
+\]
+For $m=1$, $F_1=1+xv^2$. Its coefficients give the complete joint law of adjacency and endpoint occupancy, and therefore of $(R,E)$ at fixed $q$.
+\end{proposition}
+\begin{proof}
+For any $j$ distinct specified sites, the probability that all are occupied is $p_j$. Among the $m-1$ adjacent edges, $m-2$ unordered pairs overlap in one site and $(m-2)(m-3)/2$ unordered pairs are disjoint; expanding $A^2$ gives its second moment. In the product $AE$ there are two edge--endpoint incidences using two sites and $2(m-2)$ using three, giving the stated expectation. Expanding $E^2$ gives its variance. The run identity $R=q-A$ and elementary simplification yield the remaining formulas. For the polynomial, appending a vacant site sends both previous terminal states to $U_i$, while appending an occupied site adds a factor $x$ and, if its predecessor was occupied, an additional $y$. The initial and terminal endpoint factors are $v$, yielding the recurrence.
+\end{proof}
+
+\begin{proposition}[Factorial moments of longest-run multiplicity]\label{prop:longestrunmoments}
+In the setting of Theorem~\ref{thm:thresholdruns}, fix a feasible conditioning event $(R,L,E)=(r,\ell,e)$. For $1\le a\le r$,
+\[
+ \mathbb E[(M)_a\mid R=r,L=\ell,E=e]
+ =\frac{(r)_a[u^{q-a\ell}]A_\ell(u)^{r-a}}
+ {[u^q]\bigl(A_\ell(u)^r-A_{\ell-1}(u)^r\bigr)}.
+\]
+The denominator is positive precisely for a feasible run-length configuration. In particular, the factorial moments are independent of the endpoint count $e$ whenever the conditioning event is nonempty. The probability generating function is
+\[
+ \frac{[u^q]\bigl((A_{\ell-1}(u)+v u^\ell)^r-A_{\ell-1}(u)^r\bigr)}
+ {[u^q]\bigl(A_\ell(u)^r-A_{\ell-1}(u)^r\bigr)}.
+\]
+\end{proposition}
+\begin{proof}
+Mark an ordered $a$-tuple of distinct longest runs, in $(r)_a$ ways, force each marked run to have length $\ell$, and allow each remaining run any length at most $\ell$. The coefficient counts precisely the resulting compositions; because $a\ge1$, at least one run has length $\ell$. The denominator counts compositions with largest part exactly $\ell$. The endpoint-gap factor $H(z,r,e)$ cancels from numerator and denominator. Marking each longest run with $v$ proves the generating-function formula.
+\end{proof}
+
+\begin{remark}
+These identities are finite combinatorial and arithmetic-density consequences, not claims of new universal run-counting methods or of independence along an individual integer orbit. The analogous conditional results for sites attaining the exact valuation maximum appear earlier; the threshold law above gives a distinct unconditional Bernoulli-weighted application.
+\end{remark}
+
+\section{A necessary algebraic condition for periodic itineraries}
+The finite-word affine identity can be used to test a proposed periodic itinerary, but local congruence compatibility alone is not sufficient to produce a cycle.
+\begin{proposition}[Cycle closure test]\label{prop:cycle}
+If a positive integer $n\in D$ has period dividing $m$ and its first $m$ symbols form $w$, then
+\begin{equation}\label{eq:cycle}
+(3^B-4^m)n=C_w.
+\end{equation}
+In particular $3^B>4^m$, and $3^B-4^m$ must divide $C_w$. Conversely, if the positive integer $n=C_w/(3^B-4^m)$ is defined and direct iteration verifies the exact prescribed symbols $w$, then $T^m(n)=n$.
+\end{proposition}
+\begin{proof}
+Substitute $T^m(n)=n$ into \eqref{eq:affine}. Since $C_w>0$ and $n>0$, its coefficient $3^B-4^m$ must be positive. Divisibility follows. Conversely, the symbol verification makes \eqref{eq:affine} valid; then \eqref{eq:cycle} implies $T^m(n)=n$.
+\end{proof}
+\begin{remark}
+The proposition is a finite arithmetic filter, not a classification of all cycles. It does not justify replacing symbol verification by a modular condition, nor does it imply the absence of unobserved cycles.
+\end{remark}
+
+\begin{proposition}[Parity and residue restrictions on consecutive states]\label{prop:modfour}
+Let $n\in D$, let $d=d(n)$ and $b=b(n)$, and put $n'=T(n)$. Then
+\begin{equation}\label{eq:modfour}
+n'\equiv (-1)^b d\pmod 4.
+\end{equation}
+In particular, $d=1$ forces $n'$ to be odd, whereas $d=2$ forces $n'\equiv 2\pmod4$. Hence a proposed symbolic itinerary with an independently prescribed successor residue modulo $4$ is impossible unless it satisfies \eqref{eq:modfour} at each transition.
+\end{proposition}
+\begin{proof}
+The defining relation $3^b n'=4n+d$ gives $3^b n'\equiv d\pmod4$. As $3^{-1}\equiv3\equiv-1\pmod4$, multiplication by $3^{-b}$ proves \eqref{eq:modfour}. The two parity consequences follow immediately.
+\end{proof}
+\begin{remark}
+The residue restriction is necessary but not sufficient for the existence of a positive integer periodic orbit. In conjunction with Proposition~\ref{prop:cycle}, it is a computationally inexpensive rejection criterion; the later single-divisibility criterion supplies an exact test for complete cyclic words. No assertion of novelty relative to earlier versions is made on the basis of this elementary congruence alone.
+\end{remark}
+
+
+\section{Congruence synchronization along individual edges}
+\begin{proposition}[One-step ternary transition classes]\label{prop:ternaryedge}
+Fix $b\ge1$, $r,t\in\{1,2\}$, and let $d_r=3-r$. There is exactly one residue class of inputs modulo $3^{b+1}$ with $n\equiv r\pmod3$, $b(n)=b$, and $T(n)\equiv t\pmod3$; it is
+\[
+ n\equiv4^{-1}(3^bt-d_r)\pmod{3^{b+1}}.
+\]
+Consequently, for fixed $b,t$ there are exactly two such classes, one for each input residue $r$.
+\end{proposition}
+\begin{proof}
+The equation $4n+d_r\equiv3^bt\pmod{3^{b+1}}$ has a unique solution because $4$ is invertible. Its reduction modulo $3$ is $n\equiv-d_r\equiv r\pmod3$. As $3\nmid t$, the numerator has exact $3$-adic valuation $b$, and division by $3^b$ gives the desired terminal residue. The converse is immediate.
+\end{proof}
+\begin{corollary}[Parity synchronization on cycles]\label{cor:paritycount}
+For every edge $n\mapsto T(n)$, the successor is even if and only if $n\equiv1\pmod3$; every even successor is $2\pmod4$. On a periodic orbit, the number of even states equals the number of states congruent to $1\pmod3$.
+\end{corollary}
+\begin{proof}
+The edge congruence \eqref{eq:modfour} gives an even successor precisely when $d(n)=2$, equivalently $n\equiv1\pmod3$. Summing the indicator identity over a cyclic orbit proves the count.
+\end{proof}
+
+\begin{proposition}[Successor residues modulo $8$ and $16$]\label{prop:edge2adic}
+For an edge $n\mapsto y$ with exponent $b$, the exact congruence is
+\[
+ y\equiv3^{-b}(4n+d(n))\pmod{2^K}\qquad(K\ge2).
+\]
+Modulo $8$, writing $\epsilon=n\bmod2$, the residue of $y$ is determined by the following table:
+\[
+\begin{array}{c|cc}
+ (\epsilon,n\bmod3)&b\text{ even}&b\text{ odd}\\\hline
+ (0,1)&2&6\\ (1,1)&6&2\\ (0,2)&1&3\\ (1,2)&5&7
+\end{array}\pmod8.
+\]
+Modulo $16$, if $n\equiv2\pmod3$, the edge data $(n\bmod4,y\bmod16)$ recover $b\bmod4$ uniquely. If $n\equiv1\pmod3$, the same data recover only $b\bmod2$; the residues $b$ and $b+2$ cannot be distinguished by this congruence.
+\end{proposition}
+\begin{proof}
+The displayed relation follows from the integer edge equation. Modulo $8$, $3^{-b}\equiv3^b$ and $4n$ depends only on $n\bmod2$, yielding the table. Modulo $16$, $3$ has order $4$. For $d=1$, the factor $4n+1$ is odd and its four translates under multiplication by $3^{-b}$ are distinct. For $d=2$, it has exact $2$-adic valuation $1$, so cancellation leaves a unit congruence modulo $8$, where $3$ has order $2$.
+\end{proof}
+
+\begin{theorem}[Recovery of valuation exponents at binary precision]\label{thm:binaryrecovery}
+Fix $K\ge4$ and an actual edge $n\mapsto y$ with $d=d(n)$ and $e=v_2(y)=v_2(d)\in\{0,1\}$. The residues of $n$ and $y$ modulo $2^K$, together with $n\bmod3$, determine $b(n)$ uniquely modulo $2^{K-e-2}$. In particular, the recoverable exponent moduli are $2^{K-2}$ for $d=1$ and $2^{K-3}$ for $d=2$.
+\end{theorem}
+\begin{proof}
+After dividing the exact equation $3^b y=4n+d$ by $2^e$, both factors $y/2^e$ and $(4n+d)/2^e$ are odd. The given residues determine their quotient modulo $2^{K-e}$, hence determine $3^b$ modulo that power. The multiplicative order of $3$ modulo $2^q$ is $2^{q-2}$ for $q\ge3$, so $b$ is uniquely determined modulo the stated order. This is recovery of a residue class, not of the unbounded integer $b$.
+\end{proof}
+
+\section{Exact realizability of periodic symbolic words}
+For a cyclic word $w=((d_0,b_0),\ldots,(d_{m-1},b_{m-1}))$, let $B=\sum_i b_i$, $A=3^B-4^m$, and define $C_s$ by cyclically rotating the expression $C_w$ in \eqref{eq:BC} to begin at position $s$.
+\begin{theorem}[One-divisibility periodic-word criterion]\label{thm:singlediv}
+A prescribed cyclic word $w$ is realized by a positive periodic orbit of $T$ with the indicated marked start if and only if
+\[
+ A>0\qquad\text{and}\qquad A\mid C_0.
+\]
+When these conditions hold, the states are $n_s=C_s/A$, and the period divides $m$. If the symbol word has least cyclic period $m$, the orbit has least period $m$.
+\end{theorem}
+\begin{proof}
+Necessity is Proposition~\ref{prop:cycle}. For sufficiency, the cyclic polynomials obey
+\[
+ 3^{b_s}C_{s+1}=4C_s+d_s A.
+\]
+Also $A\equiv-4^m\equiv-1\pmod3$, so $\gcd(A,3)=1$. Starting with $A\mid C_0$, the displayed identity gives $A\mid C_1$, and induction around the cycle gives $A\mid C_s$ for every $s$. Thus all $n_s=C_s/A$ are positive integers satisfying $3^{b_s}n_{s+1}=4n_s+d_s$. Reducing the cyclic polynomial modulo $3$ gives $C_s\equiv d_s\pmod3$, and $A\equiv-1\pmod3$; hence $n_s\equiv-d_s\pmod3$. This is precisely the offset rule, and $3\nmid n_{s+1}$ forces the valuation of $4n_s+d_s$ to be exactly $b_s$. Therefore each edge is a genuine application of $T$. The period assertion follows from the determinism of the symbol coding.
+\end{proof}
+\begin{remark}
+The criterion strengthens the elementary closure filter by proving that no separate local offset or exact-valuation tests are needed for a cyclic word satisfying the single divisibility condition. It does not classify all positive cycles.
+\end{remark}
+
+\section{Monotonicity and exclusions of valuation words}
+\begin{theorem}[Strict direction and cyclic extrema]\label{thm:extrema}
+For every admissible $n$, $T(n)>n$ if $b(n)=1$, whereas $T(n)<n$ if $b(n)\ge2$. Consequently, every positive periodic orbit contains both types of valuation. A state on such an orbit is a strict local maximum exactly when its incoming valuation is $1$ and its outgoing valuation is at least $2$; it is a strict local minimum exactly in the reverse case. The numbers of local maxima and local minima agree, and a cycle of length $m$ has at most $\lfloor m/2\rfloor$ local maxima.
+\end{theorem}
+\begin{proof}
+For $b=1$, $(4n+d)/3>n$; for $b\ge2$, $(4n+d)/3^b\le(4n+2)/9<n$ for $n\ge1$. A strictly increasing or strictly decreasing sequence cannot close into a positive cycle, so both valuation types must occur. A change from an increasing to a decreasing edge is precisely a strict local maximum, and the reverse change is a strict local minimum. The cyclic binary word recording increasing edges has equally many transitions of each type. Each local maximum requires at least two edges in the alternating run decomposition, giving the bound.
+\end{proof}
+
+\begin{theorem}[Effective cutoff for one unknown cyclic valuation]\label{thm:cutoff}
+Fix $m\ge2$. Let $b_0,\ldots,b_{m-2}\ge1$ be fixed. Define
+\[
+S=\sum_{i=0}^{m-2}b_i,\qquad P_j=\sum_{i<j}b_i\quad(0\le j\le m-1),
+\]
+and
+\[
+ U=2\sum_{j=0}^{m-1}4^{m-1-j}3^{P_j}.
+\]
+No positive periodic orbit has valuation word $(b_0,\ldots,b_{m-2},L)$ if
+\[
+ 3^{S+L}>4^m+U.
+\]
+Thus for fixed other valuations only finitely many closing exponents $L$ can occur, regardless of the offsets. In particular, the cyclic valuation word with $m-1$ entries equal to $1$ and final entry $L$ is impossible whenever
+\[
+ 3^{m-1+L}>3\cdot4^m-2\cdot3^m.
+\]
+\end{theorem}
+\begin{proof}
+In the affine closure identity, the positive integer starting state satisfies $(3^{S+L}-4^m)n_0=C_w$, where $C_w\le U$ because every $d_j\le2$. The sum $C_w$ does not involve the last exponent $L$, since its coefficient is the final term with $P_{m-1}=S$. If $3^{S+L}-4^m>U$, the left side is strictly larger than $U$ because $n_0\ge1$, a contradiction. For the specified family $P_j=j$ and $U=2\sum_{j=0}^{m-1}4^{m-1-j}3^j=2(4^m-3^m)$, giving the stated threshold.
+\end{proof}
+\begin{remark}
+These exclusions concern symbolic valuation words, not a proof of global convergence or of the absence of additional positive cycles. The novelty of the individual elementary restrictions relative to existing literature remains subject to a separate priority audit.
+\end{remark}
+
+
+\section{Local divisibility sieves for candidate cycles}
+Let $b_0,\ldots,b_{m-1}\ge1$, $B=\sum b_i$, $P_j=\sum_{i<j}b_i$, and
+\[
+ A=3^B-4^m,\qquad c_j=4^{m-1-j}3^{P_j},\qquad C(\boldsymbol d)=\sum_{j=0}^{m-1}c_jd_j.
+\]
+These quantities are attached to a proposed cycle, not to an arbitrary integer trajectory.
+\begin{proposition}[Prime-divisor and composite-divisor filters]
+If a positive periodic orbit realizes the proposed valuation word, then $A>0$ and, for every divisor $q>1$ of $A$, its offset word satisfies
+\[
+ \sum_{j=0}^{m-1}c_jd_j\equiv0\pmod q,\qquad d_j\in\{1,2\}.
+\]
+In particular, if no binary offset word satisfies this congruence for one divisor $q$ of $A$, the valuation word is impossible. Conversely, passing any proper-divisor filter alone does not establish a periodic orbit.
+\end{proposition}
+\begin{proof}
+The affine cycle identity is $An_0=C(\boldsymbol d)$; reduction modulo $q$ gives necessity. A congruence modulo a proper divisor need not imply divisibility by $A$, and even full divisibility must be applied to the actual offset word.
+\end{proof}
+\begin{theorem}[Saturation of an unrestricted local sieve]\label{thm:saturation}
+Let $q>1$ divide $|A|$, and let
+\[
+ \mathcal S_m(q)=\left\{\sum_{j=0}^{m-1}c_jd_j\bmod q:d_j\in\{1,2\}\right\}.
+\]
+Then $|\mathcal S_m(q)|\ge\min(q,m+1)$. In particular, if $m\ge q-1$, the residue zero is attained by at least one formal offset word. This word need not be dynamically realizable.
+\end{theorem}
+\begin{proof}
+Since $A$ is odd and $A\equiv-4^m\not\equiv0\pmod3$, we have $\gcd(q,6)=1$, and each $c_j$ is a unit modulo $q$. Write $d_j=1+\epsilon_j$, $\epsilon_j\in\{0,1\}$, and define $R_0=\{0\}$ and $R_{j+1}=R_j\cup(R_j+c_j)$ in $\Z/q\Z$. If $R_j$ is nonempty and proper, equality $R_j+c_j=R_j$ would imply invariance under a generator of the additive group, hence $R_j=\Z/q\Z$, a contradiction. Therefore the cardinality grows by at least one until it reaches $q$. Finally $\mathcal S_m(q)$ is the translate of $R_m$ by $\sum_jc_j$.
+\end{proof}
+\begin{proposition}[Exact finite residue sieve]
+For $q\mid |A|$, the recurrence $R_0=\{0\}$, $R_{j+1}=R_j\cup(R_j+c_j)$ computes exactly the residues attainable by formal offsets. The congruence $C(\boldsymbol d)\equiv0\pmod q$ is soluble if and only if $-\sum_jc_j\in R_m$. Full periodicity is decided by Theorem~\ref{thm:singlediv}, using $q=A$ and a positive starting state.
+\end{proposition}
+\begin{proof}
+Induction shows that $R_j$ is precisely the set of subset sums of $c_0,\ldots,c_{j-1}$. The translation $d_j=1+\epsilon_j$ proves the criterion.
+\end{proof}
+
+\section{Cycle-height bounds and ascent frequency}
+\begin{theorem}[Product identity and strict valuation strip]\label{thm:strip}
+For any positive periodic orbit of length $m$, with valuations $b_i$, offsets $d_i$, and $B=\sum_i b_i$,
+\[
+ \frac{3^B}{4^m}=\prod_{i=0}^{m-1}\left(1+\frac{d_i}{4n_i}\right),
+ \qquad 4^m<3^B<6^m.
+\]
+If $n_{\min}$ and $n_{\max}$ denote the smallest and largest states, then
+\[
+ \left(1+\frac1{4n_{\max}}\right)^m
+ \le\frac{3^B}{4^m}\le
+ \left(1+\frac1{2n_{\min}}\right)^m.
+\]
+\end{theorem}
+\begin{proof}
+Divide $3^{b_i}n_{i+1}=4n_i+d_i$ by $4n_i$ and multiply around the cycle; the state ratios telescope. Each factor $4+d_i/n_i$ is strictly greater than $4$ and at most $6$. Equality with $6$ in the product would require every $n_i=1$ and $d_i=2$, impossible because $T(1)=2$. Bounding $1\le d_i\le2$ and $n_{\min}\le n_i\le n_{\max}$ gives the remaining inequalities.
+\end{proof}
+\begin{corollary}[No fixed point; unique two-cycle]\label{cor:twocycle}
+The map has no positive fixed point. Its only orbit of exact period two is $1\mapsto2\mapsto1$, up to rotation.
+\end{corollary}
+\begin{proof}
+For $m=1$, the strict strip would give $4<3^B<6$, impossible. For $m=2$, it gives $16<3^B<36$, so $B=3$ and the valuations are $1,2$ in some order. Rotate to $b_0=1,b_1=2$. The closure equation is $11n_0=4d_0+3d_1$, whose right side belongs to $\{7,10,11,14\}$. Only $11$ is divisible by $11$, forcing $(d_0,d_1,n_0)=(2,1,1)$. Direct evaluation gives $T(1)=2$, $T(2)=1$ with the stated valuations.
+\end{proof}
+\begin{corollary}[Mandatory ascent frequency]\label{cor:ascent}
+If $a$ of the $m$ valuations on a positive cycle equal $1$, then
+\[
+ 3^{2m-a}<6^m,\qquad
+ a>(2-\log_3 6)m,
+ \qquad a\ge\lfloor(2-\log_3 6)m\rfloor+1.
+\]
+\end{corollary}
+\begin{proof}
+The other $m-a$ valuations are at least $2$, so $B\ge a+2(m-a)=2m-a$. Combine this with $3^B<6^m$ from Theorem~\ref{thm:strip}.
+\end{proof}
+\begin{proposition}[Finite search bound at a fixed period]
+For a proposed length $m$ and valuation sum $B$, a positive periodic orbit can exist only if $4^m<3^B<6^m$ and its minimum state $L$ satisfies
+\[
+ 3^B(2L)^m\le4^m(2L+1)^m.
+\]
+For each fixed $m$, these necessary restrictions reduce the search for all cycles whose least period divides $m$ to finitely many candidate least states; every candidate must still be checked by direct iteration.
+\end{proposition}
+\begin{proof}
+Use the upper bound in Theorem~\ref{thm:strip} with $n_{\min}=L$ and clear positive denominators. For fixed $m,B$ with $3^B>4^m$, the displayed inequality fails for all sufficiently large $L$. The strict strip permits only finitely many integer values of $B$ for fixed $m$. Iterating the finitely many admissible starting states and testing closure is therefore exhaustive for that period, without providing a uniform bound on periods.
+\end{proof}
+
+\section{Cyclic residue constraints at powers of two}
+\begin{proposition}[Cyclic successor balance]
+For any positive cycle $(n_i)_{i\bmod m}$, the number of states congruent to $1\pmod3$ equals the number of even states. More precisely, for each residue $r\pmod{2^K}$, $K\ge2$,
+\[
+ \#\{i:n_{i+1}\equiv r\pmod{2^K}\}
+ =\#\{i:n_i\equiv r\pmod{2^K}\}.
+\]
+Every transition must satisfy
+\[
+ n_{i+1}\equiv3^{-b_i}(4n_i+d_i)\pmod{2^K}.
+\]
+At $K=3$ and $K=4$ these specialize to the exact successor tables and binary-precision recovery described in Proposition~\ref{prop:edge2adic} and Theorem~\ref{thm:binaryrecovery}.
+\end{proposition}
+\begin{proof}
+The first assertion follows because the successor is even precisely when $d_i=2$, equivalently $n_i\equiv1\pmod3$. The second is the invariance of residue counts under cyclic index shift. The transition congruence is the defining integer edge equation reduced modulo $2^K$ and multiplied by the inverse of $3^{b_i}$.
+\end{proof}
+
+
+\section{Scope of the symbolic probability laws}
+The measurable coding theorem gives a probability-preserving conjugacy on the $3$-adic units, modulo the null exceptional set. Consequently, infinite sums over valuation words, threshold events, modular statistics of unbounded valuation sums, and run-count distributions are rigorous under normalized Haar measure. For a fixed prescribed finite symbol word, its arithmetic cylinder is a finite union of residue classes and has the same numerical weight as its Haar measure. Likewise, conditioning on a fixed total valuation yields finite unions of such cylinders and exact relative natural-density formulas.
+
+\begin{remark}[Why the two probability spaces must not be conflated]
+The equality of cylinder weights does not in itself allow an infinite disjoint union of cylinders to be interchanged with the limit defining natural density. In particular, the Haar probability $\muU\{x:b(T^j x)\ge h\}=3^{1-h}$ for $j>0$ does not, without an additional tightness argument, establish the corresponding natural density for positive starting integers. All unbounded-valuation threshold and modular laws in this article, including the unconditional concentration and moment identities, are therefore stated for Haar measure. No assertion is made about frequencies along a specified positive-integer orbit.
+\end{remark}
+
+The inverse-branch construction and entropy formula are independently checkable through finite congruences, but finite computations cannot establish the measurable conjugacy or novelty relative to the published literature. A systematic literature comparison and independent referee review remain necessary before claiming priority or submission readiness.
+
+\section{Examples and reproducible arithmetic checks}
+\begin{example}[One symbol]
+For $(d,b)=(2,1)$, the cylinder is $4n+2\equiv3t\pmod9$ with $t=1,2$. Solving gives $n\equiv7,1\pmod9$, respectively. Both residues satisfy $n\equiv1\pmod3$ and $v_3(4n+2)=1$. Their combined absolute density is $2/9$ and relative density in $D$ is $1/3$.
+\end{example}
+\begin{example}[A two-symbol cylinder]
+For $w=((2,1),(1,2))$, $B=3$ and $C_w=4\cdot2+3\cdot1=11$. The two classes modulo $3^4=81$ are $n\equiv16^{-1}(27t-11)\pmod{81}$ for $t=1,2$. The absolute density is $2/81$. The terminal residues $t$ are not arbitrary integers: they denote unit residues modulo $3$.
+\end{example}
+
+The accompanying verification scripts independently enumerate finite words, residue classes, and binary run configurations. In particular, exact enumeration of binary strings of length at most $12$ checks the joint run--endpoint--longest-run coefficients and the conditional run-count moments; enumeration through length $11$ checks factorial moments of longest-run multiplicity. These finite checks test implementations and boundary conventions; the theorems above are proved algebraically and do not depend on the tested search bounds.
+
+\section{Limitations, relationship to prior work, and conclusion}
+The present map is the $4k+1(2)$ ternary rule, not the $4k-1(2)$ rule or a random $4k\pm1$ model. The author's first two foundational studies report finite exhaustive classifications of admissible starts through $10^9$ and $10^{11}$, respectively \cite{Banazadeh1e9,Banazadeh1e11}. These are finite computational claims and are not reproduced as global theorems here. The subsequent V3 paper \cite{BanazadehV3} develops inverse trees, certified basin-growth results, spectral obstructions, exact one-step valuation densities and initial-state logarithmic drift, and finite-period exclusions. In particular, the one-step distribution $\mathbb P(b=j)=2/3^j$ and its first moments already appear there; they are \emph{background}, not a novel discovery of this manuscript.
+
+The convention used in the two initial computational studies is $v=v_3(G(n))$ for $G(n)=(4n+d(n))/3$, whereas the present work and the V3 update use $b=v_3(4n+d(n))=v+1$. Thus the reported $\mathbb P(v=k)=2/3^{k+1}$ and $\mathbb P(b=j)=2/3^j$ are equivalent after reindexing. The cycles $(1,2)$ and $(7,10,14,19,26,35,47)$ also belong to the author's prior work and are cited here as examples, not as new discoveries.
+
+The distinct contribution sought here is the systematic treatment of \emph{full finite offset--valuation words}: exact arithmetic cylinders and terminal congruence fibers, a measurable one-sided Bernoulli coding of the $3$-adic unit system, and explicit joint finite-word composition, occupancy, run and extremal-position formulas. Some of these identities may be standard or implicit in existing literature; no claim of global priority is made. The titles, dates and authorship below have been transcribed from the three PDF manuscripts supplied by the author, who confirms that they are his works on this map. Live DOI-registration metadata and external-literature priority have not been independently verified, and an independent mathematical referee review remains outstanding.
+
+The Bernoulli conjugacy concerns normalized Haar measure on $\Z_3^\times$, while arithmetic density formulas apply to fixed finite integer cylinders. Neither implies convergence of every positive integer orbit, absence of other cycles, or an iid time-series law for any particular orbit.
+
+\begin{thebibliography}{9}
+\bibitem{Banazadeh1e9} F.~Banazadeh, \emph{A Ternary $(4k+1(2))/3$ Collatz-Type Map with Two Attracting Cycles: Theoretical Analysis and Exhaustive Computational Verification up to $10^9$}, author-supplied manuscript dated 3 September 2026, \href{https://doi.org/10.5281/zenodo.22279137}{doi:10.5281/zenodo.22279137}.
+\bibitem{Banazadeh1e11} F.~Banazadeh, \emph{A Ternary $(4k+1(2))/3$ Collatz-Type Map with Two Attracting Cycles: Theoretical Analysis and Exhaustive Computational Verification up to $10^{11}$}, author-supplied manuscript dated 18 September 2026, \href{https://doi.org/10.5281/zenodo.22823314}{doi:10.5281/zenodo.22823314}.
+\bibitem{BanazadehV3} F.~Banazadeh, \emph{A Ternary $(4k+1(2))/3$ Collatz-Type Map: Algebraic Inverse Trees, Certified Basin Growth, and Spectral Obstructions}, V3, author-supplied manuscript dated 13 November 2026, \href{https://doi.org/10.5281/zenodo.24200922}{doi:10.5281/zenodo.24200922}.
+\bibitem{Haar} A.~Weil, \emph{L'int\'egration dans les groupes topologiques et ses applications}, Hermann, Paris, 1940.
+\bibitem{Walters} P.~Walters, \emph{An Introduction to Ergodic Theory}, Springer, 1982.
+\end{thebibliography}
+\end{document}
