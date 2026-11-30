@@ -1,14 +1,9 @@
-yaml
-
-note_add
-ویرایش با Canvas
 cff-version: 1.2.0
-message: "If you use this software, please cite it as below."
+message: "If you use this research or its computational resources, please cite this repository and the relevant original publication."
 authors:
   - family-names: "Banazadeh"
     given-names: "Farhad"
-    orcid: "https://orcid.org/0009-0008-8373-1994"  # شناسه ارکید شما
-title: "sequence-computations"
-version: 1.0.0
-date-released: 2026-09-04
-url: "https://github.com/FarhadBanazadeh/sequence-computations"
+    orcid: "https://orcid.org/0009-0004-7023-0298"
+title: "Collatz and Collatz-Type Maps"
+url: "https://github.com/FarhadBanazadeh/collatz-and-collatz-type-maps"
+type: software
