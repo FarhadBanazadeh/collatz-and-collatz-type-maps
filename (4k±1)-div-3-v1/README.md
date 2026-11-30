@@ -236,7 +236,23 @@ This directory preserves Version 1 of the research, corresponding to the computa
 
 Subsequent research versions and extended computational investigations are maintained separately to preserve the original scientific record and the development of the research.
 
-## 12. Publication and Citation
+## 12. OEIS Integration
+
+[![OEIS](https://img.shields.io/badge/OEIS-A185023-green)](https://oeis.org/A185023)
+
+The ternary Collatz-type map investigated in this manuscript is associated with the integer sequence **A185023** in The On-Line Encyclopedia of Integer Sequences (OEIS).
+
+The sequence concerns the number of iterations required for a positive integer to reach the fixed point 1 under the corresponding ternary map.
+
+- **OEIS identifier:** A185023
+- **Original sequence author:** Michel Lagneau
+- **Research contributor:** Farhad Banazadeh
+- **OEIS entry:** https://oeis.org/A185023
+- **Related research manuscript:** https://doi.org/10.5281/zenodo.22195652
+
+The original sequence authorship is acknowledged and distinguished from the subsequent mathematical and computational research contributions.
+
+## 13. Publication and Citation
 
 **Banazadeh, Farhad (2026).**
 
@@ -261,7 +277,7 @@ Zenodo.
 }
 ```
 
-## 13. Author and Research Profiles
+## 14. Author and Research Profiles
 
 **Farhad Banazadeh**  
 Independent Mathematical Researcher
@@ -272,7 +288,7 @@ Independent Mathematical Researcher
 - [Zenodo Research Manuscript](https://doi.org/10.5281/zenodo.22195652)
 - [Collatz and Collatz-Type Maps Research Repository](https://github.com/FarhadBanazadeh/collatz-and-collatz-type-maps)
 
-## 14. Research Keywords
+## 15. Research Keywords
 
 Number Theory · Collatz-Type Maps · Ternary Collatz Map · Generalized Collatz Conjecture · Integer Dynamics · Modular Arithmetic · Residue Classes · Stopping Times · Orbit Altitude · Logarithmic Drift · Computational Verification · Computational Number Theory · Reproducible Research
 
