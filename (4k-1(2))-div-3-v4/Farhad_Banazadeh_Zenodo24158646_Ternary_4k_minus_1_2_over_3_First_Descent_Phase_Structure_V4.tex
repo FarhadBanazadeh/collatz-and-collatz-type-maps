@@ -1,0 +1,935 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+% Witness-style left margin: matching 71.09pt and 75.20pt vertical gaps.
+% The three labels share the witness's 6.97pt font and upward rotation.
+\AddToHook{shipout/foreground}{%
+\begin{tikzpicture}[remember picture,overlay]
+\coordinate (marginCenter) at ([xshift=14.72pt]current page.west);
+\node[rotate=90,anchor=center,inner sep=0pt,text=green!50!black,font=\fontsize{6.97}{7.5}\selectfont] at ([yshift=77.0pt]marginCenter) {\href{https://orcid.org/0009-0004-7023-0298}{ORCID} / \href{https://github.com/}{GITHUB}};
+\node[rotate=90,anchor=center,inner sep=0pt,text=gray,font=\fontsize{6.97}{7.5}\selectfont] at ([yshift=-6.65pt]marginCenter) {V4 [NT] 12 Nov 2026};
+\node[rotate=90,anchor=center,inner sep=0pt,text=cyan!65!black,font=\fontsize{6.97}{7.5}\selectfont] at ([yshift=-99.05pt]marginCenter) {\href{https://doi.org/10.5281/zenodo.24158646}{10.5281/zenodo.24158646}};
+\end{tikzpicture}%
+}
+\setlength{\parskip}{.25em}
+\setlength{\parindent}{1.2em}
+\pagestyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\SSS}{\mathcal S}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\title{\textbf{Phase Structure and Limiting Laws for First-Descent Densities\\in the $(4k-1(2))/3$ Ternary Collatz-Type Map}\\[5pt]\large An arithmetic transfer of geometric-barrier asymptotics}
+\author{Farhad Banazadeh\\\small ORCID: 0009-0004-7023-0298}
+\date{11 November 2026}
+\begin{document}\maketitle
+\begin{abstract}
+For the accelerated map $T(n)=(4n-r(n))/3^{\nu_3(4n-r(n))}$ on positive integers not divisible by $3$, where $r(n)\in\{1,2\}$ is the residue of $n$ modulo $3$, we study the natural density $D_m$ of starting numbers whose orbit first falls below its starting value at step $m$. Using the strict Spitzer factorization, a lattice local limit theorem, an independent convolution proof of the geometric-barrier phase asymptotic, and the fixed-depth density transfer established in the foundational V3 study, we derive $D_m=\rho^m m^{-3/2}(L(\{m\alpha\})+o(1))$, with $\alpha=\log_3 4$ and an explicit right-continuous phase function $L$. We describe its signed jumps, derivative in the sense of distributions, and exact total variation. We show that the phase function is nonnegative, that none of its Fourier coefficients vanish, and that its variance has a certified positive lower bound. We also find the limiting distribution of the normalized densities. The limiting distribution assigns zero probability to each single value. We also give an exact finite certificate excluding nonconstant positive cycles of primitive period at most seven except the known four-cycle. All computational claims are separated from analytic assertions. No global convergence or exclusion of longer cycles is claimed.
+\end{abstract}
+
+
+\section{Introduction and provenance}
+This article concerns the \emph{original arithmetic map}
+\begin{gather}\label{eq:map}
+\SSS=\{n\ge1:3\nmid n\},\qquad T(n)=\frac{4n-r(n)}{3^{a(n)}},\\
+r(n)\equiv n\pmod3,\quad r(n)\in\{1,2\},\quad a(n)=\nu_3(4n-r(n)).
+\end{gather}
+The foundational V3 manuscript \cite{V3} provides an exact $3$-adic description, the fixed-depth natural-density transfer, and the algebraic cycle identity. A separate probabilistic manuscript by F. Banazadeh, identified in the unnumbered source note below, studies a related \emph{iid geometric strict-barrier model} for a different integer map. Here we give an independent derivation of the needed phase asymptotic from the strict Spitzer factorization and the lattice local limit theorem, rather than assuming that manuscript's phase theorem. We do not claim that the two integer maps have the same dynamics. Classical fluctuation identities go back to Sparre Andersen and Spitzer \cite{Andersen,Spitzer}.
+
+The contribution here is the phase of the \emph{first-descent density} for \eqref{eq:map}, together with its variation, spectral, and distributional consequences. Claims of priority beyond the two cited manuscripts are not made without a comprehensive literature review. A companion computational pack documents exact finite tests, directed-rounding certificates, and floating-point checks that are not formal certificates.
+
+\section{Exact density input and the geometric model}
+Define the first strict descent time
+\[
+\tau(n)=\inf\{j\ge1:T^j(n)<n\},\qquad \inf\varnothing=\infty.
+\]
+For $A\subseteq\SSS$, write $d_{\SSS}(A)=\lim_{X\to\infty}\#(A\cap[1,X]) /\#(\SSS\cap[1,X])$, when the limit exists. Let $a_1,a_2,\dots$ be independent with
+\[
+\PP(a_i=k)=\frac2{3^k}\quad(k\ge1),\qquad A_n=\sum_{i=1}^n a_i,\qquad \alpha=\log_3 4.
+\]
+Set $h_0=1$ and
+\begin{equation}\label{eq:h}
+h_n=\PP(A_j<\alpha j\text{ for }1\le j\le n),\qquad
+b_n=\PP(A_n<\alpha n).
+\end{equation}
+The number $\alpha$ is irrational: otherwise $3^p=4^q$ for positive integers $p,q$, impossible by unique factorization. Hence all barrier inequalities are strict with no equality case.
+
+\begin{proposition}[Fixed-depth arithmetic transfer, V3 \cite{V3}]\label{prop:transfer}
+For every fixed $m\ge0$, the set $\{n\in\SSS:\tau(n)>m\}$ has relative natural density $h_m$. Consequently, for $m\ge1$,
+\begin{equation}\label{eq:D}
+D_m:=d_{\SSS}\{n:\tau(n)=m\}=h_{m-1}-h_m.
+\end{equation}
+\end{proposition}
+\begin{proof}
+The fixed-depth transfer in \cite{V3} identifies the first set, up to finitely many exceptional seeds, with the union of valuation cylinders satisfying $A_j<\alpha j$ for $1\le j\le m$. The $3$-adic cylinder measures are products of $2/3^k$, giving $h_m$. Subtracting the nested densities for $m-1$ and $m$ gives \eqref{eq:D}. This argument takes the seed-size limit at \emph{fixed} $m$.
+\end{proof}
+
+\begin{proposition}[Explicit finite-seed transfer cutoff]\label{prop:cutoff}
+For $j\ge1$, put $k_j=\lfloor j\log_3 4\rfloor$ (with $k_0=0$), and define
+\[
+ C_j=2\sum_{i=1}^{j}4^{j-i}3^{k_{i-1}},\qquad
+ \Delta_j=4^j-3^{k_j}>0,\qquad
+ Q_m=\max_{1\le j\le m}\frac{C_j}{\Delta_j}.
+\]
+For every $n\in\SSS$ with $n>Q_m$, the two conditions
+\[
+ T^j(n)\ge n\quad(1\le j\le m),\qquad
+ \sum_{i=1}^j a(T^{i-1}(n))<j\log_3 4\quad(1\le j\le m)
+\]
+are equivalent. In particular, all exceptional seeds at depth $m$ belong to
+$\SSS\cap[1,\lfloor Q_m\rfloor]$.
+\end{proposition}
+\begin{proof}
+Write $x_i=T^i(n)$, $a_i=a(x_{i-1})$, $r_i=r(x_{i-1})$,
+$A_i=\sum_{t=1}^i a_t$, and $A_0=0$. Iterating the defining relation gives
+\[
+ 3^{A_j}x_j=4^jn-E_j,\qquad
+ E_j=\sum_{i=1}^j4^{j-i}r_i3^{A_{i-1}}>0.
+\]
+If $A_j\ge j\log_3 4$, then $3^{A_j}>4^j$, so $x_j<n$.
+Conversely, suppose the barrier holds through step $j$. Then
+$A_i\le k_i$ for $i\le j$, and $r_i\le2$, whence $E_j\le C_j$ and
+$4^j-3^{A_j}\ge\Delta_j$. For $n>Q_m$,
+\[
+ 3^{A_j}(x_j-n)=(4^j-3^{A_j})n-E_j
+ \ge\Delta_jn-C_j>0.
+\]
+Thus no descent occurs at any barrier-surviving step. These arguments
+hold for every $j\le m$.
+\end{proof}
+
+\begin{remark}[Finite-depth exact audit and its scope]\label{rem:depth300}
+An accompanying integer-only script verifies the equivalence in
+Proposition~\ref{prop:cutoff} for \emph{all} admissible positive seeds and
+all depths $1\le m\le300$. It computes $k_j$ by exact integer comparisons,
+finds $\lfloor Q_{300}\rfloor=6696$, and tests the $4464$ admissible seeds
+at or below this threshold, with no discrepancy. Larger seeds are covered
+by Proposition~\ref{prop:cutoff}. This is a finite, reproducible
+computer-assisted statement, not an all-depth theorem. For a prescribed
+valuation word, the associated seeds may form a finite union of residue
+classes; one should not assume a single residue class without also
+specifying the residue itinerary.
+\end{remark}
+
+The negative-binomial endpoint probability is exactly
+\begin{equation}\label{eq:bn}
+b_n=\sum_{s=n}^{\floor{\alpha n}}\binom{s-1}{n-1}\frac{2^n}{3^s}.
+\end{equation}
+The strict version of the Spitzer--Sparre Andersen factorization \cite{Andersen,Spitzer} gives
+\begin{equation}\label{eq:spitzer}
+H(z):=\sum_{n\ge0}h_nz^n
+=\exp\left(\sum_{n\ge1}\frac{b_n}{n}z^n\right),\qquad
+nh_n=\sum_{k=1}^n b_kh_{n-k}.
+\end{equation}
+This formula can also be verified to any fixed depth by exact rational dynamic programming; see the pack.
+
+\section{Phase input and a self-contained transfer to first descent}
+Write
+\begin{equation}\label{eq:constants}
+q=\frac{3(\alpha-1)}\alpha,\quad
+\rho=\frac{2q^{1-\alpha}}{3-q},\quad
+C_0=\frac1{\sqrt{2\pi\alpha(\alpha-1)}},\quad
+f(\theta)=\frac{C_0q^{\{\theta\}}}{1-q}.
+\end{equation}
+Numerically $q\approx0.622556248918$, $\rho\approx0.952392652606$, $C_0\approx0.694017450677$. Define
+\begin{equation}\label{eq:cu}
+c_n=\frac{b_n}{n\rho^n}\ (n\ge1),\quad
+\mathcal U(z)=\exp\left(\sum_{n\ge1}c_nz^n\right)=\sum_{n\ge0}u_nz^n,\quad
+u_n=\frac{h_n}{\rho^n}.
+\end{equation}
+The equality of the last two coefficient descriptions follows from \eqref{eq:spitzer}. Under exponential tilting, $Q(a=k)=(1-q/3)(q/3)^{k-1}$ has mean $\alpha$ and variance $\alpha(\alpha-1)$. The local limit theorem and the geometric tail yield
+\begin{equation}\label{eq:bnasymp}
+\frac{b_n}{\rho^n}=n^{-1/2}\biggl(\frac{C_0q^{\{\alpha n\}}}{1-q}+o(1)\biggr).
+\end{equation}
+Indeed, with $m_n=\floor{\alpha n}$, the exact tilted identity is
+\[
+\frac{b_n}{\rho^n}=q^{\{\alpha n\}}\sum_{j\ge0}q^jQ(A_n=m_n-j),
+\]
+and the lattice local limit theorem gives $\sqrt n\,Q(A_n=m_n-j)\to C_0$ for fixed $j$, while a uniform local bound and geometric summability justify the limit. It also gives $c_n=O(n^{-3/2})$.
+
+\begin{proposition}[An explicit lattice local-limit error]\label{prop:quantlocal}
+Put $\sigma^2=\alpha(\alpha-1)$, $r=q/3$, and let $\kappa$ be the positive constant in \eqref{eq:kappa}. Define
+\[
+ a_*=\min\{\kappa,\sigma^2/2\},\quad
+ M_3=\alpha(6\alpha^2-6\alpha+1)+3\alpha^2(2\alpha-1)+4\alpha^3,
+\]
+\[
+ H_*=M_3/6+\pi\sigma^4/8,\qquad
+ C_*=\frac{2H_*}{\pi a_*^2}+\frac1{\pi^2\sigma^2}.
+\]
+For every integer $n\ge2$,
+\begin{equation}\label{eq:quantlocal}
+ \left|\sqrt n\,\frac{b_n}{\rho^n}-f(\{n\alpha\})\right|
+ \le \frac{C_*}{(1-q)\sqrt n}
+ +\frac{C_0(1+q)}{2\sigma^2(1-q)^3n}.
+\end{equation}
+In particular, $c_n=n^{-3/2}(f(\{n\alpha\})+O(n^{-1/2}))$ with an explicit implied constant.
+\end{proposition}
+\begin{proof}
+Under the tilted law $Q$, a single increment $X$ is geometric with mean $\alpha$ and variance $\sigma^2$. Its centered characteristic function $\phi(t)=\mathbb E_Q e^{it(X-\alpha)}$ satisfies $|\phi(t)|\le e^{-\kappa t^2}$ for $|t|\le\pi$, as established by the Fourier modulus estimate used in \eqref{eq:kappa}. Since $\mathbb E_Q|X-\alpha|^3\le\mathbb E_Q(X+\alpha)^3=M_3$, Taylor's theorem and $|t|\le\pi$ give
+\[
+ |\phi(t)-e^{-\sigma^2t^2/2}|\le H_*|t|^3.
+\]
+Writing $g(t)=e^{-\sigma^2t^2/2}$ and telescoping the difference of $n$th powers yields
+$|\phi(t)^n-g(t)^n|\le nH_*|t|^3e^{-a_*(n-1)t^2}$.
+Fourier inversion, extension of this nonnegative bound to the real line, and the Gaussian tail beyond $\pi$ show uniformly in integers $s$ that
+\[
+ \left|Q(A_n=s)-\frac{e^{-(s-n\alpha)^2/(2n\sigma^2)}}{\sqrt{2\pi n\sigma^2}}\right|
+ \le\frac{nH_*}{2\pi a_*^2(n-1)^2}
+ +\frac{e^{-n\sigma^2\pi^2/2}}{\pi^2n\sigma^2}
+ \le\frac{C_*}{n}.
+\]
+Insert this bound into the exact tilted identity preceding the proposition. With $\delta=\{n\alpha\}$ and $s=\lfloor n\alpha\rfloor-j$, use $1-e^{-x}\le x$ and $0\le\delta<1$ to bound the Gaussian correction by
+\[
+ \frac{C_0}{2n\sigma^2}\sum_{j\ge0}q^j(j+1)^2
+ =\frac{C_0(1+q)}{2n\sigma^2(1-q)^3}.
+\]
+The local inversion error contributes at most $C_*/((1-q)\sqrt n)$ after multiplying by $\sqrt n$. This proves \eqref{eq:quantlocal}.
+\end{proof}
+\begin{remark}[Scope of the quantitative result]
+Equation \eqref{eq:quantlocal} controls the tilted one-time probability $b_n$, not the entire barrier probability $h_n$. Quantitative estimates for each fixed convolution power are plausible consequences of endpoint splitting, but a uniform rate for the full exponential convolution sum has \emph{not} been established here; no such rate is claimed.
+\end{remark}
+
+We now prove the phase asymptotic directly from the local estimate \eqref{eq:bnasymp} and the strict Spitzer identity. This avoids invoking a phase-asymptotic theorem from another manuscript. The standard lattice local limit theorem and the classical strict Spitzer factorization remain the external probabilistic ingredients.
+\begin{theorem}[Independent geometric-barrier phase asymptotic]\label{th:input}
+The series $\sum_{k\ge0}u_k$ converges, and
+\begin{equation}\label{eq:K}
+K(\theta)=\sum_{k\ge0}u_kf(\theta-k\alpha)
+\end{equation}
+converges uniformly. Moreover,
+\begin{equation}\label{eq:hasymp}
+h_n=\rho^nn^{-3/2}\bigl(K(\{n\alpha\})+o(1)\bigr).
+\end{equation}
+\end{theorem}
+\begin{proof}
+By \eqref{eq:bnasymp}, $c_n=n^{-3/2}(f(\{n\alpha\})+\varepsilon_n)$ with $\varepsilon_n\to0$. Also $0\le c_n\le Bn^{-3/2}$ for some finite $B$. Write $S=\sum_{n\ge1}c_n<\infty$, and set $d^{(m)}=c^{*m}$, with $d^{(0)}$ the unit mass at zero. Thus $\sum_jd^{(m)}_j=S^m$ and, by the exponential formula in \eqref{eq:cu},
+\[
+u_n=\sum_{m\ge0}\frac{d^{(m)}_n}{m!},\qquad \sum_{n\ge0}u_n=e^S.
+\]
+For $m\ge1$ and $n\ge1$, at least one coordinate in any $m$-tuple of positive integers summing to $n$ is at least $n/m$. Summing over its possible positions and removing the constraint on the other coordinates yields the uniform estimate
+\begin{equation}\label{eq:convpowerbound}
+0\le d^{(m)}_n\le Bm^{5/2}S^{m-1}n^{-3/2}.
+\end{equation}
+We claim for every fixed $m\ge1$ that
+\begin{equation}\label{eq:convphase}
+n^{3/2}d^{(m)}_n=F_m(\{n\alpha\})+o(1),\qquad
+F_m(\theta)=m\sum_{j\ge0}d^{(m-1)}_j f(\theta-j\alpha).
+\end{equation}
+The case $m=1$ is the local estimate. For $m\ge2$, use $d^{(m)}=c*d^{(m-1)}$. Fix an integer $M\ge2$ and split the convolution into $k<M$, $n-k<M$, and $M\le k\le n-M$, for $n\ge2M$. The first two pieces, after multiplication by $n^{3/2}$, have respectively the phase terms
+\[
+\sum_{1\le k<M}c_kF_{m-1}(\{n\alpha\}-k\alpha),\qquad
+\sum_{0\le j<M}d^{(m-1)}_j f(\{n\alpha\}-j\alpha),
+\]
+up to errors tending to zero as $n\to\infty$ for fixed $M$. Here $f$ and $F_{m-1}$ are periodic, so the phase shifts are exact; continuity at jumps is not assumed. By \eqref{eq:convpowerbound}, the middle piece, after multiplication by $n^{3/2}$, is at most
+\[
+\frac{2^{7/2}B^2(m-1)^{5/2}S^{m-2}}{\sqrt{M-1}},
+\]
+using the split at $n/2$ and $\sum_{k\ge M}k^{-3/2}\le2/\sqrt{M-1}$. Both endpoint phase series converge uniformly, since their coefficients are summable and $f,F_{m-1}$ are bounded. Letting first $n\to\infty$ and then $M\to\infty$ gives
+\[
+F_m(\theta)=\sum_{k\ge1}c_kF_{m-1}(\theta-k\alpha)
+ +\sum_{j\ge0}d^{(m-1)}_j f(\theta-j\alpha).
+\]
+Substitution of the inductive formula, followed by absolutely convergent rearrangement, identifies the first term with $(m-1)\sum_jd^{(m-1)}_jf(\theta-j\alpha)$, proving \eqref{eq:convphase}.
+Finally, \eqref{eq:convpowerbound} implies, uniformly in $n\ge1$,
+\[
+n^{3/2}\sum_{m>M}\frac{d^{(m)}_n}{m!}
+\le B\sum_{m>M}\frac{m^{5/2}S^{m-1}}{m!}\longrightarrow0.
+\]
+The same bound controls the tails of the phase series $\sum_mF_m/m!$. Hence we may sum \eqref{eq:convphase} over $m$ to obtain
+\[
+n^{3/2}u_n=\sum_{m\ge1}\frac{F_m(\{n\alpha\})}{m!}+o(1)
+=\sum_{j\ge0}u_jf(\{n\alpha\}-j\alpha)+o(1).
+\]
+Multiplication by $\rho^n$ proves the assertion. All limiting arguments are full-sequence statements, including when the phases approach discontinuities.
+\end{proof}
+
+\begin{theorem}[First-descent phase]\label{th:L}
+Let $p_n=h_{n-1}-h_n$ and, for $j\ge1$, let
+\begin{equation}\label{eq:v}
+v_j=\frac{p_j}{\rho^j}=\rho^{-1}u_{j-1}-u_j.
+\end{equation}
+Then $v_j>0$, $\sum_{j\ge1}v_j<\infty$, and the function
+\begin{equation}\label{eq:L}
+L(\theta)=\rho^{-1}K(\theta-\alpha)-K(\theta)
+=-f(\theta)+\sum_{j\ge1}v_jf(\theta-j\alpha)
+\end{equation}
+is bounded and right-continuous, with uniform convergence of the latter series. The arithmetic first-descent densities satisfy
+\begin{equation}\label{eq:pasymp}
+D_n=\rho^nn^{-3/2}\bigl(L(\{n\alpha\})+o(1)\bigr).
+\end{equation}
+Furthermore, $L(\theta)\ge0$ for all $\theta\in\TT$.
+\end{theorem}
+\begin{proof}
+The event $\{A_j<\alpha j\ (1\le j<n),\ A_n\ge\alpha n\}$ has positive probability: choose $a_1=\cdots=a_{n-1}=1$ and take $a_n$ sufficiently large. Thus $p_n>0$. By \eqref{eq:cu}, $u_n=O(n^{-3/2})$ from Theorem \ref{th:input}; consequently $\sum v_j<\infty$. Shifting the series \eqref{eq:K} gives the second expression in \eqref{eq:L}; uniform convergence follows from boundedness of $f$. Right continuity follows from uniform convergence of right-continuous functions.
+
+Subtract \eqref{eq:hasymp} at $n$ and $n-1$, noting $(n/(n-1))^{3/2}\to1$, to obtain \eqref{eq:pasymp} with the \emph{exact} phase $\{(n-1)\alpha\}=\{n\alpha-\alpha\}$. Since $D_n\ge0$, the asymptotic implies $L(\{n\alpha\})\ge-o(1)$. The irrational rotation visits every right-neighborhood infinitely often. If $L(\theta_0)<0$, right continuity would make $L$ negative on a right-neighborhood of $\theta_0$, contradicting the preceding inequality along arbitrarily large $n$. Hence $L\ge0$ everywhere.
+\end{proof}
+
+\section{Jump geometry and exact total variation}
+Let $\beta_j=\{j\alpha\}$, $j\ge0$. The points $\beta_j$ are pairwise distinct and dense on $\TT$. A jump means right value minus left limit, with the circle convention at zero.
+\begin{theorem}[Signed jumps, derivative and variation]\label{th:jumps}
+Let $U=\sum_{k\ge0}u_k$ and $V=\sum_{j\ge1}v_j$. Then
+\begin{equation}\label{eq:V}
+V=1+(\rho^{-1}-1)U.
+\end{equation}
+The jumps of $L$ are precisely
+\[
+\Delta L(0)=-C_0,\qquad \Delta L(\beta_j)=C_0v_j>0\quad(j\ge1),
+\]
+and its distributional derivative on the circle is
+\begin{equation}\label{eq:DL}
+\dd L=(\log q)L(\theta)\,\dd\theta-C_0\delta_0+C_0\sum_{j\ge1}v_j\delta_{\beta_j}.
+\end{equation}
+Moreover,
+\begin{equation}\label{eq:TV}
+\TV_{\TT}(L)=2C_0V
+=2C_0\bigl[1+(\rho^{-1}-1)U\bigr],
+\end{equation}
+and
+\begin{equation}\label{eq:mean}
+\int_0^1L(\theta)\,\dd\theta
+=\frac{C_0(\rho^{-1}-1)U}{-\log q}>0.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Summing \eqref{eq:v} and using $u_0=1$ gives \eqref{eq:V}. The base function $f$ has a single upward circle jump $f(0)-f(1-)=C_0$ and satisfies $f'=(\log q)f$ off the jump. Thus
+\[
+\dd f=(\log q)f\,\dd\theta+C_0\delta_0.
+\]
+Translate this identity and sum the absolutely summable coefficients in \eqref{eq:L}; the derivative identity \eqref{eq:DL} and the jumps follow. In particular $L$ is of bounded variation and there are no additional atoms.
+
+By Theorem \ref{th:L}, $L\ge0$ and $\log q<0$. The absolutely continuous part of \eqref{eq:DL} is therefore nonpositive, the atom at zero is negative, and all other atoms are positive. Their positive total mass is $C_0V$. Since the derivative of a periodic BV function has total signed mass zero, its negative total mass is also $C_0V$. Hence $\TV(L)=2C_0V$. Integrating \eqref{eq:DL} over the circle gives $0=(\log q)\int L+C_0(V-1)$, proving \eqref{eq:mean}.
+\end{proof}
+
+\begin{proposition}[Strict positivity away from phase zero]\label{prop:strictpositive}
+For every $0<\theta<1$ one has $L(\theta)>0$. More precisely,
+\begin{equation}\label{eq:integratingfactor}
+L(\theta)=q^\theta L(0)+C_0\sum_{\substack{j\ge1\\0<\beta_j\le\theta}}
+v_jq^{\theta-\beta_j}.
+\end{equation}
+For every $\varepsilon\in(0,1)$, the infimum of $L$ on $[\varepsilon,1)$ is strictly positive. Consequently, $\PP(L(\Theta)=0)=0$.
+\end{proposition}
+\begin{proof}
+Restrict \eqref{eq:DL} to $(0,1)$, multiply the measure identity by the smooth integrating factor $q^{-\theta}$, and integrate from $0+$ to $\theta$. The right-continuity of $L$ and absolute summability of $v_j$ justify the endpoint and the measure sum, giving \eqref{eq:integratingfactor}. The irrationality of $\alpha$ implies that the points $\beta_j$ with $j\ge1$ are dense in $(0,1)$. Hence for any $\theta>0$ the sum contains a strictly positive term, while $L(0)\ge0$ by Theorem \ref{th:L}. To get the quantitative assertion, choose $j$ with $0<\beta_j<\varepsilon$. For every $\theta\in[\varepsilon,1)$, \eqref{eq:integratingfactor} gives
+$L(\theta)\ge C_0v_jq^{\theta-\beta_j}\ge C_0v_jq^{1-\beta_j}>0$.
+Thus the zero set is contained in the singleton $\{0\}$, which has zero Lebesgue measure.
+\end{proof}
+
+\begin{corollary}[Oscillation bounds]\label{cor:osc}
+Writing $W_L=\sup_{\TT}L-\inf_{\TT}L$, one has
+\begin{equation}\label{eq:osc}
+C_0\le W_L\le C_0V.
+\end{equation}
+\end{corollary}
+\begin{proof}
+The negative jump at zero has magnitude $C_0$. For any periodic BV function, twice its oscillation is at most its total variation. Apply \eqref{eq:TV}.
+\end{proof}
+
+\section{Fourier coefficients and limiting distributions}
+We use $\widehat g(j)=\int_0^1g(\theta)e^{-2\pi ij\theta}\,\dd\theta$.
+\begin{theorem}[Nonvanishing Fourier spectrum]\label{th:fourier}
+For every $j\in\mathbb Z$,
+\begin{align}
+\widehat K(j)&=\frac{C_0}{-\log q+2\pi ij}
+\exp\left(\sum_{n\ge1}c_ne^{-2\pi ij\alpha n}\right),\label{eq:Khat}\\
+\widehat L(j)&=(\rho^{-1}e^{-2\pi ij\alpha}-1)\widehat K(j).\label{eq:Lhat}
+\end{align}
+Every coefficient $\widehat L(j)$ is nonzero. In addition,
+\begin{equation}\label{eq:energy}
+|\widehat L(j)|^2=
+\bigl[(\rho^{-1}-1)^2+4\rho^{-1}\sin^2(\pi j\alpha)\bigr]|\widehat K(j)|^2.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Integration gives $\widehat f(j)=C_0/(-\log q+2\pi ij)$. Absolute convergence of $\sum u_k$ permits termwise integration in \eqref{eq:K}; the resulting series $\sum u_ke^{-2\pi ijk\alpha}$ equals $\mathcal U(e^{-2\pi ij\alpha})$ by \eqref{eq:cu}. The exponential is never zero. Translation in \eqref{eq:L} gives \eqref{eq:Lhat}. Since $0<\rho<1$, the multiplier cannot vanish. Expanding its squared modulus proves \eqref{eq:energy}.
+\end{proof}
+
+\begin{proposition}[Explicit certified nonzero phase variance]
+Let $\Theta$ be uniform on $[0,1)$ and let $L$ be the phase function
+of Theorem~\ref{th:fourier}. Put
+\[
+ M_1=(\rho^{-1}-1)^2+4\rho^{-1}\sin^2(\pi\alpha),\qquad
+ A_1=\frac{2C_0^2M_1}{(\log q)^2+4\pi^2}.
+\]
+With $B$ as in \eqref{eq:kappa}, the following rigorous bound holds:
+\[
+ \operatorname{Var}(L(\Theta))\ge
+ A_1\exp\!\left(2\left[\frac{2}{3\rho}\cos(2\pi\alpha)-2B\right]\right)
+ >\frac1{50{,}000{,}000}.
+\]
+More generally, for every integer $N\ge1$, define
+$R_N=\sum_{n=1}^Nc_n\cos(2\pi n\alpha)$. Then
+\[
+ \operatorname{Var}(L(\Theta))\ge
+ A_1\exp\!\left(2\left[R_N-\frac{2B}{\sqrt N}\right]\right).
+\]
+The right-hand sides converge as $N\to\infty$ to
+$2|\widehat L(1)|^2$, the first-harmonic contribution to the variance.
+\end{proposition}
+\begin{proof}
+By Parseval and reality of $L$,
+$\operatorname{Var}(L(\Theta))=2\sum_{j\ge1}|\widehat L(j)|^2
+\ge2|\widehat L(1)|^2$. Theorem~\ref{th:fourier} gives
+\[
+ 2|\widehat L(1)|^2=A_1\exp\left(2\sum_{n\ge1}
+ c_n\cos(2\pi n\alpha)\right).
+\]
+Since $c_n\ge0$, the tail estimate \eqref{eq:tail} gives
+$\sum_{n>N}c_n\cos(2\pi n\alpha)\ge-2B/\sqrt N$.
+For $N=1$, $b_1=2/3$ and $c_1=2/(3\rho)$.
+The strict rational numerical inequality is verified by the companion
+\texttt{stage07\_rational\_certificate.py}, using rational interval
+arithmetic with explicit Taylor-series remainder bounds; the script
+asserts that the exact lower endpoint exceeds $1/50{,}000{,}000$.
+Finally $2B/\sqrt N\to0$ and $R_N$ converges absolutely.
+\end{proof}
+
+
+\begin{theorem}[Empirical phase law and moments]\label{th:law}
+Let $Z_n=n^{3/2}\rho^{-n}D_n$ and let $\Theta$ be uniform on $[0,1)$. For every bounded continuous $\varphi:\mathbb R\to\mathbb R$,
+\begin{equation}\label{eq:law}
+\lim_{M\to\infty}\frac1M\sum_{n=1}^M\varphi(Z_n)
+=\int_0^1\varphi(L(\theta))\,\dd\theta
+=\EE[\varphi(L(\Theta))].
+\end{equation}
+All positive integer empirical moments converge to the corresponding moments of $L(\Theta)$. For every $y\in\mathbb R$, $\PP(L(\Theta)=y)=0$.
+\end{theorem}
+\begin{proof}
+Theorem \ref{th:L} gives $Z_n=L(\{n\alpha\})+o(1)$. The bounded BV function $L$ has at most countably many discontinuities and is Riemann integrable; so is $\varphi\circ L$. Weyl equidistribution for the irrational rotation proves \eqref{eq:law}, with uniform continuity of $\varphi$ on a compact interval absorbing the scalar $o(1)$ error. The same argument applies to powers, because $Z_n$ is eventually bounded.
+
+For any $y<0$, the level set is empty by Theorem \ref{th:L}; for $y=0$, Proposition \ref{prop:strictpositive} gives a null level set. For the remaining positive-level atom statement, suppose the level set $E_y=\{\theta:L(\theta)=y\}$ has positive Lebesgue measure for some $y>0$. A BV function is differentiable almost everywhere and, by \eqref{eq:DL}, $L'=(\log q)L$ almost everywhere. Choose a point of density of $E_y$ at which $L$ is differentiable and this derivative formula holds. Differentiability and the density-one constant-level set force $L'=0$ at that point, whereas $(\log q)y<0$, a contradiction.
+\end{proof}
+
+\begin{corollary}[Covariance and temporal phase correlation]
+Let $\mu_L=\int_0^1L$, and put
+\[
+\Gamma_L(t)=\int_0^1(L(\theta)-\mu_L)(L(\theta+t)-\mu_L)\,\dd\theta.
+\]
+Then $\Gamma_L(t)=\sum_{j\ne0}|\widehat L(j)|^2e^{2\pi ijt}$, the series converges absolutely, and
+\[
+\lim_{M\to\infty}\frac1M\sum_{\ell=1}^M\Gamma_L(\ell\alpha)=0.
+\]
+Also, $\operatorname{Cov}(K(\Theta),L(\Theta))=\rho^{-1}\Gamma_K(\alpha)-\operatorname{Var}(K(\Theta))$.
+\end{corollary}
+\begin{proof}
+Parseval's identity gives the correlation series, which converges absolutely since $L\in L^2$. Average its terms along the irrational rotation and use dominated convergence for the absolutely summable Fourier series. The final identity follows from \eqref{eq:L} and translation invariance of Lebesgue measure.
+\end{proof}
+
+\section{Exact short-cycle exclusion for the arithmetic map}
+The following calculation concerns \eqref{eq:map}, not the independent geometric model.
+\begin{theorem}[Primitive cycles through period seven]\label{th:cycle}
+The only positive cycles of primitive length at most seven are the fixed points $(1)$ and $(2)$ and the four-cycle
+\[
+50\longmapsto22\longmapsto29\longmapsto38\longmapsto50.
+\]
+\end{theorem}
+\begin{proof}
+For a positive periodic orbit $x_0,\dots,x_{\ell-1}$, write $a_i=\nu_3(4x_i-r_i)$, $A_i=\sum_{t<i}a_t$, and $K=\sum_i a_i$. Iteration of $3^{a_i}x_{i+1}=4x_i-r_i$ gives the V3 identity
+\begin{equation}\label{eq:cycle}
+(4^\ell-3^K)x_0=\sum_{i=0}^{\ell-1}r_i4^{\ell-1-i}3^{A_i}>0.
+\end{equation}
+Thus $K<\alpha\ell$. If every $a_i=1$, all steps above $2$ strictly increase; if all $a_i\ge2$, all steps decrease. Any nonconstant cycle must therefore contain an $a_i\ge2$, so the integer $E=K-\ell$ satisfies $E\ge1$. From \eqref{eq:cycle}, $E<(\alpha-1)\ell$, which excludes nonconstant periods $\ell\le3$ and forces $E=1$ for $4\le\ell\le7$. A cyclic shift then makes the valuation word $(2,1,\dots,1)$.
+
+For each such $\ell$, there are only $2^\ell$ possible residue words $(r_i)\in\{1,2\}^\ell$. The integer on the right of \eqref{eq:cycle} must be divisible by $d_\ell=4^\ell-3^{\ell+1}$. Exhaustive exact-integer enumeration, with independent verification of the resulting orbit, yields the following complete table:
+\[
+\begin{array}{c|rrrr}\ell&4&5&6&7\\\hline
+d_\ell&13&295&1909&9823\\
+\text{valid residue words}&1&0&0&0
+\end{array}
+\]
+For $\ell=4$ the unique word is $(2,1,2,2)$ and $x_0=50$, producing the displayed cycle. The exhaustive loop, including exact divisibility and actual map checks, is given in \texttt{verify.py} in the computational pack; it consists of only $16+32+64+128=240$ integer cases and is a finite certificate rather than a heuristic search. Finally, solving the fixed-point equation $3^ax=4x-r(x)$ gives exactly $x=1,2$.
+\end{proof}
+\begin{remark}
+The bound concerns \emph{primitive period}, not the magnitude of a seed. It does not exclude any period exceeding seven and does not establish global convergence.
+\end{remark}
+
+\section{Reproducibility and analytic tail bounds}
+For an analytic bound on $\sum c_n$, put $r=q/3$ and
+\begin{equation}\label{eq:kappa}
+\kappa=\frac1{2\pi^2}\log\left(1+\frac{4r}{(1-r)^2}\right),\qquad
+B=\frac1{2(1-q)\sqrt{\pi\kappa}}.
+\end{equation}
+The tilted geometric characteristic function obeys $|\phi(t)|\le e^{-\kappa t^2}$ for $-\pi\le t\le\pi$: use $1-\cos t\ge2t^2/\pi^2$ and concavity of $\log(1+x)$. Fourier inversion implies
+\[
+\sup_s Q(A_n=s)\le\frac1{2\sqrt{\pi\kappa n}}.
+\]
+Using the exact tilted endpoint identity and summing the geometric factor yields $b_n/\rho^n\le Bn^{-1/2}$. Therefore
+\begin{equation}\label{eq:tail}
+0\le\sum_{n>N}c_n\le B\sum_{n>N}n^{-3/2}\le\frac{2B}{\sqrt N}.
+\end{equation}
+The estimate is rigorous and independent of decimal evaluation. It implies, with $S_N=\sum_{n=1}^Nc_n$,
+\begin{equation}\label{eq:Ubound}
+e^{S_N}\le U=\exp\left(\sum_{n\ge1}c_n\right)
+\le\exp\left(S_N+\frac{2B}{\sqrt N}\right).
+\end{equation}
+\begin{proposition}[A posteriori uniform phase-truncation certificate]\label{prop:phasecut}
+For integers $1\le N\le M$, put $P_N=\sum_{k=0}^{N}u_k$,
+$S_M=\sum_{k=1}^{M}c_k$, and
+\[
+E_{N,M}=\exp\!\left(S_M+\frac{2B}{\sqrt M}\right)-P_N.
+\]
+Define $K_N(\theta)=\sum_{k=0}^{N}u_k f(\theta-k\alpha)$ and
+$L_N(\theta)=\rho^{-1}K_N(\theta-\alpha)-K_N(\theta)$.
+Then $E_{N,M}\ge0$ and, uniformly in $\theta$,
+\[
+0\le K(\theta)-K_N(\theta)\le\frac{C_0}{1-q}E_{N,M},\qquad
+|L(\theta)-L_N(\theta)|\le
+\left(1+\rho^{-1}\right)\frac{C_0}{1-q}E_{N,M}.
+\]
+Moreover, $E_{N,M}\to0$ as $N\to\infty$ with $M\ge N$ and $M\to\infty$.
+\end{proposition}
+\begin{proof}
+All coefficients $u_k,c_k$ are nonnegative. The tail estimate
+\eqref{eq:tail} and the generating-function identity give
+$P_N\le U=\exp(\sum_{k\ge1}c_k)\le
+\exp(S_M+2B/\sqrt M)$; hence
+$0\le U-P_N\le E_{N,M}$. Since
+$0<f(\theta)\le C_0/(1-q)$ for every phase, the omitted
+nonnegative series for $K-K_N$ is bounded by
+$C_0(U-P_N)/(1-q)$. The asserted estimate for $L-L_N$
+follows from its shifted difference representation and the triangle
+inequality. Finally $P_N\uparrow U$, while
+$S_M\uparrow\log U$ and $2B/\sqrt M\to0$, proving convergence.
+\end{proof}
+\begin{remark}
+The certificate is exact as a symbolic inequality. Numerical values
+obtained from ordinary floating-point evaluation are \emph{not}
+certified enclosures. In particular, this paper makes no certified
+numerical assertion that the bound for $N=100$ is below $6$.
+\end{remark}
+
+
+\begin{proposition}[Signed-tail sharpening for the first-descent phase]\label{prop:Lsigned}
+Let $N\ge1$, $M\ge N+1$, and put $A=C_0/(1-q)$ and
+$E_{N,M}=\exp(S_M+2B/\sqrt M)-P_N$ as in
+Proposition~\ref{prop:phasecut}. Then, for every $\theta\in\mathbb T$,
+\[
+ -A(1-q)u_{N+1}\le L(\theta)-L_N(\theta)
+ \le A\bigl[(\rho^{-1}-1)E_{N,M}+(1-q)u_{N+1}\bigr].
+\]
+Consequently,
+\[
+ \|L-L_N\|_\infty\le
+ A\max\bigl\{(1-q)u_{N+1},
+ (\rho^{-1}-1)E_{N,M}+(1-q)u_{N+1}\bigr\}.
+\]
+For $N=100$, $M=600$, the accompanying interval-arithmetic script
+\texttt{stage07\_sharpened\_interval.py} yields the conditional
+computational certificate
+\[
+ \|L-L_{100}\|_\infty<0.424255.
+\]
+The numerical enclosure uses exact rational values for the finite
+probabilities $b_n$ and \texttt{mpmath.iv} for transcendental quantities;
+it is contingent on the analytic tail estimate and the correctness of
+that interval-arithmetic implementation, and has now been independently
+reproduced using GNU MPFR directed-rounding arithmetic, as detailed
+in the reproducibility audit below.
+\end{proposition}
+\begin{proof}
+Writing $R_N=L-L_N$ and using
+$v_j=\rho^{-1}u_{j-1}-u_j\ge0$ gives
+\[
+ R_N(\theta)=-u_{N+1}f(\theta-(N+1)\alpha)
+ +\sum_{j\ge N+2}v_j f(\theta-j\alpha).
+\]
+If $T_N=\sum_{k>N}u_k$, telescoping yields
+$\sum_{j\ge N+2}v_j=(\rho^{-1}-1)T_N+u_{N+1}$.
+Since $qA\le f\le A$, it follows that
+\[
+ qA\bigl[(\rho^{-1}-1)T_N+u_{N+1}\bigr]-Au_{N+1}
+ \le R_N(\theta)
+ \le A\bigl[(\rho^{-1}-1)T_N+u_{N+1}\bigr]-qAu_{N+1}.
+\]
+Here $\rho<1$, so the lower bound is at least
+$-A(1-q)u_{N+1}$. In the upper bound use
+$T_N\le E_{N,M}$, as established in
+Proposition~\ref{prop:phasecut}. The norm bound follows.
+The stated numerical inequality is checked by the reproducible script
+in the computational pack, using the rational threshold $0.424255$.
+An independent GNU MPFR implementation additionally checks this strict
+threshold with 256-bit directed rounding.
+\end{proof}
+
+
+\begin{remark}[Independent second-library numerical audit]
+All four stated phase-tail numerical thresholds have now been reproduced
+with independent GNU MPFR implementations using outward-directed rounding:
+\[
+\begin{array}{c|c|c}
+\text{quantity}&\text{strict upper threshold}&\text{MPFR upper endpoint (diagnostic)}\\\hline
+\|L-L_{100}\|_\infty&0.424255&0.424254869589091\\
+\|L-L_{100}\|_\infty&0.395663&0.395661990225\\
+\|K-K_{100}\|_\infty&12.435312&12.435311349517\\
+\|K-K_{100}\|_\infty&7.789772&7.789771435527
+\end{array}
+\]
+The displayed decimal endpoints are rounded diagnostics of the
+computed outward-rounded MPFR intervals; the scripts check the strict
+rational thresholds. The independent implementations check phase
+thresholds and propagate interval enclosures through the coefficient
+recurrences and the analytic tail bounds. Executable sources and logs
+are included in the computational pack. These are independent numerical
+certificates conditional on the paper's analytic estimates, not a formal
+machine-checked proof of those analytic inequalities.
+\end{remark}
+
+\begin{proposition}[Phase-resolved signed-tail certificate]
+\label{prop:Lphasecert}
+Let $N+1<H\le M$, $A=C_0/(1-q)$, and define
+\[
+ G_{N,H}(\theta)=-u_{N+1}f(\theta-(N+1)\alpha)
+       +\sum_{j=N+2}^{H}v_j f(\theta-j\alpha),
+ \qquad E_{H,M}=\exp(S_M+2B/\sqrt M)-P_H.
+\]
+Put $W_-=\rho^{-1}u_H$ and
+$W_+=W_-+(\rho^{-1}-1)E_{H,M}$. Then
+\[
+ \min_\theta G_{N,H}(\theta)+qAW_-
+ \le L(\theta)-L_N(\theta)
+ \le \max_\theta G_{N,H}(\theta)+AW_+.
+\]
+The extrema of $G_{N,H}$ are attained among the left- and
+right-hand limits at the finitely many phase points
+$\{j\alpha\}$, $N+1\le j\le H$. For $N=100$, $H=599$,
+$M=600$, the accompanying interval computation gives
+\[
+ \|L-L_{100}\|_\infty<0.395663.
+\]
+This is an upper bound on the truncation error, not a measurement
+of its actual supremum. The numerical certificate depends on the
+analytic coefficient-tail bound and the correctness of the
+\texttt{mpmath.iv} interval implementation; the sharper bound has also been reproduced with GNU MPFR
+directed-rounding arithmetic (see the audit above).
+\end{proposition}
+\begin{proof}
+The signed-tail decomposition in Proposition~\ref{prop:Lsigned}
+shows that the omitted terms after $H$ have nonnegative weights.
+Their sum is
+\[
+ \sum_{j>H}v_j=\rho^{-1}u_H+
+ (\rho^{-1}-1)\sum_{k>H}u_k\in[W_-,W_+],
+\]
+where the inclusion follows from the analytic bound on
+$\sum_{k>H}u_k$. Since $qA\le f\le A$, the asserted
+pointwise inequalities follow. Between consecutive phase jumps,
+each summand of $G_{N,H}$ is a constant multiple of
+$q^\theta$; thus $G_{N,H}$ is monotone on each such interval,
+and its extrema are obtained from one-sided limits at jump points.
+The reproducible script \texttt{stage06\_exact\_phase\_floor.py}
+uses exact rational comparisons to locate the phase intervals,
+checks both one-sided limits, and tests the rational upper threshold
+$0.395663$ with outward-rounded interval arithmetic.
+\end{proof}
+
+
+\begin{proposition}[Finite-jump sharpening of the phase certificate]
+\label{prop:phasejump}
+Fix integers $1\le N<H$ and write $A=C_0/(1-q)$,
+$\beta_k=\{k\alpha\}$, and
+\[
+ F_{N,H}(\theta)=\sum_{k=N+1}^{H}u_k f(\theta-k\alpha),\qquad
+ M_{N,H}=\max_{N<j\le H}F_{N,H}(\beta_j).
+\]
+Then the maximum of $F_{N,H}$ is $M_{N,H}$, and
+\[
+ 0\le K(\theta)-K_N(\theta)\le
+ M_{N,H}+A\left[\exp\!\left(S_H+\frac{2B}{\sqrt H}\right)-P_H\right]
+ \quad(0\le\theta<1).
+\]
+In particular this is never weaker than the uniform estimate in
+Proposition~\ref{prop:phasecut} with $M=H$.
+\end{proposition}
+\begin{proof}
+The $\beta_k$ are distinct, since $\alpha$ is irrational. Between
+successive $\beta_k$, every summand in $F_{N,H}$ is a positive
+multiple of $q^\theta$, hence strictly decreasing because $0<q<1$.
+Each summand is right-continuous and jumps upwards at its own
+$\beta_k$; therefore the maximum is attained immediately after one
+of these finitely many jumps. The omitted terms with $k>H$ are
+nonnegative and at most $A\sum_{k>H}u_k$. By
+\eqref{eq:Ubound}, $\sum_{k>H}u_k\le
+\exp(S_H+2B/\sqrt H)-P_H$. Finally
+$M_{N,H}\le A(P_H-P_N)$, proving the comparison.
+\end{proof}
+\begin{remark}[Reproducible numerical illustration]
+For $N=100$ and $H=150$, the accompanying interval-arithmetic
+script \texttt{stage08\_full\_bound\_certificate.py} computes
+$0.630596<M_{100,150}<0.630597$ (maximum at $j=105$).
+Its interval enclosures give an improved upper bound below
+$12.435312$, versus the direct upper bound below $12.585532$,
+with a difference exceeding $0.150220$. These are upper bounds on
+truncation error, \emph{not} measured errors. The numerical
+certificate relies on the correctness of the interval library and
+of the analytic coefficient-tail estimate \eqref{eq:tail}; it is not
+a formally machine-checked proof, although a second-library GNU MPFR
+certificate for this $K$ bound is included in the pack.
+\end{remark}
+
+\begin{remark}[Sharper interval certificate at depth $600$]
+For $N=100$ and $H=600$, with $J=600$ coefficients used in the
+analytic remainder estimate, the accompanying script
+\texttt{stage08\_certify\_H600.py} computes the finite-jump maximum
+at $j=113$. The resulting interval calculation establishes
+\[
+ \|K-K_{100}\|_{\infty}<7.789772.
+\]
+For comparison, using the same coefficient cutoff $J=600$ but
+bounding the finite part by its coefficient sum yields an upper
+bound below $8.332323$, so the finite-jump sharpening saves more
+than $0.5425$ at this common cutoff. Relative to the earlier
+$H=150$ certificate (upper bound $8.182103$), the new upper bound
+is approximately $4.8\%$ smaller. All these quantities are
+\emph{upper bounds}, not observed truncation errors. This
+certificate uses \texttt{mpmath.iv} interval arithmetic and the
+analytic coefficient-tail bound; it is not a formally
+machine-checked proof; an independent GNU MPFR certificate
+for this sharper bound is included in the pack.
+\end{remark}
+
+The finite $b_n$ can be computed exactly as rational numbers using \eqref{eq:bn}. A \emph{certified numerical} interval for $U$ additionally requires directed rounding for $\alpha,q,\rho,S_N$ and a verified integer threshold $\floor{\alpha n}$. The pack deliberately labels ordinary floating-point results as diagnostics, not directed-rounding certificates.
+
+Exact tests through depth $12$ give
+\[
+\begin{array}{c|cc}
+n&b_n&h_n\\\hline
+4&112/243&64/243\\
+8&5888/19683&7424/59049\\
+12&3002368/14348907&1015808/14348907
+\end{array}
+\]
+The pack computes $\floor{n\alpha}$ using integers only. It compares $3^m$ with $4^n$, so no floating-point rounding is needed. It also independently computes $h_n$ by strict-barrier dynamic programming and checks \eqref{eq:spitzer} as an equality of rational numbers.
+
+
+\section{Finite-cutoff density discrepancy and its depth dependence}\label{sec:finiteX}
+For fixed $m\ge1$, let $B_m(X)$ count $n\in\SSS\cap[1,X]$ whose valuation sums satisfy $A_j<\alpha j$ for all $j\le m$, and let $H_m(X)$ count $n\in\SSS\cap[1,X]$ with $\tau(n)>m$. Write
+\[
+ k_m=\lfloor\alpha m\rfloor,\quad P_m=3^{k_m+1},\quad
+ N_{\SSS}(X)=\lfloor X\rfloor-\lfloor\lfloor X\rfloor/3\rfloor,
+\]
+for integer $X\ge0$, and let $F_m=\#\{n\in\SSS:1\le n\le\lfloor Q_m\rfloor\}$. Define the exact rational constant
+\[
+ E_m=\max_{0\le t<P_m}\left|B_m(t)-h_m N_{\SSS}(t)\right|.
+\]
+\begin{proposition}[Exact periodic finite-cutoff transfer]\label{prop:finiteX}
+For every integer $X\ge1$,
+\[
+ \left|\frac{H_m(X)}{N_{\SSS}(X)}-h_m\right|
+ \le\frac{E_m+F_m}{N_{\SSS}(X)}.
+\]
+In particular, the fixed-depth density error is $O_m(X^{-1})$.
+\end{proposition}
+\begin{proof}
+Each admissible valuation cylinder of length $m$ is a finite union of residue classes modulo $3^{A_m+1}$; since $A_m\le k_m$, the barrier-survival indicator is periodic modulo $P_m$. Its relative density within $\SSS$ equals $h_m$ by the $3$-adic cylinder law. Thus $B_m(P_m)=h_m N_{\SSS}(P_m)$. Writing $X=qP_m+t$, $0\le t<P_m$, yields the exact identity
+\[
+ B_m(X)-h_mN_{\SSS}(X)=B_m(t)-h_mN_{\SSS}(t).
+\]
+Proposition~\ref{prop:cutoff} bounds $|H_m(X)-B_m(X)|$ by $F_m$. The result follows by the triangle inequality.
+\end{proof}
+\begin{proposition}[Depth-explicit envelope]\label{prop:Ebound}
+Let $W_m$ be the set of positive integer words $(a_1,\ldots,a_m)$ satisfying $\sum_{i\le j}a_i<\alpha j$ for every $j\le m$, and set $R_m=2^m|W_m|$. Then
+\[
+ E_m\le 2R_m+\frac23h_m\le 2^{m+1}\binom{k_m}{m}+\frac23,
+ \qquad E_m\le 2\cdot3^{k_m}h_m+\frac23h_m,\qquad
+ E_m\le 2\cdot3^{k_m}h_m(1-h_m).
+\]
+Consequently, with $\rho$ as in the phase theorem,
+\[
+ E_m=O\!\left(\frac{(4\rho)^m}{m^{3/2}}\right).
+\]
+The implied constant is not made explicit here; the bound is not uniform in depth.
+\end{proposition}
+\begin{proof}
+For a prescribed valuation word $a=(a_1,\ldots,a_m)$ with
+$A=\sum_i a_i$, there are exactly $2^{m+1}$ disjoint initial
+residue classes modulo $3^{A+1}$. Indeed, choose independently each
+of the $m$ input residues $r_i\in\{1,2\}$ and the terminal unit
+residue $T^m(n)\bmod3\in\{1,2\}$. Each choice determines one
+initial class by successive inverse branches
+$n=(3^{a_i}y+r_i)/4$ in the $3$-adic units; the forward itinerary
+recovers the choices, so these classes are distinct. Each class has
+absolute counting discrepancy less than one against its expected
+count in $[1,X]$. Since there are $2R_m$ such classes for the
+surviving valuation words,
+\[
+ |B_m(X)-(2/3)h_mX|\le2R_m.
+\]
+Also $|N_{\SSS}(X)-(2/3)X|\le2/3$, whence
+$E_m\le2R_m+(2/3)h_m$. The number of positive compositions of total
+at most $k_m$ into $m$ parts is $\binom{k_m}{m}$, so
+$R_m\le2^m\binom{k_m}{m}$. Moreover
+\[
+ h_m=\sum_{a\in W_m}2^m3^{-A_m(a)}\ge3^{-k_m}R_m,
+\]
+which yields the second bound. For the third bound, write
+$N=N_{\SSS}(P_m)$ and $M=B_m(P_m)=h_mN$. For a prefix of a period
+with $k=N_{\SSS}(t)$ eligible seeds and $b=B_m(t)$ surviving seeds,
+\[
+ \max(0,k-(N-M))\le b\le\min(k,M).
+\]
+Consequently both $b-h_mk$ and $h_mk-b$ are bounded above by
+$h_m(1-h_m)N=2\cdot3^{k_m}h_m(1-h_m)$.
+ Finally $3^{k_m}\le4^m$ and the bounded-phase asymptotic $h_m=O(\rho^m m^{-3/2})$ from Theorem~\ref{th:input} gives the asserted growth estimate. Since $4\rho>1$, the additive constant is absorbed.
+\end{proof}
+
+\begin{proposition}[Order-sensitive Fourier discrepancy bound]\label{prop:fourier-discrepancy}
+Let $P=P_m$, $h=h_m$, and define the $P$-periodic centered
+weights and their prefix sums by
+\[
+ w(r)=\mathbf1_{\{r\in\SSS,\,A_j(r)<\alpha j\ (1\le j\le m)\}}
+       -h\mathbf1_{\{r\in\SSS\}},\qquad
+ G(t)=\sum_{r=1}^{t}w(r),\quad 0\le t\le P.
+\]
+Here the valuation conditions are interpreted on the corresponding
+periodic residue classes. Put
+\[
+ \widehat w(k)=\sum_{r=1}^{P}w(r)e^{-2\pi i kr/P},\qquad
+ \overline G=\frac1P\sum_{t=0}^{P-1}G(t)
+              =-\frac1P\sum_{r=1}^{P}r w(r).
+\]
+Then the following exact Fourier representation and bounds hold:
+\begin{align}
+ G(t)&=\overline G+\frac1P\sum_{k=1}^{P-1}
+ \frac{\widehat w(k)}{1-e^{-2\pi i k/P}}
+ e^{2\pi i kt/P},\label{eq:fourier-discrepancy}\tag{FD}\\
+ E_m&\le |\overline G|+\frac1P\sum_{k=1}^{P-1}
+ \frac{|\widehat w(k)|}{2|\sin(\pi k/P)|},\label{eq:fourier-discrepancy-bound}\\
+ E_m&\le |\overline G|+
+ \sqrt{\frac{(P^2-1)h(1-h)}{18}}.\label{eq:parseval-discrepancy}
+\end{align}
+\end{proposition}
+\begin{proof}
+By the exact cylinder law, $\sum_{r=1}^{P}w(r)=0$, so $G(P)=G(0)=0$.
+The discrete forward difference $G(t)-G(t-1)=w(t)$, with periodic
+indices, has Fourier transform
+$(1-e^{-2\pi i k/P})\widehat G(k)=\widehat w(k)$.
+Fourier inversion gives \eqref{eq:fourier-discrepancy}; the zero mode
+$\overline G$ must be retained. The first bound follows by the triangle
+inequality. Moreover
+\[
+ \sum_{r=1}^{P}w(r)^2=\frac{2P}{3}h(1-h),\qquad
+ \sum_{k=1}^{P-1}|\widehat w(k)|^2
+ =\frac{2P^2}{3}h(1-h).
+\]
+Cauchy--Schwarz and
+$\sum_{k=1}^{P-1}\csc^2(\pi k/P)=(P^2-1)/3$
+prove \eqref{eq:parseval-discrepancy}.
+\end{proof}
+\begin{proposition}[Phase-preserving hybrid Fourier bound]\label{prop:hybrid}
+With the notation of Proposition~\ref{prop:fourier-discrepancy}, put
+$z_k=\widehat w(k)/(1-e^{-2\pi i k/P})$ and choose any
+$J\subseteq\{1,\ldots,(P-1)/2\}$. Define
+\[
+ G_J(t)=\overline G+\frac2P\sum_{k\in J}
+       \operatorname{Re}\bigl(z_k e^{2\pi i kt/P}\bigr).
+\]
+Then
+\[
+ E_m\le \max_{0\le t<P}|G_J(t)|+
+ \frac2P\sum_{\substack{1\le k\le(P-1)/2\\k\notin J}}|z_k|.
+\]
+The omitted sum can alternatively be bounded by Cauchy--Schwarz:
+\[
+ \frac2P\left(\sum_{k\notin J}|\widehat w(k)|^2\right)^{1/2}
+ \left(\sum_{k\notin J}\frac1{4\sin^2(\pi k/P)}\right)^{1/2},
+\]
+where both sums run over $1\le k\le(P-1)/2$.
+\end{proposition}
+\begin{proof}
+Since $P$ is odd and $w$ is real, the nonzero frequencies in
+\eqref{eq:fourier-discrepancy} pair as conjugates. Thus
+$G(t)=\overline G+(2/P)\sum_{k=1}^{(P-1)/2}
+\operatorname{Re}(z_ke^{2\pi i kt/P})$.
+Keep the selected pairs intact and bound the remaining real parts
+by their moduli. Cauchy--Schwarz gives the second estimate.
+\end{proof}
+
+\begin{remark}[Scope of the Fourier estimate]
+The spectral bound preserves the arithmetic ordering of residue classes,
+whereas the Parseval bound discards this information. The latter does not
+establish a smaller asymptotic growth rate for $E_m$. Interval-arithmetic
+checks in the companion pack certify a strict improvement over the
+cardinality envelope for $m=1,2,3$ within the stated numerical
+implementation; floating-point comparisons at larger depths are
+exploratory rather than certified. Neither estimate is uniform in depth.
+\end{remark}
+
+\begin{remark}[Aligned ternary-block cancellation]
+For an integer block $I_{b,j}=(b3^j,(b+1)3^j]$ with $j\ge1$,
+put $\Delta_{b,j}=B_m(I_{b,j})-h_mN_{\SSS}(I_{b,j})$.
+Additivity gives the exact identity
+\[
+ \Delta_{b,j+1}=\Delta_{3b,j}+\Delta_{3b+1,j}
+                  +\Delta_{3b+2,j}.
+\]
+A cylinder of modulus at most $3^j$ contributes zero discrepancy
+on such an aligned block; only finer cylinders can contribute.
+When three siblings are combined, cylinders of modulus $3^{j+1}$
+also cancel exactly. These identities do not by themselves improve
+the asymptotic upper bound for the maximal prefix error $E_m$.
+\end{remark}
+
+The exact finite-period computation gives $E_1=1$, $E_2=4/3$, $E_3=23/9$, $E_4=119/27$, $E_5=3277/729$, $E_6=5438/729$, and $E_7=80084/6561$. These are finite rational computations, not a claim of polynomial growth. In particular, the $O_m(X^{-1})$ estimate cannot be used to interchange the seed-cutoff and depth limits without further uniform control.
+
+\begin{proposition}[Exact order-statistics formula for $E_m$]\label{prop:orderstat}
+Let $P=P_m$, $N=N_{\SSS}(P)=2P/3$, and let $H=B_m(P)=Nh_m$.
+List the $H$ surviving admissible residues in increasing
+\emph{admissible rank} as $1\le r_1<\cdots<r_H\le N$.
+If $0<H<N$, then
+\[
+ \boxed{\displaystyle
+ E_m=\frac1N\max_{1\le i\le H}
+ \left\{\bigl|N(i-1)-H(r_i-1)\bigr|,
+             \bigl|Ni-Hr_i\bigr|\right\}.}
+\]
+For $H=0$ or $H=N$, one has $E_m=0$.
+\end{proposition}
+\begin{proof}
+Index the admissible integers in one period by $q=1,\ldots,N$.
+The centered cumulative discrepancy after $q$ admissible integers is
+$D(q)=\#\{i:r_i\le q\}-(H/N)q$.
+The map $t\mapsto N_{\SSS}(t)$ visits every $q=0,\ldots,N$,
+so $E_m=\max_q|D(q)|$. Between consecutive surviving ranks,
+$D$ decreases linearly with slope $-H/N$; hence its extrema occur
+immediately before or at a surviving rank, or at the endpoints.
+Both endpoint discrepancies vanish. Evaluating $D(r_i-1)$ and
+$D(r_i)$ and multiplying by $N$ proves the formula.
+If all or no admissible residues survive, $D$ vanishes identically.
+\end{proof}
+\begin{remark}[Certification and scope]
+Once the surviving ranks are known, the exact rank formula gives a check using integers only. It does not tell us how these ranks are spread as $m$ grows. Interval-arithmetic implementations of the hybrid Fourier
+bound have produced certified upper bounds $1.001$, $1.412$,
+$2.599$, and $5.266$ for $E_1,\ldots,E_4$, respectively (each
+rounded outward). The earlier floating-point hybrid values for
+$m=1,\ldots,6$ used an incorrect Fourier phase index. They are not certified bounds. No improvement
+of the asymptotic growth rate is established.
+\end{remark}
+
+\section{Limitations and open questions}
+We prove the local estimate \eqref{eq:quantlocal}, but we do not give an explicit error rate for the full asymptotic formula for $h_n$. The phase asymptotic is proved here from the strict Spitzer identity and the lattice local limit theorem, while its use in the original arithmetic domain still relies on the \emph{fixed-depth} density transfer of \cite{V3}. The explicit cutoff in Proposition~\ref{prop:cutoff} and the periodic discrepancy estimate in Proposition~\ref{prop:finiteX} control the finite-seed error at each fixed depth, but do not give a uniform joint density limit when the depth grows with the seed cutoff. We do not prove that every positive integer orbit eventually falls below its starting value or reaches a known cycle. The exact short-cycle certificate is restricted to primitive lengths at most seven.
+
+We have shown $L(\theta)>0$ for $0<\theta<1$, but not a strictly positive uniform lower bound over the whole circle. The exact oscillation width and the sign of $\operatorname{Cov}(K(\Theta),L(\Theta))$ are not claimed as theorems. We do not claim that the phase results are new across all earlier work. Our comparison is limited to the sources discussed here. Further work may seek sharper certified Fourier-tail bounds, a proof of $\inf L>0$ (or a counterexample), and quantitative versions of fixed-depth arithmetic transfer.
+
+\section*{Source and artifact declaration}
+This manuscript is a separate V11 synthesis for the original $4n-r(n)$ map. The V3 arithmetic transfer and the independent probabilistic derivation in this article are distinguished throughout; the latter relies on standard fluctuation and local-limit results, not on a theorem about another integer map.\par\noindent\textbf{Unnumbered provenance note (not a bibliography entry):} A related geometric-barrier phase analysis appears in F. Banazadeh, \emph{Phase-Modulated Strict Barrier Asymptotics for the $(4k\pm1)/3$ Domain: An IID Geometric Valuation Model}, Zenodo record \url{https://doi.org/10.5281/zenodo.24079772}. That note uses the $(4k\pm1)/3$ domain, which is different from the original arithmetic map studied here; its phase theorem is not invoked in the proof. The accompanying ZIP contains the present \LaTeX{} source, exact rational/integer tests, recovered interval scripts, four independently run GNU MPFR certificates and their execution logs, and a README; it intentionally excludes the PDF.
+
+\begin{thebibliography}{9}
+\bibitem{V3} F. Banazadeh, \emph{A Ternary $(4k-1(2))/3$ Collatz-Type Map: Exact 3-Adic Symbolic Dynamics, a Density-One First-Descent Theorem, Algebraic Cycle Analysis, and Exhaustive Computational Verification up to $10^{11}$}, V3 manuscript, 23 September 2026. Zenodo, \url{https://doi.org/10.5281/zenodo.22922802}. Additional foundational records for this map: \url{https://doi.org/10.5281/zenodo.22662980}, \url{https://doi.org/10.5281/zenodo.22834517}.
+\bibitem{Andersen} E. Sparre Andersen, ``On the fluctuations of sums of random variables,'' \emph{Math. Scand.} \textbf{1} (1953), 263--285, \url{https://doi.org/10.7146/math.scand.a-10385}.
+\bibitem{Spitzer} F. Spitzer, ``A combinatorial lemma and its application to probability theory,'' \emph{Trans. Amer. Math. Soc.} \textbf{82} (1956), 323--339.
+\end{thebibliography}
+\end{document}
