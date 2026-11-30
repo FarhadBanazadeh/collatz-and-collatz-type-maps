@@ -189,15 +189,21 @@ These structural identities provide an analytical explanation for the nonconstan
 
 Let
 
-$$S=\sum_{n\geq1}c_n.$$
+```math
+S=\sum_{n\geq1}c_n.
+```
 
 The distributional derivative of K on the unit circle is
 
-$$DK=(\log q)K(\theta)\,d\theta+C_0\sum_{k\geq0}u_k\delta_{\beta_k}.$$
+```math
+dK=(\log q)K(\theta)\,d\theta+C_0\sum_{k\geq0}u_k\delta_{\beta_k}.
+```
 
 The exact total variation is
 
-$$\boxed{\operatorname{Var}_{\mathbb T}(K)=2C_0e^S}.$$
+```math
+\boxed{\mathrm{Var}_{\mathbb T}(K)=2C_0e^S}.
+```
 
 This identity describes the combined continuous decrease and atomic upward jumps of the periodic phase function.
 
