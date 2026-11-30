@@ -1,4 +1,4 @@
-# Phase Structure and Limiting Laws for First-Descent Densities in the (4k−1(2))/3 Ternary Collatz-Type Map — V4
+# Phase Structure and Limiting Laws for First-Descent Densities in the (4k − 1(2))/3 Ternary Collatz-Type Map — V4
 
 ![Research](https://img.shields.io/badge/Research-Number%20Theory-blue)
 ![Version](https://img.shields.io/badge/Version-V4-orange)
