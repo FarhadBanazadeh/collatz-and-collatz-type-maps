@@ -1,0 +1,1915 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref,booktabs,array}
+\usepackage{eso-pic,xcolor,graphicx}
+% Publication margin identifiers, styled after the supplied Zenodo example.
+% This is a left-edge marginal imprint, not a frame around the text.
+\definecolor{v4marginblue}{RGB}{46,136,177}
+\definecolor{v4margingreen}{RGB}{58,143,102}
+\AddToShipoutPictureFG{%
+  \AtPageLowerLeft{%
+    \put(11.5,283){\rotatebox{90}{\sffamily\fontsize{7}{8}\selectfont\color{v4marginblue} 10.5281/zenodo.24079772}}%
+    \put(11.5,376){\rotatebox{90}{\sffamily\fontsize{7}{8}\selectfont\color{black!65} V4 [NT] 9 Nov 2026}}%
+    \put(11.5,453){\rotatebox{90}{\sffamily\fontsize{7}{8}\selectfont\color{v4margingreen} ORCID / GITHUB}}%
+  }%
+}
+
+\geometry{margin=1in}
+\hypersetup{hidelinks}
+\emergencystretch=8em
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}\newtheorem{proposition}{Proposition}\newtheorem{remark}{Remark}
+\newcommand{\T}{\mathbb T}
+\begin{document}
+\title{Phase-Modulated Strict Barrier Asymptotics\\for the $(4k\pm1)/3$ Domain: An IID Geometric Valuation Model}
+\author{Farhad Banazadeh\\\texttt{fn.bana@hotmail.com}\\\href{https://orcid.org/0009-0004-7023-0298}{ORCID: 0009-0004-7023-0298}}
+\date{9 November 2026}
+\maketitle
+\begin{abstract}
+For independent geometric variables with $\Pr(a_i=j)=2/3^j$ and irrational slope $\alpha=\log_3 4$, we study the strict persistence probability $h_n=\Pr(\sum_{i=1}^t a_i<\alpha t,\ 1\le t\le n)$. We establish a phase-dependent asymptotic $h_n=\rho^n n^{-3/2}(K(\{\alpha n\})+o(1))$, with an explicit positive nonconstant periodic coefficient. A complementary analytic upper bound controls the full phase range. A direct analysis of the phase jumps gives the stronger analytic lower bound $W\ge (2\pi\alpha(\alpha-1))^{-1/2}\approx0.69401745$. A finite-jump and endpoint-tail certificate establishes $W<2.572$; a second directed-decimal implementation reproduces this bound independently of the original interval library. The computation is reproducible but is not a machine-checked formal proof. These statements concern the iid symbolic model and do not imply convergence of all integer trajectories.
+\end{abstract}
+\section{Introduction and scope}
+The geometric law models valuation symbols associated with the ternary accelerated dynamics studied in the separate V3 manuscript. The present theorem is probabilistic; it does not assert descent for every positive integer seed. We use the classical Spitzer--Sparre Andersen persistence factorization, exponential tilting, a lattice local limit theorem, and a convolution transfer argument. The model-specific phase and Fourier amplitude are the focus of this note. The precise novelty relative to the full arithmetic renewal literature requires independent scholarly assessment.
+
+\section{The exact finite model: a reproducible starting point}
+Let $m_n=\lfloor \alpha n\rfloor$. Since $\alpha=\log_3 4$ is irrational,
+$A_n<\alpha n$ is equivalent to $A_n\le m_n$. Notice that the integer
+threshold changes in an uneven way: $m_1=m_2=m_3=1,2,3$ respectively,
+whereas $m_4=5$. The probabilities of single symbols are
+$\Pr(a=1)=2/3$, $\Pr(a=2)=2/9$, and $\Pr(a=3)=2/27$.
+
+\begin{proposition}[Exact dynamic program]\label{prop:dp}
+Define $D_0(0)=1$ and $D_0(s)=0$ for $s\ne0$. For $n\ge1$ put
+\[
+ D_n(s)={\bf1}_{\{n\le s\le m_n\}}
+ \sum_{j=1}^{s} \frac{2}{3^j}D_{n-1}(s-j),
+ \qquad h_n=\sum_{s=n}^{m_n}D_n(s).
+\]
+All $D_n(s)$ and $h_n$ are rational numbers. This recursion computes the
+strict barrier probability exactly, without simulation.
+\end{proposition}
+\begin{proof}
+Condition on the final symbol $a_n=j$. A path ending at $s$ must have
+ended at $s-j$ at time $n-1$ and must have survived all previous barriers.
+Independence gives the product $D_{n-1}(s-j)2/3^j$. Summing over the
+mutually exclusive values of $j$ counts all such paths. The indicator
+rejects precisely those paths that fail the current strict barrier.
+Induction proves the recursion. Every step uses rational addition and
+multiplication, so every output is rational.
+\end{proof}
+\paragraph{Worked example: the fourth step.}
+The first three barriers force $a_1=a_2=a_3=1$, an event of probability
+$(2/3)^3=8/27$. At step four the sum is at most five, so $a_4$ can be
+one or two. Thus
+\[
+ h_4=\left(\frac23\right)^3
+ \left(\frac23+\frac29\right)=\frac{64}{243}.
+\]
+The endpoint probability $b_4=\Pr(A_4\le5)$ is instead $112/243$:
+it includes paths that cross an earlier barrier. This concrete difference
+is the reason a persistence identity is needed.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$n$ & $m_n$ & endpoint probability $b_n$ & survival probability $h_n$\\
+\midrule
+1&1&$2/3$&$2/3$\\
+2&2&$4/9$&$4/9$\\
+3&3&$8/27$&$8/27$\\
+4&5&$112/243$&$64/243$\\
+5&6&$256/729$&$160/729$\\
+6&7&$64/243$&$128/729$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{The persistence identity and its exact recurrence}
+The classical strict Spitzer--Sparre Andersen identity \cite{spitzer,sparre,feller} is the one
+external probabilistic factorization used in the argument; it is not
+claimed as a new theorem here. Write $b_n=\Pr(A_n<\alpha n)$.
+Since $\alpha$ is irrational, no partial sum equals its barrier.
+The identity states
+\[
+ H(z)=\sum_{n\ge0}h_nz^n
+ =\exp\left(\sum_{n\ge1}\frac{b_n}{n}z^n\right).
+\]
+It is important that $b_n$ is an \emph{endpoint} event while $h_n$
+requires all intermediate constraints.
+\begin{proposition}[Exact coefficient recurrence]\label{prop:spitzerrec}
+For every $n\ge1$,
+\[
+ n h_n=\sum_{k=1}^n b_k h_{n-k},\qquad h_0=1.
+\]
+\end{proposition}
+\begin{proof}
+Differentiate the formal power-series identity. Its derivative gives
+$H'(z)=H(z)\sum_{k\ge1}b_kz^{k-1}$.
+The coefficient of $z^{n-1}$ on the left is $nh_n$. On the right it is
+$\sum_{k=1}^n b_kh_{n-k}$. This proves the recurrence coefficient by
+coefficient, without any analytic convergence assumption.
+\end{proof}
+\paragraph{Worked example.} For $n=2$ the recurrence reads
+$2h_2=b_1h_1+b_2h_0=(2/3)^2+4/9=8/9$,
+so $h_2=4/9$, agreeing with the exact dynamic program.
+The agreement for small $n$ is a check of conventions, not a proof of
+the classical factorization.
+
+\section{Exponential tilting: derivation with constants}
+Set $q=3(\alpha-1)/\alpha\approx0.62255625$.
+This $q$ is the \emph{likelihood-ratio parameter}; the associated geometric
+law with mean $\alpha$ has ratio $r=1-1/\alpha=q/3$.
+To avoid confusing these two parameters, we use $r=q/3$ below.
+Under $Q$, $Q(a=j)=(1-r)r^{j-1}$, hence
+$E_Q[a]=1/(1-r)=\alpha$ and
+$\sigma^2=\alpha(\alpha-1)\approx0.33042991$.
+For a word of length $n$ with total $s$,
+\[
+ \frac{P(a_1,\ldots,a_n)}{Q(a_1,\ldots,a_n)}
+ =\left(\frac{2}{3(1-r)}\right)^n
+ \left(\frac{1}{3r}\right)^{s-n}
+ =\left(\frac{2q}{3-q}\right)^n q^{-s}.
+\]
+Consequently, with $m_n=\lfloor\alpha n\rfloor$ and
+$\rho=2q^{1-\alpha}/(3-q)$,
+\[
+ \frac{b_n}{\rho^n}
+ =q^{\{\alpha n\}}\sum_{j\ge0}q^j
+ Q(A_n=m_n-j).
+\]
+This equality is exact; the sum ends automatically when $m_n-j<n$.
+The lattice local central limit theorem (see, e.g., \cite{feller}) under $Q$ then yields the
+periodic leading factor in Theorem~\ref{thm:barrier}.
+
+\section{Convolution transfer and main theorem}
+
+\paragraph{Scope.} This note addresses the probability of a strict valuation barrier under the iid geometric Haar model. It does not prove convergence of all integer trajectories or establish novelty relative to the literature.
+
+\begin{lemma}[Two-factor large-index principle]\label{lem:two}
+Fix $p>1$ and $\alpha\in\mathbb R$. Suppose nonnegative sequences $a_n,b_n$ ($n\ge0$) obey $a_n,b_n\le C(n+1)^{-p}$, and bounded one-periodic functions $g,h$ obey
+\[
+ n^pa_n=g(\{\alpha n\})+o(1),\qquad
+ n^pb_n=h(\{\alpha n\})+o(1).
+\]
+Then, writing $A=\sum_{k\ge0}a_k$, $B=\sum_{k\ge0}b_k$, we have
+\[
+ n^p(a*b)_n=\sum_{k\ge0}b_k g(\{\alpha(n-k)\})
+ +\sum_{k\ge0}a_k h(\{\alpha(n-k)\})+o(1).
+\]
+The error is an ordinary scalar $o(1)$ along the integer sequence; no continuity of $g,h$ is required.
+\end{lemma}
+\begin{proof}
+For fixed $J$ and $n>2J$, split the convolution into $k\le J$, $J<k<n-J$, and $k\ge n-J$. In the first and third ranges, the fixed-shift asymptotics and $(n/(n-k))^p\to1$ give the two sums truncated at $J$, up to $o(1)$ for fixed $J$. For the middle range, split at $n/2$; for $J<k\le n/2$, $(n-k+1)^{-p}\le 2^p(n+1)^{-p}$, hence
+\[
+ n^p\sum_{J<k\le n/2}a_kb_{n-k}\le C_p\sum_{k>J}(k+1)^{-p}.
+\]
+The other half is identical. This bound tends to zero as $J\to\infty$, uniformly in $n>2J$. The tails of the two claimed sums are bounded by $\|g\|_\infty\sum_{k>J}b_k+\|h\|_\infty\sum_{k>J}a_k$, also tending to zero. Take $n\to\infty$ first, then $J\to\infty$.
+\end{proof}
+
+\begin{lemma}[Exponential transfer with phase]\label{lem:exp}
+Let $c_n\ge0$ for $n\ge1$, $c_0=0$, and assume $c_n\le M(n+1)^{-p}$ and $n^pc_n=f(\{\alpha n\})+o(1)$ for $p>1$, where $f$ is bounded and one-periodic. Define
+\[
+ U(z)=\exp\left(\sum_{n\ge1}c_nz^n\right)=\sum_{n\ge0}u_nz^n,
+ \quad K(\theta)=\sum_{k\ge0}u_k f(\{\theta-\alpha k\}).
+\]
+Then $K$ converges uniformly, and $n^pu_n=K(\{\alpha n\})+o(1)$.
+\end{lemma}
+\begin{proof}
+Put $d_n=(n+1)^{-p}$ and $D=2^{p+1}\sum_{j\ge0}d_j$. Splitting at $n/2$ gives $(d*d)_n\le Dd_n$. Hence for every $\ell\ge1$, $(c^{*\ell})_n\le M^\ell D^{\ell-1}d_n$. Define $g_1=f$ and inductively
+\[
+ g_\ell(\theta)=\ell\sum_{k\ge0}(c^{*(\ell-1)})_k f(\{\theta-\alpha k\}).
+\]
+Each $g_\ell$ is bounded, because the convolution weights are summable. The two-factor lemma, applied to $a=c$ and $b=c^{*(\ell-1)}$, proves by induction that
+\[
+ n^p(c^{*\ell})_n=g_\ell(\{\alpha n\})+o(1).
+\]
+Indeed, its two terms are $\sum_k(c^{*(\ell-1)})_k f(\theta-\alpha k)$ and
+$(\ell-1)\sum_k c_k\sum_j(c^{*(\ell-2)})_j f(\theta-\alpha(k+j))$, whose sum is $g_\ell(\theta)$. The base $\ell=1$ is the assumption. Because
+\[
+ \sup_n n^p(c^{*\ell})_n\le M^\ell D^{\ell-1},\qquad
+ \sum_{\ell\ge1}\frac{M^\ell D^{\ell-1}}{\ell!}<\infty,
+\]
+we may sum the fixed-$\ell$ asymptotics with uniform control of the tails. Since $u_n=\sum_{\ell\ge1}(c^{*\ell})_n/\ell!$ for $n\ge1$, we obtain
+\[
+ n^pu_n=\sum_{\ell\ge1}\frac{g_\ell(\{\alpha n\})}{\ell!}+o(1)
+ =\sum_{k\ge0}u_k f(\{\alpha(n-k)\})+o(1).
+\]
+Here the rearrangement is justified by absolute convergence: $\sum_k u_k=U(1)=\exp(\sum c_n)<\infty$ and $f$ is bounded. This also proves uniform convergence of $K$.
+\end{proof}
+
+\begin{theorem}[Phase-modulated geometric valuation barrier]\label{thm:barrier}
+Let $a_i$ be iid with $\Pr(a_i=j)=2/3^j$ for $j\ge1$, let $\alpha=\log_3 4$, and set $A_n=\sum_{i=1}^na_i$, $h_n=\Pr(A_t<\alpha t\ \forall 1\le t\le n)$, $h_0=1$. Define
+\[
+ q=3(\alpha-1)/\alpha,\quad \rho=\frac{2q^{1-\alpha}}{3-q},\quad \sigma^2=\alpha(\alpha-1),\quad
+ f(\theta)=\frac{q^\theta}{(1-q)\sqrt{2\pi\sigma^2}}\ (0\le\theta<1).
+\]
+Put $u_n=h_n/\rho^n$. Then
+\[
+ h_n=\rho^nn^{-3/2}\bigl(K(\{\alpha n\})+o(1)\bigr),\qquad
+ K(\theta)=\sum_{k\ge0}u_k f(\{\theta-\alpha k\}).
+\]
+The bounded positive function $K$ is nonconstant, and $n^{3/2}h_n/\rho^n$ does not converge to a constant.
+\end{theorem}
+\begin{proof}
+The strict Spitzer--Sparre Andersen factorization gives
+\[
+ H(z)=\sum_{n\ge0}h_nz^n=\exp\left(\sum_{n\ge1}\frac{b_n}{n}z^n\right),\qquad b_n=\Pr(A_n<\alpha n).
+\]
+The factorization holds for iid real-valued increments $a_i-\alpha$; since $\alpha$ is irrational, $\Pr(A_n=\alpha n)=0$ for all $n\ge1$, so weak and strict versions coincide. Under exponential tilting, $a_i$ is geometric with mean $\alpha$ and variance $\sigma^2$, and
+\[
+ b_n/\rho^n=q^{\{\alpha n\}}\sum_{j\ge0}q^jQ(A_n=\lfloor\alpha n\rfloor-j).
+\]
+The terms outside the support are zero. The lattice local CLT gives, for fixed $j$, $\sqrt n\,Q(A_n=\lfloor\alpha n\rfloor-j)\to(2\pi\sigma^2)^{-1/2}$. The uniform concentration bound $\sup_sQ(A_n=s)\le C/\sqrt n$ and the geometric $q^j$ weights justify dominated convergence, uniformly in the fractional phase. Thus
+\[
+ b_n/\rho^n=n^{-1/2}(f(\{\alpha n\})+o(1)).
+\]
+Consequently $c_n=b_n/(n\rho^n)$ satisfies Lemma~\ref{lem:exp} with $p=3/2$, proving the formula.
+
+For $j\in\mathbb Z$, the Fourier coefficients of $f$ are
+\[
+ \widehat f(j)=\frac1{\sqrt{2\pi\sigma^2}(-\log q+2\pi i j)}\ne0.
+\]
+As $\sum_k u_k=U(1)<\infty$, Fourier integration and absolute convergence yield
+\[
+ \widehat K(j)=\widehat f(j)U(e^{-2\pi i j\alpha}).
+\]
+The latter factor is nonzero, being the exponential of an absolutely convergent power series. Hence $\widehat K(1)\ne0$. Since $f$ is Riemann integrable and $K$ is a uniform limit of finite sums of translates of $f$, $K$ is Riemann integrable. Weyl equidistribution of $\{\alpha n\}$ gives
+\[
+ \lim_{N\to\infty}\frac1N\sum_{n=1}^N K(\{\alpha n\})e^{-2\pi i\alpha n}=\widehat K(1)\ne0.
+\]
+If $n^{3/2}u_n$ converged to a constant, the left side would be zero, since its difference from the corresponding weighted average of $n^{3/2}u_n$ tends to zero. Contradiction.
+\end{proof}
+
+\section{Understanding the phase coefficient}
+The leading function is
+\[
+ f(\theta)=\frac{q^\theta}{(1-q)\sqrt{2\pi\alpha(\alpha-1)}},
+ \quad 0\le\theta<1.
+\]
+For example, the values at phases $0$ and $1/2$ satisfy
+$f(1/2)/f(0)=\sqrt q\approx0.78902$.
+The phase is the fractional part of $\alpha n$; it is not an extra
+random variable. Since $\alpha$ is irrational, the sequence of phases
+is dense in $[0,1]$. The leading function $K$ is a positive weighted
+sum of shifted copies of $f$. It need not be continuous, and our proof
+does not assume that it is.
+\paragraph{Why the Fourier coefficient matters.}
+A constant function has zero Fourier coefficient at every nonzero
+integer frequency. The explicit formula
+$\widehat K(1)=\widehat f(1)U(e^{-2\pi i\alpha})\ne0$
+therefore proves nonconstancy. This is stronger than merely plotting
+oscillations over a finite sample.
+
+\section{Truncation and quantitative oscillation}\paragraph{A certified but possibly conservative truncation bound.}
+With $p=3/2$, $d_n=(n+1)^{-3/2}$ and $D=2^{5/2}\sum_{j\ge0}d_j$, the proof gives
+\[
+\begin{aligned}
+ u_n&\le \frac{e^{MD}-1}{D}\,d_n\quad(n\ge1),\\
+ \sup_\theta\left|K(\theta)-\sum_{k=0}^Nu_kf(\{\theta-\alpha k\})\right|
+ &\le \|f\|_\infty\frac{e^{MD}-1}{D}\sum_{k>N}d_k\\
+ &\le \|f\|_\infty\frac{e^{MD}-1}{D}\frac{2}{\sqrt{N+1}}.
+\end{aligned}
+\]
+The constant $M$ can be chosen explicitly from a global bound on the tilted geometric local probabilities; this inequality is rigorous but may be numerically loose.
+
+
+\begin{theorem}[Fourier lower bound for oscillation]\label{thm:osc}
+Let $R_n=n^{3/2}h_n/\rho^n$ and $W=\limsup R_n-\liminf R_n$. Write $c_n=b_n/(n\rho^n)$ and $Z_{N,j}=\sum_{n=1}^N c_n\cos(2\pi j\alpha n)$. If $\sum_{n>N}c_n\le E_N$, then for any integer $J\ge1$,
+\[
+ W\ge 2\sqrt{2\sum_{j=1}^J\frac{\exp(2[Z_{N,j}-E_N])}{2\pi\sigma^2((\log q)^2+(2\pi j)^2)}}.
+\]
+\end{theorem}
+\begin{proof}
+The function $K$ is bounded and Riemann integrable. Equidistribution and the uniform $o(1)$ error along $n$ imply $W$ is at least the essential range width of $K$. Popoviciu's variance inequality gives $W^2\ge4\operatorname{Var}(K)$, while Parseval yields $\operatorname{Var}(K)=2\sum_{j\ge1}|\widehat K(j)|^2$. From the preceding Fourier representation,
+\[
+ |\widehat K(j)|^2=|\widehat f(j)|^2\exp\left(2\sum_{n\ge1}c_n\cos(2\pi j\alpha n)\right).
+\]
+Bounding the omitted tail below by $-E_N$ and retaining the first $J$ terms proves the assertion.
+\end{proof}
+\paragraph{Numerical status.} The finite-harmonic inequality is included as an
+analytic result. The final, stronger jump-based lower bound $W\ge C_0$
+and the certified upper bound are stated elsewhere; historical exploratory
+harmonic tables are omitted from this submission edition.
+
+\section{Relationship to V3 and limitations}
+The V3 project \cite{v3} investigates the integer map $F(n)=n/3$ when $3\mid n$, $F(n)=(4n-1)/3$ when $n\equiv1\pmod3$, and $F(n)=(4n+1)/3$ when $n\equiv2\pmod3$, along with its accelerated symbolic dynamics. Here the iid Haar-symbol model is analyzed without identifying its random sample paths with every deterministic integer orbit. Neither the phase asymptotic nor the numerical oscillation certificate proves universal convergence or descent.
+\section{Interpretation, contribution, and open questions}
+The analytic result gives a phase-sensitive refinement of the usual
+exponential--polynomial decay estimate. The exact finite recurrence
+provides a separate, fully rational verification route for short times.
+The multi-harmonic lower bound measures how much the asymptotic
+normalization must oscillate, but does not identify the exact width.
+Potential next steps include sharpening the tail estimate for the
+Fourier series, sharpening the upper bounds on the range of $K$, and
+studying the dependence of the phase effect on other geometric laws.
+These are open directions rather than established claims.
+
+
+\section{A structural result: the exact total variation of the phase function}
+\label{sec:variation}
+The jump lower bound measures one local change of the phase function. We can
+also measure the \emph{total} amount of upward and downward change over a
+complete phase cycle. Here ``variation'' means total variation of a
+function, not statistical variance.
+
+\begin{theorem}[Distributional derivative and exact total variation]
+\label{thm:variation}
+Retain the notation of Theorem~\ref{thm:barrier}, and put
+$C_0=(2\pi\sigma^2)^{-1/2}$, $S=\sum_{n\ge1}c_n$, and
+$\beta_k=\{\alpha k\}$. The phase function $K$ is a right-continuous
+function of bounded variation on the circle $\mathbb T=\mathbb R/\mathbb Z$.
+Its distributional derivative is the signed measure
+\begin{equation}\label{eq:distributional-derivative}
+ DK=(\log q)K(\theta)\,d\theta
+       +C_0\sum_{k=0}^{\infty}u_k\,\delta_{\beta_k}.
+\end{equation}
+The two terms are mutually singular. In particular,
+\begin{equation}\label{eq:total-variation}
+ \operatorname{Var}_{\mathbb T}(K)
+   =2C_0\sum_{k\ge0}u_k=2C_0e^S.
+\end{equation}
+\end{theorem}
+\begin{proof}
+First consider $f(\theta)=C_0q^{\{\theta\}}/(1-q)$.
+On the open interval $(0,1)$ it is continuously differentiable and
+$f'(\theta)=(\log q)f(\theta)$. As the phase approaches $1$ from the
+left, $f$ tends to $C_0q/(1-q)$, whereas $f(0)=C_0/(1-q)$.
+Thus the upward jump at the identified endpoint of the circle is $C_0$.
+Integration by parts against a smooth periodic test function $\varphi$
+therefore gives
+\[
+ -\int_0^1 f(\theta)\varphi'(\theta)\,d\theta
+ =\int_0^1 (\log q)f(\theta)\varphi(\theta)\,d\theta
+   +C_0\varphi(0).
+\]
+This proves $Df=(\log q)f\,d\theta+C_0\delta_0$.
+
+Now translate by $\beta_k$ and multiply by $u_k\ge0$.
+Each translated term has total variation $2C_0u_k$.
+Because $\sum_{k\ge0}u_k=e^S<\infty$, the series of functions converges
+uniformly and the series of derivative measures converges absolutely in
+total-variation norm. We may therefore sum the derivative identities,
+obtaining equation~\eqref{eq:distributional-derivative}.
+The first measure is absolutely continuous with respect to Lebesgue
+measure and is nonpositive because $\log q<0$ and $K>0$.
+The second is a nonnegative purely atomic measure. These measures are
+mutually singular, even though the atoms $\beta_k$ are dense.
+Consequently the total variation of their sum is the sum of their
+individual masses:
+\[
+ \operatorname{Var}_{\mathbb T}(K)
+ =(-\log q)\int_0^1K(\theta)\,d\theta
+     +C_0\sum_{k\ge0}u_k.
+\]
+To evaluate the integral, note that translations preserve integration
+and calculate directly
+\[
+ \int_0^1f(\theta)\,d\theta
+ =\frac{C_0}{1-q}\int_0^1q^\theta\,d\theta
+ =\frac{C_0}{-\log q}.
+\]
+Uniform convergence allows termwise integration, so
+$\int_0^1K=C_0e^S/(-\log q)$. Substitution gives
+\eqref{eq:total-variation}.
+\end{proof}
+
+\paragraph{Worked example: the first two translated terms.}
+The zeroth coefficient is $u_0=1$. The coefficient recurrence gives
+$u_1=c_1=b_1/\rho=2/(3\rho)\approx0.6999914$.
+Thus $K_1(\theta)=f(\theta)+u_1f(\theta-\alpha)$ has two
+upward jumps: one at phase $0$ of size $C_0\approx0.69401745$,
+and one at phase $\{\alpha\}\approx0.26185951$ of size
+$C_0u_1\approx0.48580625$.
+Between these jumps the function decreases according to
+$K_1'(\theta)=(\log q)K_1(\theta)$. The sum of upward jump sizes
+is $C_0(1+u_1)\approx1.17982370$, and the total downward change
+is exactly the same because the function is periodic. Its total
+variation is therefore approximately $2.35964740$.
+This example illustrates the meaning of the theorem; it does not
+replace the infinite-series argument.
+
+\paragraph{Consequence for Fourier coefficients.}
+For every nonzero integer $j$, taking Fourier coefficients in
+\eqref{eq:distributional-derivative} gives the exact identity
+\[
+ (2\pi i j-\log q)\widehat K(j)
+ =C_0\sum_{k\ge0}u_k e^{-2\pi i j\alpha k}.
+\]
+This is a useful independent consistency check on the Fourier formula
+used for the oscillation certificate. In particular,
+$|\widehat K(j)|\le C_0e^S/|2\pi i j-\log q|$.
+
+
+\section{A new consequence: the distribution of normalized survival values}
+The phase asymptotic gives more information than the largest and smallest
+possible limits. It also tells us how often the normalized survival
+probability falls in a given range. This section makes that statement
+precise. The result is conditional on the uniform $o(1)$ in
+Theorem~\ref{thm:barrier}; it does not need any numerical certificate.
+
+\begin{theorem}[Limiting phase distribution and moments]\label{thm:phase-distribution}
+Let $R_n=n^{3/2}h_n/\rho^n$ and suppose that
+$R_n=K(\{\alpha n\})+\varepsilon_n$, where $\varepsilon_n\to0$.
+Assume the previously established representation of $K$ as a uniformly
+convergent series of shifted copies of $f$, with $\sum_{k\ge0}u_k<\infty$.
+Then, for every bounded continuous function $g:\mathbb R\to\mathbb R$,
+\begin{equation}\label{eq:weak-phase}
+ \lim_{M\to\infty}\frac1M\sum_{n=1}^M g(R_n)
+ =\int_0^1 g(K(\theta))\,d\theta.
+\end{equation}
+In particular, for each positive integer $p$,
+\begin{equation}\label{eq:phase-moments}
+ \lim_{M\to\infty}\frac1M\sum_{n=1}^M R_n^p
+ =\int_0^1K(\theta)^p\,d\theta.
+\end{equation}
+For the first moment the right side has the explicit value
+\begin{equation}\label{eq:mean-R}
+ \boxed{\lim_{M\to\infty}\frac1M\sum_{n=1}^M R_n
+ =\frac{C_0e^S}{-\log q}.}
+\end{equation}
+Finally, at every real $x$ such that the set
+$\{\theta:K(\theta)=x\}$ has Lebesgue measure zero,
+\[
+ \lim_{M\to\infty}\frac1M\#\{1\le n\le M:R_n\le x\}
+ =\operatorname{Leb}\{\theta\in[0,1):K(\theta)\le x\}.
+\]
+\end{theorem}
+\begin{proof}
+\textbf{Step 1: boundedness and Riemann integrability.}
+The base function $f(\theta)=C_0q^{\{\theta\}}/(1-q)$ is bounded and
+has only one discontinuity on the circle. Each translate is therefore
+Riemann integrable. The partial sums
+$K_N=\sum_{k=0}^N u_k f(\theta-\alpha k)$ are Riemann integrable.
+Moreover,
+\[
+ \sup_\theta|K(\theta)-K_N(\theta)|
+ \le \frac{C_0}{1-q}\sum_{k>N}u_k\longrightarrow0.
+\]
+A uniform limit of Riemann-integrable functions is Riemann integrable.
+Thus $K$ is bounded and Riemann integrable. The same is true of
+$g\circ K$ whenever $g$ is continuous, because $g$ is uniformly
+continuous on the compact interval containing the range of $K$.
+
+\textbf{Step 2: use irrationality of the slope.}
+The number $\alpha=\log_3 4$ is irrational: if it were $a/b$ in
+lowest terms, $3^a=4^b$ would contradict unique prime factorization.
+Therefore the fractional parts $\{\alpha n\}$ are equidistributed
+modulo one. Applied to the Riemann-integrable function $g\circ K$,
+this gives
+\[
+ \frac1M\sum_{n=1}^M g(K(\{\alpha n\}))
+ \longrightarrow\int_0^1g(K(\theta))\,d\theta.
+\]
+
+\textbf{Step 3: replace the phase model by $R_n$.}
+The values $K(\{\alpha n\})$ are uniformly bounded, and
+$\varepsilon_n\to0$, so the values $R_n$ eventually lie in a common
+compact interval. Uniform continuity of $g$ on that interval implies
+$g(R_n)-g(K(\{\alpha n\}))\to0$. The Ces\`aro average of a
+convergent-to-zero sequence also tends to zero. Combining this with
+Step 2 proves \eqref{eq:weak-phase}.
+
+\textbf{Step 4: moments and the explicit mean.}
+The function $x\mapsto x^p$ is continuous and bounded on the common
+compact interval, so the preceding argument applies to its restriction
+there. This proves \eqref{eq:phase-moments}. For $p=1$, integrate the
+uniformly convergent positive series term by term:
+\[
+ \int_0^1K(\theta)\,d\theta
+ =\sum_{k\ge0}u_k\int_0^1f(\theta-\alpha k)\,d\theta
+ =e^S\frac{C_0}{-\log q}.
+\]
+Here we used $\sum u_k=e^S$ and the elementary integral of $f$.
+
+\textbf{Step 5: frequencies below a threshold.}
+The indicator of $(-\infty,x]$ is discontinuous only at $x$.
+If $\operatorname{Leb}\{K=x\}=0$, its composition with $K$ is
+Riemann integrable. To handle the small errors $\varepsilon_n$,
+fix $\delta>0$ and, for all sufficiently large $n$, use
+\[
+ {\bf1}_{\{K(\{\alpha n\})\le x-\delta\}}
+ \le {\bf1}_{\{R_n\le x\}}
+ \le {\bf1}_{\{K(\{\alpha n\})\le x+\delta\}}.
+\]
+At continuity thresholds for the phase distribution, equidistribution
+bounds the lower and upper limiting frequencies by the corresponding
+phase measures. Letting $\delta\downarrow0$ proves the assertion.
+\end{proof}
+
+\paragraph{Worked example: the one-term phase model.}
+If we retain only $u_0=1$, then $K_0(\theta)=f(\theta)$ and its
+phase average is exactly $C_0/(-\log q)$. This can be checked without
+simulation:
+\[
+ \int_0^1 \frac{C_0q^\theta}{1-q}\,d\theta
+ =\frac{C_0}{1-q}\frac{q-1}{\log q}
+ =\frac{C_0}{-\log q}.
+\]
+The full model multiplies this average by the known positive factor
+$e^S$. The example shows why the average is not the same as either
+endpoint of the oscillation interval. The theorem also gives a
+reproducible test: compute the first $M$ normalized probabilities,
+form their sample average, and compare it with the analytic expression.
+A finite-$M$ discrepancy is expected and is not itself a proof of the
+limit.
+
+\paragraph{Scope of the result.}
+The limiting law is the pushforward of uniform phase measure under
+$K$. It is not a probability law for random integer trajectories.
+No independence assumption on the deterministic phases
+$\{\alpha n\}$ is used; equidistribution is sufficient.
+
+\section{Proof audit: why the convolution limit remains valid at discontinuous phases}
+\label{sec:convolution-audit}
+The principal transfer step is sometimes stated for a continuous periodic
+coefficient.  Continuity is \emph{not} needed here: the coefficient
+$f(\theta)=C_0q^{\{\theta\}}/(1-q)$ has a genuine jump at zero.
+For clarity we spell out the uniform-tail argument and the exact
+combinatorial normalization on which the transfer depends.
+
+\begin{proposition}[A discontinuous-phase convolution rule]
+\label{prop:discontinuous-convolution}
+Let $p>1$, and let $a_n,b_n\ge0$ obey
+$a_n,b_n\le C(n+1)^{-p}$. Suppose
+$n^pa_n=g(\{\alpha n\})+\varepsilon_n$ and
+$n^pb_n=h(\{\alpha n\})+\eta_n$, where
+$\varepsilon_n,\eta_n\to0$ and $g,h$ are bounded periodic
+functions, possibly discontinuous at a dense or finite set.
+Then
+\[
+\begin{split}
+ n^p(a*b)_n={}&\sum_{k\ge0}b_k g(\{\alpha(n-k)\})\\
+ &+\sum_{k\ge0}a_k h(\{\alpha(n-k)\})+o(1).
+\end{split}
+\]
+The error is valid along the full integer sequence, including
+indices for which $\{\alpha n\}$ approaches a jump.
+\end{proposition}
+\begin{proof}
+Fix $J\ge0$ and $n>2J+2$.  In
+$\sum_{k=0}^na_kb_{n-k}$, separate $k\le J$,
+$J<k<n-J$, and $k\ge n-J$. For each fixed $k\le J$,
+\[
+ n^pa_{n-k}b_k
+ =b_k\left(\frac{n}{n-k}\right)^p
+   [g(\{\alpha(n-k)\})+\varepsilon_{n-k}].
+\]
+The difference from $b_kg(\{\alpha(n-k)\})$ tends to zero
+because $g$ is bounded and $\varepsilon_{n-k}\to0$.
+This argument never compares the values of $g$ at two different
+phases, and therefore requires no continuity.  The symmetric end
+$k\ge n-J$ is handled with $h$.
+
+For the middle portion, if $J<k\le n/2$, then
+$n^pa_kb_{n-k}\le 2^p C^2(k+1)^{-p}$;
+for $n/2<k<n-J$ the symmetric bound applies. Thus
+\[
+ \limsup_{n\to\infty}n^p
+ \sum_{J<k<n-J}a_kb_{n-k}
+ \le 2^{p+1}C^2\sum_{k>J}(k+1)^{-p}.
+\]
+The two omitted infinite-series tails in the asserted answer
+have absolute sum at most
+$\|g\|_\infty\sum_{k>J}b_k+
+ \|h\|_\infty\sum_{k>J}a_k$.
+All three bounds tend to zero as $J\to\infty$ since $p>1$.
+First let $n\to\infty$ for fixed $J$, and then let $J\to\infty$.
+\end{proof}
+
+\paragraph{Application to the Spitzer exponential.}
+Write $c_0=0$ and $c^{*0}=\delta_0$. For each fixed
+$\ell\ge1$, the preceding proposition gives
+\[
+ n^{3/2}(c^{*\ell})_n
+ =\ell\sum_{k\ge0}(c^{*(\ell-1)})_k
+ f(\{\alpha(n-k)\})+o(1).
+\]
+In particular, the factor $\ell$ is essential: for $\ell=2$
+both ends of the convolution contribute equally.  The global
+majorant $(c^{*\ell})_n\le M^\ell D^{\ell-1}(n+1)^{-3/2}$,
+with $D=2^{5/2}\sum_{k\ge0}(k+1)^{-3/2}$,
+permits summation over $\ell$ after division by $\ell!$.
+The resulting coefficient of $f(\{\theta-\alpha k\})$ is
+\[
+ \sum_{\ell\ge1}\frac{\ell}{\ell!}
+ (c^{*(\ell-1)})_k
+ =\sum_{r\ge0}\frac{(c^{*r})_k}{r!}=u_k.
+\]
+This checks both the normalization and the indexing of the
+phase coefficient $K$.  It also shows why the theorem's $o(1)$
+is an error along the actual irrational phase orbit, not a
+claim of uniform convergence of continuous functions to a
+jump-discontinuous function.
+
+\paragraph{Limits of the audit.}
+This is an independent written check of the transfer step and
+its discontinuous-phase handling, not a second software
+certificate for the decimal inequality $W<2.572$.
+The latter remains dependent on the directed-rounding
+implementation described in Section~\ref{sec:hybridcertificate}.
+
+\appendix
+\section{Independent exact arithmetic test}
+The following Python 3 code uses only integer fractions and computes
+small-$n$ survival probabilities directly:
+\begin{verbatim}
+from fractions import Fraction
+from math import floor, log
+alpha = log(4)/log(3)
+dp = {0: Fraction(1)}
+for n in range(1, 9):
+    limit = floor(alpha*n)
+    nxt = {}
+    for s, prob in dp.items():
+        for j in range(1, limit-s+1):
+            t = s+j
+            nxt[t] = nxt.get(t, Fraction(0)) + prob*Fraction(2, 3**j)
+    dp = nxt
+    print(n, sum(dp.values()))
+\end{verbatim}
+This program is intended for transparent small examples, not as a
+replacement for the asymptotic proof or the interval certificate.
+
+\section{Reproduction protocol}
+Run \texttt{python stage24\_multiharmonic\_certificate.py 1800 8} in an environment with \texttt{mpmath}. The original stage-22 archive, stage-23 proof audit, and stage-24 independent-decimal comparison are retained separately. Before publication, pin interpreter and library versions, record SHA-256 hashes, audit the exact integer endpoint computation, and independently verify directed rounding.
+
+\section{A complementary upper bound for the oscillation}
+The preceding Fourier argument gives a lower bound for the size of the oscillation. We now prove an upper bound. This is useful because it shows how the entire range of the phase function can be controlled using the same positive coefficients that appear in the Spitzer factorization.
+
+\begin{proposition}[Upper bound for the phase range]\label{prop:upper}
+Let $C_0=(2\pi\sigma^2)^{-1/2}$ and $S=\sum_{n\ge1}c_n$, where $c_n=b_n/(n\rho^n)$. Under the assumptions of Theorem~\ref{thm:barrier}, the phase function satisfies
+\[
+ 0\le \sup_{0\le\theta<1}K(\theta)-\inf_{0\le\theta<1}K(\theta)
+ \le C_0 e^S.
+\]
+Consequently the asymptotic oscillation width $W$ of $R_n=n^{3/2}h_n/\rho^n$ obeys $W\le C_0e^S$.
+\end{proposition}
+\begin{proof}
+Recall the explicit one-periodic function
+\[
+ f(\theta)=\frac{q^{\{\theta\}}}{(1-q)\sqrt{2\pi\sigma^2}},
+ \qquad 0<q<1.
+\]
+For $0\le t<1$, the number $q^t$ decreases from $1$ towards $q$ as $t$ approaches $1$. Thus, even though the value at the left endpoint is attained and the lower endpoint is only approached,
+\[
+ \sup_{\theta}f(\theta)=\frac{C_0}{1-q},\qquad
+ \inf_{\theta}f(\theta)=\frac{qC_0}{1-q}.
+\]
+Subtracting gives $\sup f-\inf f=C_0$. By Theorem~\ref{thm:barrier},
+\[
+ K(\theta)=\sum_{k\ge0}u_k f(\{\theta-\alpha k\}),\qquad u_k\ge0.
+\]
+For any two phases $\theta,\eta$, each summand has difference at most $u_k C_0$:
+\[
+ K(\theta)-K(\eta)
+ =\sum_{k\ge0}u_k\bigl(f(\{\theta-\alpha k\})-f(\{\eta-\alpha k\})\bigr)
+ \le C_0\sum_{k\ge0}u_k.
+\]
+The series can be subtracted term by term because $f$ is bounded and $\sum u_k<\infty$. Finally, the Spitzer exponential identity at $z=1$ gives
+\[
+ \sum_{k\ge0}u_k=\exp\left(\sum_{n\ge1}c_n\right)=e^S.
+\]
+Taking the supremum over $\theta,\eta$ proves the phase bound. The irrationality of $\alpha$ makes $\{\alpha n\}$ dense in $[0,1)$; more precisely, equidistribution and the fact that $K$ is a uniform limit of Riemann-integrable step-discontinuous functions identify the limiting upper and lower values along the orbit with the corresponding essential bounds. Here $K$ is also right-continuous (uniformly as a sum of right-continuous translates of $f$), so its supremum and infimum agree with the essential extrema. Since $R_n=K(\{\alpha n\})+o(1)$, the same bound applies to $W$.
+\end{proof}
+
+\paragraph{A fully explicit finite-sum version.}
+The geometric tilted law has variance $\sigma^2$. Its characteristic function has modulus
+\[
+ |\phi(t)|=(1+4\sigma^2\sin^2(t/2))^{-1/2}.
+\]
+For $|t|\le\pi$, use $\sin(|t|/2)\ge |t|/\pi$ and
+$\log(1+x)\ge x/(1+4\sigma^2)$ when $0\le x\le4\sigma^2$.
+Fourier inversion, followed by the Gaussian integral, yields for every $n\ge1$
+\[
+ \sup_{s\in\mathbb Z}Q(A_n=s)
+ \le\frac{1}{2\pi}\int_{-\pi}^{\pi}|\phi(t)|^n\,dt
+ \le\frac{C_{\rm loc}}{\sqrt n},\quad
+ C_{\rm loc}=\frac{\sqrt{\pi(1+4\sigma^2)}}{2\sqrt{2\sigma^2}}.
+\]
+Using the exact tilted formula for $b_n$ and $q^{\{\alpha n\}}\le1$ gives
+\[
+ 0\le c_n\le \frac{C_{\rm loc}}{(1-q)n^{3/2}}.
+\]
+Hence, for any positive integer $N$,
+\[
+ S\le S_N+\frac{2C_{\rm loc}}{(1-q)\sqrt N},\qquad
+ S_N=\sum_{n=1}^N\frac{b_n}{n\rho^n},
+\]
+and therefore
+\begin{equation}\label{eq:upperfinite}
+ \boxed{W\le C_0\exp\!\left(S_N+\frac{2C_{\rm loc}}{(1-q)\sqrt N}\right).}
+\end{equation}
+This inequality is exact, provided $S_N$ is evaluated with a valid upper enclosure. The elementary tail estimate follows by comparing $\sum_{n>N}n^{-3/2}$ with $\int_N^\infty x^{-3/2}\,dx=2/\sqrt N$.
+
+\paragraph{Numerical illustration, not an interval certificate.}
+Using ordinary high-precision arithmetic, $\alpha\approx1.2618595071$, $q\approx0.6225562489$, $\rho\approx0.9523926526$, $\sigma^2\approx0.3304299086$, and $C_{\rm loc}\approx1.6610976155$. For $N=200$, the finite sum is approximately $S_{200}\approx2.0820769239$, and the analytic tail allowance is approximately $0.6223832742$. Formula~\eqref{eq:upperfinite} then gives a numerical upper-bound estimate near $10.373$. A publication-grade decimal inequality requires outward-rounded evaluation of $S_{200}$ and the constants; the exact formula above is the proved statement.
+
+\paragraph{Interpretation.}
+The lower Fourier bound detects that the phase function is not flat; the upper bound controls how large its range can be. These estimates use different ideas and are complementary. The present upper estimate is deliberately conservative and may be sharpened by better bounds on $S$ or by exploiting cancellation between shifted copies of $f$.
+
+
+\section{A sharper upper-bound method using the actual phase jumps}
+The bound in Proposition~\ref{prop:upper} ignores the positions of the shifted jumps. We now keep the first $N+1$ shifts and calculate their range exactly, before bounding the remaining shifts. This gives a practical improvement that does not require sampling a phase grid.
+
+\begin{proposition}[Finite-jump enclosure of the phase range]\label{prop:finitejump}
+For $N\ge0$ set
+\[
+ K_N(\theta)=\sum_{k=0}^{N}u_k f(\{\theta-\alpha k\}),\qquad
+ T_N=\sum_{k>N}u_k,\qquad
+ C_0=(2\pi\sigma^2)^{-1/2}.
+\]
+Let $\beta_k=\{\alpha k\}$ and define the right and left limits
+\[
+ A_k=\lim_{t\downarrow0}K_N(\beta_k+t),\qquad
+ B_k=\lim_{t\downarrow0}K_N(\beta_k-t)
+ \quad(0\le k\le N),
+\]
+where phases are read modulo one. Then
+\[
+ \boxed{\quad
+ \max\{0,\Delta_N-C_0T_N\}\le W\le\Delta_N+C_0T_N,\qquad \Delta_N=\max_k A_k-\min_k B_k.
+ \quad}
+\]
+Both bounds concern the range of the full phase function, which equals the asymptotic oscillation width along the dense irrational phase orbit.
+\end{proposition}
+\begin{proof}
+First, $u_k\ge0$ by their definition as coefficients of the exponential of a power series with nonnegative coefficients. Between two consecutive points of the finite set $\{\beta_0,\ldots,\beta_N\}$, the fractional part $\{\theta-\alpha k\}$ increases with slope one for every $k\le N$. Since $0<q<1$, the function $q^{\{\theta-\alpha k\}}$ strictly decreases there. Thus $K_N$ decreases on each open interval between consecutive jumps. Its largest values are the right limits $A_k$, and its smallest limiting values are the left limits $B_k$. Consequently
+\[
+ \operatorname{range}(K_N)=\max_k A_k-\min_k B_k.
+\]
+Now write $K=K_N+R_N$, where $R_N(\theta)=\sum_{k>N}u_k f(\{\theta-\alpha k\})$. The range of any sum is no greater than the sum of its two ranges. Because every shifted copy of $f$ has range $C_0$ and $u_k\ge0$,
+\[
+ \operatorname{range}(R_N)\le C_0\sum_{k>N}u_k=C_0T_N.
+\]
+It follows that $\operatorname{range}(K)\le\operatorname{range}(K_N)+C_0T_N$. The reverse triangle inequality for ranges, applied to $K_N=K-R_N$, also gives $\operatorname{range}(K)\ge\operatorname{range}(K_N)-\operatorname{range}(R_N)$. Together these inequalities prove the stated enclosure.
+\end{proof}
+
+\begin{remark}[A fully rigorous usable statement]\label{rem:finitejump}
+For clarity, the two-sided inequality proved above is
+\[
+ \max\{0,\operatorname{range}(K_N)-C_0T_N\}
+ \le W\le\operatorname{range}(K_N)+C_0T_N.
+\]
+It does not require assuming that adding a shifted term increases the range.
+\end{remark}
+
+\paragraph{Numerical illustration with two shifts.}
+For $N=1$, $u_0=1$ and $u_1=c_1=(2/3)/\rho\approx0.6999914$. There are just two jumps, at $\beta_0=0$ and $\beta_1=\{\alpha\}\approx0.2618595$. With $C_0\approx0.69401745$, the four one-sided values are approximately
+\[
+ \begin{array}{c|cc}
+ \text{jump phase}&\text{right limit}&\text{left limit}\\\hline
+ 0&2.745895&2.051877\\
+ \{\alpha\}&2.911230&2.425424
+ \end{array}
+\]
+Therefore $\operatorname{range}(K_1)\approx2.911230-2.051877=0.859353$. This is the \emph{exact finite-shift range} up to displayed rounding, not a claim that $W=0.859353$. The remaining tail must still be bounded to enclose $W$.
+
+\paragraph{A computable tail.}
+The convolution majorant established earlier gives $u_k\le A(k+1)^{-3/2}$, with $A=(e^{MD}-1)/D$ and $D=2^{5/2}\sum_{j\ge0}(j+1)^{-3/2}$. Hence
+\[
+ T_N\le 2A/\sqrt{N+1},\qquad
+ W\le \operatorname{range}(K_N)+\frac{2C_0 A}{\sqrt{N+1}}.
+\]
+For publication, the constants, the $u_k$, and all one-sided values must be enclosed by directed-rounding arithmetic. Unlike a phase grid, the finite-jump method cannot miss an extremum between grid points.
+
+\section{A computable upper bound from the finite-jump method}
+The preceding proposition gives an exact way to locate the extrema of the truncated phase function. To make the remainder computable without evaluating any coefficients beyond $N$, use
+\[
+ U(1)=\sum_{k\ge0}u_k=e^S,
+ \qquad S=\sum_{n\ge1}c_n.
+\]
+Write $S_N=\sum_{n=1}^N c_n$. If $0\le S-S_N\le E_N$, then
+\begin{equation}\label{eq:improved-upper}
+ 0\le T_N=e^S-\sum_{k=0}^N u_k
+ \le e^{S_N+E_N}-\sum_{k=0}^N u_k.
+\end{equation}
+This follows by subtracting the known nonnegative partial sum from the upper bound on $e^S$. Combining it with the finite-jump proposition yields the explicit inequality
+\[
+ \boxed{W\le\Delta_N+C_0\left(e^{S_N+E_N}-\sum_{k=0}^N u_k\right).}
+\]
+All quantities on the right are finite sums, except for the explicit elementary tail allowance $E_N$ from the preceding section. The coefficients can be computed successively from the identity $U'(z)=U(z)\sum_{j\ge1}j c_jz^{j-1}$, which gives
+\begin{equation}\label{eq:u-recurrence}
+ u_0=1,\qquad
+ u_k=\frac1k\sum_{j=1}^k j c_j u_{k-j}\quad(k\ge1).
+\end{equation}
+Thus the calculation does not require expanding a symbolic exponential or solving a new probability problem for each $k$.
+
+\paragraph{Numerical illustration (not an interval certificate).}
+The following values were obtained with ordinary floating-point arithmetic, using the negative-binomial cumulative distribution for $b_n$ and recurrence~\eqref{eq:u-recurrence}. They illustrate the gain from retaining the jump locations. In particular, the rightmost column is \emph{not} claimed as a rigorously rounded numerical certificate.
+\[
+\begin{array}{r|r|r|r}
+N & \Delta_N & \text{upper estimate for }T_N & \text{upper estimate for }W\\\hline
+100 & 0.851574 & 10.642001 & 8.237308\\
+300 & 0.850974 & 5.602003 & 4.738862\\
+600 & 0.852130 & 3.828680 & 3.509301\\
+1000 & 0.851825 & 2.912084 & 2.872862\\
+1800 & 0.852450 & 2.136501 & 2.335219
+\end{array}
+\]
+For example, the last row uses $N=1800$ and the previously proved bound $E_N=2C_{\rm loc}/((1-q)\sqrt N)$. The mathematical inequality above is rigorous, but its displayed decimal evaluation must be redone with outward-rounded intervals before publication. A useful next step is to replace the global $E_N$ with a sharper certified tail estimate, because it currently dominates the error.
+
+
+\section{A stronger lower bound from the phase jumps}
+The Fourier calculation above is one way to show that the leading phase
+coefficient is not constant. There is also a simpler way that gives a
+larger lower bound. The key is to look at the discontinuities of the
+periodic function instead of averaging its Fourier coefficients.
+
+\begin{theorem}[Exact jumps and an analytic oscillation bound]
+\label{thm:jump-lower}
+Assume the phase representation and the summability of its nonnegative
+coefficients established above:
+\[
+ K(\theta)=\sum_{k=0}^{\infty}u_k
+ \frac{C_0q^{\{\theta-\alpha k\}}}{1-q},
+ \qquad u_0=1,\quad u_k\ge0,\quad\sum_{k\ge0}u_k<\infty.
+\]
+For each $k\ge0$, put $\beta_k=\{\alpha k\}$. The points $\beta_k$
+are pairwise distinct modulo one, and $K$ has an upward jump of size
+exactly $C_0u_k$ at $\beta_k$. Consequently, if
+$W=\sup_{\theta}K(\theta)-\inf_{\theta}K(\theta)$, then
+\[
+ \boxed{W\ge C_0\max_{k\ge0}u_k\ge C_0
+ =\frac{1}{\sqrt{2\pi\alpha(\alpha-1)}}.}
+\]
+The same lower bound applies to the limsup-minus-liminf of the
+normalized persistence probabilities, provided the uniform phase
+asymptotic of Theorem~\ref{thm:barrier} holds.
+\end{theorem}
+\begin{proof}
+We first check the jump of the base function. As $x$ approaches an
+integer from below, its fractional part tends to $1$, so
+\[
+ \lim_{t\uparrow0}f(t)=\frac{C_0q}{1-q}.
+\]
+At the integer itself, the fractional part is zero, and hence
+\[
+ f(0)=\lim_{t\downarrow0}f(t)=\frac{C_0}{1-q}.
+\]
+Subtracting these two expressions gives the jump size $C_0$.
+
+Now fix an index $k$. Since $\alpha$ is irrational, an equality
+$\beta_j=\beta_k$ for $j\ne k$ would imply that
+$\alpha(j-k)$ is an integer, which is impossible. Thus among the
+individual functions $f(\theta-\alpha j)$, only the term with $j=k$
+has a jump at $\theta=\beta_k$.
+
+To justify passing to the infinite sum, note that
+$0<f(\theta)\le C_0/(1-q)$ for every phase. Therefore the remainder
+of the series after index $M$ is bounded, uniformly in $\theta$, by
+\[
+ 0\le\sum_{j>M}u_jf(\theta-\alpha j)
+ \le\frac{C_0}{1-q}\sum_{j>M}u_j\longrightarrow0.
+\]
+The series is uniformly convergent. Each summand has left and right
+limits, and uniform convergence allows those limits to pass through
+the series. All terms except $j=k$ are continuous at $\beta_k$.
+The difference between the right and left limits of $K$ is therefore
+exactly $C_0u_k$.
+
+For any function with a jump of size $d>0$, its supremum minus its
+infimum is at least $d$: the two one-sided limits differ by $d$ and
+both lie between the infimum and supremum. Thus $W\ge C_0u_k$ for
+every $k$. Taking the largest coefficient (which exists because
+$u_k\to0$) gives the first bound. Finally $u_0=1$ gives $W\ge C_0$.
+
+The phases $\{\alpha n\}$ are dense on the unit circle. Because $K$
+has one-sided limits and is right-continuous, its values along this
+dense sequence approach both sides of every jump. The uniform $o(1)$
+error in the normalized asymptotic does not change the resulting
+limsup-minus-liminf lower bound.
+\end{proof}
+
+\paragraph{Numerical example.}
+Here $\alpha=\log_3 4\approx1.2618595071$ and
+$\alpha(\alpha-1)\approx0.3304299086$. Hence
+\[
+ C_0=\frac1{\sqrt{2\pi\alpha(\alpha-1)}}
+ \approx0.6940174507.
+\]
+At phase zero the term $k=0$ alone changes from
+$C_0q/(1-q)$ to $C_0/(1-q)$. All other terms are continuous there,
+so the complete phase function has exactly the same jump size.
+This explains why the analytic bound $W\ge0.69401745\ldots$ is
+stronger than the earlier eight-harmonic estimate $W>0.29107$.
+The latter remains useful as an independent Fourier-based consistency
+check, but it should not be presented as the strongest lower bound.
+
+\paragraph{An additional exact identity.}
+Integrating $f$ over one period gives
+\[
+ \int_0^1 f(\theta)\,d\theta
+ =\frac{C_0}{1-q}\int_0^1q^t\,dt
+ =\frac{C_0}{-\log q}.
+\]
+Because the defining series for $K$ converges uniformly and its terms
+are nonnegative, term-by-term integration is justified. Translation
+invariance of integration on the circle then gives
+\[
+ \boxed{\int_0^1 K(\theta)\,d\theta
+ =\frac{C_0}{-\log q}\sum_{k\ge0}u_k
+ =\frac{C_0e^S}{-\log q}.}
+\]
+This exact mean-value formula provides another useful check on
+numerical approximations to the phase function.
+
+
+\section{Detailed worked examples and an audit of the phase bounds}
+\subsection{Computing persistence without an asymptotic approximation}
+Let $H_n(s)$ denote the probability that the first $n$ partial sums
+satisfy all the strict barriers and that their total is exactly $s$.
+Set $H_0(0)=1$ and $H_0(s)=0$ for $s\ne0$. Independence gives the
+exact recurrence
+\begin{equation}\label{eq:dp-exact}
+ H_n(s)={\bf1}_{\{s<\alpha n\}}
+ \sum_{a=1}^{s}\frac{2}{3^a}H_{n-1}(s-a),
+ \qquad h_n=\sum_s H_n(s).
+\end{equation}
+The recurrence is finite because $H_{n-1}$ has finite support.
+The irrationality of $\alpha$ ensures that $s<\alpha n$ is equivalent
+to $s\le\lfloor\alpha n\rfloor$ for integer $s$.
+
+For $n=1,2,3$, the only allowed sequences are $(1)$, $(1,1)$,
+and $(1,1,1)$, respectively. Thus
+\[
+ h_1=\frac23,\qquad h_2=\frac49,\qquad h_3=\frac8{27}.
+\]
+At time $4$, the barrier is $4\alpha\approx5.0474$. The paths
+$(1,1,1,1)$ and the path $(1,1,1,2)$ is also
+admissible. An increment of $2$ in any earlier position would have
+violated one of the preceding barriers. The two path probabilities
+are $16/81$ and $16/243$. Hence
+\[
+ h_4=\frac{16}{81}+\frac{16}{243}=\frac{64}{243}.
+\]
+
+\subsection{A numerical example of a phase jump}
+The $k=0$ term in $K$ is $f(\theta)$ because $u_0=1$.
+Its value immediately before phase zero is
+$C_0q/(1-q)$, while its value at zero is $C_0/(1-q)$.
+The difference is $C_0$. Other summands have no jump at zero,
+because $\alpha$ is irrational. Although their jump locations are
+dense, the uniform convergence of the series proves that their
+\emph{combined} contribution has no jump at zero.
+This last qualification is essential: one must not infer continuity
+of the entire remainder merely from the continuity of each summand
+without also establishing uniform convergence.
+
+\subsection{What is proved and what remains numerical}
+The exact identity $W\ge C_0$ is analytic, conditional on the
+phase representation proved earlier. The inequality
+\[
+ W\le\Delta_N+C_0\left(e^{S_N+E_N}-\sum_{k=0}^{N}u_k\right)
+\]
+is also analytic whenever $E_N$ is a valid upper bound on the
+nonnegative tail $S-S_N$. The decimal values in the finite-jump
+table, however, were computed in ordinary floating-point arithmetic.
+They should be labelled \emph{illustrative estimates} until each
+input, transcendental operation, and rounding step is enclosed by
+independently checked interval arithmetic.
+
+\section{Independent exact checks and a reader's guide to the phase variable}
+\label{sec:exact-checks}
+This section provides small examples that can be checked using only integer arithmetic. They are not substitutes for the asymptotic proof; they test the strict inequality and the indexing conventions used throughout the paper.
+
+\subsection{Why the barrier is a staircase}
+The barrier is $A_t<\alpha t$, where $\alpha=\log_3 4$ is irrational and $A_t$ is an integer. Thus the largest allowed endpoint is $m_t=\lfloor\alpha t\rfloor$. The first eight thresholds are
+\[
+(m_1,\ldots,m_8)=(1,2,3,5,6,7,8,10).
+\]
+The jumps from $3$ to $5$ and from $8$ to $10$ are important: at those steps a symbol of size two may become admissible even when all earlier symbols were one.
+
+\subsection{A completely explicit path count}
+For $t=1,2,3$, strict survival forces the word $(a_1,a_2,a_3)=(1,1,1)$. At $t=4$, the last symbol may be $1$ or $2$. Hence the two surviving length-four words are $(1,1,1,1)$ and $(1,1,1,2)$, with respective probabilities $16/81$ and $16/243$. Their sum is $64/243$.
+
+At $t=5$ the threshold is $6$. The first four symbols can be either $(1,1,1,1)$ or $(1,1,1,2)$. In the first case the fifth symbol can be $1$ or $2$; in the second case it must be $1$. The three surviving words have probabilities $32/243$, $32/729$, and $32/729$, so
+\[
+ h_5=\frac{32}{243}+\frac{32}{729}+\frac{32}{729}=\frac{160}{729}.
+\]
+At $t=6$, the threshold is $7$. Every surviving length-five word must be extended by a final symbol of size one, except that the word $(1,1,1,1,1)$ may also be extended by a two. Consequently
+\[
+ h_6=\frac{160}{729}\frac23+\left(\frac23\right)^5\frac29
+ =\frac{128}{729}.
+\]
+The same exact recursion yields the following independently checked values:
+\begin{center}
+\begin{tabular}{r r l r}
+\toprule
+$n$ & $m_n$ & $h_n$ (exact) & $h_n$ (decimal)\\
+\midrule
+1&1&$2/3$&0.666667\\
+2&2&$4/9$&0.444444\\
+3&3&$8/27$&0.296296\\
+4&5&$64/243$&0.263374\\
+5&6&$160/729$&0.219479\\
+6&7&$128/729$&0.175583\\
+7&8&$896/6561$&0.136565\\
+8&10&$7424/59049$&0.125726\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{A reproducible integer-only algorithm}
+To avoid floating-point ambiguity in $m_n$, compare $3^s$ and $4^n$: because $\alpha n=\log_3(4^n)$, the largest admissible integer $s$ satisfies $3^s<4^n$. The following Python program uses exact rational probabilities and integer comparisons throughout.
+\begin{verbatim}
+from fractions import Fraction
+
+def threshold(n):
+    s = 0
+    while 3 ** (s + 1) < 4 ** n:
+        s += 1
+    return s
+
+D = {0: Fraction(1)}
+for n in range(1, 9):
+    cap = threshold(n)
+    nxt = {}
+    for old_sum, weight in D.items():
+        for a in range(1, cap - old_sum + 1):
+            s = old_sum + a
+            nxt[s] = nxt.get(s, Fraction(0)) + weight * Fraction(2, 3**a)
+    D = nxt
+    print(n, cap, sum(D.values()))
+\end{verbatim}
+The strict comparison is essential. Replacing it by a non-strict inequality is harmless here only because $3^s=4^n$ is impossible for positive $s,n$ by unique prime factorization.
+
+\subsection{What the fractional phase measures}
+Write $\alpha n=m_n+\theta_n$, with $0<\theta_n<1$. The phase $\theta_n$ records how far the real barrier lies above its last allowed integer. In the exact tilted endpoint formula, each extra unit below $m_n$ contributes a factor $q$. Summing the geometric series produces $q^{\theta_n}/(1-q)$. Thus the phase dependence is a consequence of the lattice of possible endpoint sums; it is not an arbitrary periodic correction added after the calculation.
+
+\section{Detailed audit of the tilted endpoint estimate}
+\label{sec:tilt-audit}
+This section gives the intermediate steps behind the local estimate used in the main theorem. It is included so that the reader can check the powers of $n$, the lattice correction, and the constants independently.
+
+\begin{lemma}[Exact endpoint distribution]\label{lem:exact-endpoint}
+For every integer $s\ge n\ge1$,
+\[
+ \Pr(A_n=s)=\binom{s-1}{n-1}\frac{2^n}{3^s}.
+\]
+Consequently, if $m_n=\lfloor\alpha n\rfloor$, then
+\[
+ b_n=\sum_{s=n}^{m_n}\binom{s-1}{n-1}\frac{2^n}{3^s}.
+\]
+\end{lemma}
+\begin{proof}
+Every word $(a_1,\ldots,a_n)$ of positive integers with total $s$ has probability $2^n/3^s$, because the symbols are independent. There are $\binom{s-1}{n-1}$ such words: place $n-1$ separators among the $s-1$ gaps in a row of $s$ identical objects. Summing the equal probabilities proves the first identity. Summing over the allowed endpoint totals proves the second. Note that this is an endpoint probability, not a persistence probability.
+\end{proof}
+\paragraph{Example.} At $n=4$, the allowed endpoint totals are $4$ and $5$. Thus
+\[
+ b_4=\binom{3}{3}\frac{16}{3^4}+\binom{4}{3}\frac{16}{3^5}
+ =\frac{48}{243}+\frac{64}{243}=\frac{112}{243}.
+\]
+The exact path-survival probability is only $h_4=64/243$, as shown earlier.
+
+\begin{lemma}[Uniform lattice estimate for the tilted law]\label{lem:tilt-local}
+Let $r=(\alpha-1)/\alpha$ and let $Q(a=j)=(1-r)r^{j-1}$, $j\ge1$. Set $\sigma^2=\alpha(\alpha-1)$. Then
+\[
+ \sup_{s\in\mathbb Z}\sqrt n\,Q(A_n=s)\le C
+\]
+for some constant $C$ independent of $n$, and for every fixed $L>0$,
+\[
+ \sup_{|s-n\alpha|\le L}\left|\sqrt n\,Q(A_n=s)-\frac1{\sqrt{2\pi\sigma^2}}\right|\longrightarrow0.
+\]
+\end{lemma}
+\begin{proof}
+The characteristic function of $a$ under $Q$ is
+\[
+ \varphi(t)=\frac{(1-r)e^{it}}{1-re^{it}},\qquad -\pi\le t\le\pi.
+\]
+Its modulus satisfies
+\[
+ |\varphi(t)|^2=\frac{(1-r)^2}{(1-r)^2+2r(1-\cos t)}.
+\]
+For a sufficiently small fixed $\delta>0$, the inequality $1-\cos t\ge c t^2$ on $|t|\le\delta$ gives $|\varphi(t)|\le e^{-c_1t^2}$. On the compact region $\delta\le|t|\le\pi$, the same displayed formula gives $|\varphi(t)|\le\eta<1$. Fourier inversion therefore yields
+\[
+ \sup_s Q(A_n=s)\le\frac1{2\pi}\int_{-\pi}^{\pi}|\varphi(t)|^n\,dt
+ \le\frac1{2\pi}\int_{\mathbb R}e^{-c_1nt^2}\,dt+\eta^n=O(n^{-1/2}).
+\]
+For the local limit, write $\psi(t)=e^{-i\alpha t}\varphi(t)$. Taylor expansion at zero gives $\log\psi(t)=-\sigma^2t^2/2+O(|t|^3)$. Fourier inversion, with $t=x/\sqrt n$, then reads
+\[
+ \sqrt n\,Q(A_n=s)=\frac1{2\pi}\int_{-\pi\sqrt n}^{\pi\sqrt n}
+ \psi(x/\sqrt n)^n e^{-ix(s-n\alpha)/\sqrt n}\,dx.
+\]
+For $|s-n\alpha|\le L$, the oscillatory factor tends to $1$ uniformly on each bounded $x$-interval. The preceding Gaussian and geometric bounds control the tails of the integral uniformly. Dominated convergence gives the Gaussian integral $(2\pi\sigma^2)^{-1/2}$, uniformly for the stated bounded shifts.
+\end{proof}
+
+\begin{proposition}[Endpoint asymptotic with all constants]\label{prop:endpoint-audit}
+With $q=3r$, $\rho=2q^{1-\alpha}/(3-q)$, $\theta_n=\{\alpha n\}$ and $b_n=\Pr(A_n<\alpha n)$,
+\[
+ \frac{\sqrt n\,b_n}{\rho^n}-\frac{q^{\theta_n}}{(1-q)\sqrt{2\pi\sigma^2}}\longrightarrow0.
+\]
+\end{proposition}
+\begin{proof}
+For a word of length $n$ and total $s$, direct division of its probability under $P$ by its probability under $Q$ gives
+\[
+ \frac{P(\text{word})}{Q(\text{word})}
+ =\left(\frac{2q}{3-q}\right)^nq^{-s}.
+\]
+Writing $m_n=\alpha n-\theta_n$ and summing over $s=m_n-j$ gives the exact identity
+\[
+ \frac{b_n}{\rho^n}=q^{\theta_n}\sum_{j\ge0}q^j Q(A_n=m_n-j).
+\]
+For each fixed $j$, the difference $(m_n-j)-n\alpha=-\theta_n-j$ has absolute value at most $j+1$. Lemma~\ref{lem:tilt-local} therefore implies
+\[
+ \sqrt n\,Q(A_n=m_n-j)=\frac1{\sqrt{2\pi\sigma^2}}+o(1).
+\]
+To justify summing, choose an integer $J$. The first $J+1$ terms converge uniformly with respect to the varying phase $\theta_n\in[0,1)$. For the remaining terms the concentration estimate gives
+\[
+ 0\le\sqrt n\sum_{j>J}q^jQ(A_n=m_n-j)
+ \le C\frac{q^{J+1}}{1-q}.
+\]
+First let $n\to\infty$ with $J$ fixed, and then let $J\to\infty$. The finite geometric sum tends to $1/(1-q)$. Since $0<q^{\theta_n}\le1$, multiplying by the phase factor preserves the $o(1)$ error. This proves the result without assuming convergence of the sequence $\theta_n$.
+\end{proof}
+
+\paragraph{How to reproduce the finite calculations.} The exact endpoint formula in Lemma~\ref{lem:exact-endpoint} and the rational dynamic program earlier in the paper use different counting procedures. Their agreement at small $n$ checks both the lattice threshold and the distinction between endpoint and pathwise events. Neither finite check replaces the asymptotic proof.
+
+\section{Bibliographic status}
+The following references identify classical background and related literature. Full bibliographic metadata and priority claims still require an independent check before submission.
+\section{Independent exact-arithmetic audit through twelve steps}
+\label{sec:exact-audit-12}
+This section supplies a reproducible finite check that does not use floating-point arithmetic. It is a check of the persistence recurrence, not a replacement for the general Spitzer--Sparre Andersen theorem.
+
+\paragraph{Computing the barrier without logarithms.}
+For integers $n,s\ge1$, the strict inequality $s<\alpha n$, with $\alpha=\log_3 4$, is equivalent to
+\[
+3^s<4^n.
+\]
+The equivalence follows by applying the increasing function $x\mapsto3^x$ to both sides. Hence the largest allowed sum $m_n$ is the largest integer $s$ satisfying $3^s<4^n$. The powers are integers, so there is no rounding ambiguity even when $\alpha n$ is close to an integer.
+
+\paragraph{A separate formula for endpoint probabilities.}
+The number of ordered positive integer $n$-tuples with total $s$ is $\binom{s-1}{n-1}$. Each such tuple has probability $2^n/3^s$, because the product of its symbol probabilities is
+\[
+\prod_{i=1}^n\frac{2}{3^{a_i}}=\frac{2^n}{3^{a_1+\cdots+a_n}}=\frac{2^n}{3^s}.
+\]
+Therefore the endpoint probability can be computed directly as
+\begin{equation}\label{eq:independent-endpoint}
+b_n=\sum_{s=n}^{m_n}\binom{s-1}{n-1}\frac{2^n}{3^s}.
+\end{equation}
+Unlike the dynamic program for $h_n$, this formula imposes no restrictions at intermediate times. It is consequently a useful independent check.
+
+\paragraph{Exact comparison with the persistence recurrence.}
+For each $n$ from $1$ to $12$, we evaluated $b_n$ using \eqref{eq:independent-endpoint}, evaluated $h_n$ by the dynamic program of Proposition~\ref{prop:dp}, and checked the integer-index identity
+\[
+n h_n=\sum_{k=1}^{n}b_kh_{n-k}.
+\]
+All twelve identities hold as equalities of rational numbers, without numerical tolerances. The following values provide additional test cases for readers implementing the calculation.
+\begin{center}
+\begin{tabular}{r r l l}
+\toprule
+$n$ & $m_n$ & $b_n$ & $h_n$\\
+\midrule
+7 & 8 & $1280/6561$ & $896/6561$\\
+8 & 10 & $5888/19683$ & $7424/59049$\\
+9 & 11 & $512/2187$ & $19456/177147$\\
+10 & 12 & $96256/531441$ & $16384/177147$\\
+11 & 13 & $8192/59049$ & $120832/1594323$\\
+12 & 15 & $3002368/14348907$ & $1015808/14348907$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{A worked calculation at time seven.}
+Since $3^8<4^7<3^9$, the endpoint event allows sums $7$ and $8$. Thus
+\[
+b_7=\frac{2^7}{3^7}+\binom{7}{6}\frac{2^7}{3^8}
+=\frac{384+896}{6561}=\frac{1280}{6561}.
+\]
+The persistence probability is smaller, $h_7=896/6561$, because a path can have an acceptable final sum while violating an earlier barrier. This example illustrates exactly which two events are compared in the Spitzer recurrence.
+
+\paragraph{Limits of the audit.}
+The exact-arithmetic agreement checks the combinatorial definitions and the strict-barrier convention. It does not independently validate the local central limit theorem, the infinite convolution transfer, the eight-harmonic directed-rounding certificate, or the numerical upper bound for the full phase range. These remain separate proof and software-audit obligations.
+
+
+\section{A quantitative finite-data theorem for the phase law}
+The phase law is defined by an infinite series, but its approximation can be
+controlled without sampling the phase circle. The following theorem also
+makes explicit which numerical inputs require certified error bounds.
+
+\begin{theorem}[Uniform phase approximation and observable error]\label{thm:observable}
+Let $K_N$ and $T_N$ be as in Proposition~\ref{prop:finitejump}.
+For every phase $\theta$,
+\[
+ 0\le K(\theta)-K_N(\theta)
+ \le \frac{C_0}{1-q}T_N.
+\]
+For every Lipschitz function $G:\mathbb R\to\mathbb R$ with Lipschitz
+constant $L_G$,
+\[
+ \left|\int_0^1G(K(\theta))\,d\theta
+ -\int_0^1G(K_N(\theta))\,d\theta\right|
+ \le \frac{L_G C_0}{1-q}T_N.
+\]
+Moreover, if $S_N=\sum_{j=1}^Nc_j$ and $E_N$ is any proved upper bound
+for $\sum_{j>N}c_j$, then both right-hand sides remain valid when
+$T_N$ is replaced by the entirely finite-data expression
+\[
+ B_N=\exp(S_N+E_N)-\sum_{k=0}^Nu_k.
+\]
+\end{theorem}
+\begin{proof}
+Since $0<q<1$, the periodic factor satisfies
+$0<f(\theta)\le C_0/(1-q)$. The defining sum for $K$ has nonnegative
+coefficients, so truncation gives the first inequality term by term.
+The Lipschitz inequality, followed by integration, gives the second.
+Finally, the Spitzer identity evaluated at $z=1$ yields
+$\sum_{k\ge0}u_k=\exp(\sum_{j\ge1}c_j)$. Subtracting the finite sum
+of the first $N+1$ coefficients and using $\sum_{j>N}c_j\le E_N$
+proves $T_N\le B_N$. No assumption of monotonicity of $K$ is used.
+\end{proof}
+
+\paragraph{Worked example and its limitation.}
+For $N=1$, $u_0=1$ and $u_1=2/(3\rho)$. Thus
+\[
+ K_1(\theta)=\frac{C_0}{1-q}\left(
+ q^{\{\theta\}}+\frac{2}{3\rho}
+ q^{\{\theta-\alpha\}}\right).
+\]
+This is an explicit two-jump approximation, not an assertion that its
+range equals that of $K$. The theorem gives a rigorous error once a
+rigorous $E_1$ (or sharper $E_N$) is supplied.
+
+
+\section{No atoms in the limiting distribution: every threshold is valid}
+\begin{theorem}[Atom-free phase law and unrestricted threshold frequencies]
+\label{thm:atomfree}
+Under the assumptions of Theorem~\ref{thm:barrier}, the push-forward
+probability measure $\mu=K_\#\operatorname{Leb}_{[0,1)}$ has no atoms:
+for every $x\in\mathbb R$,
+\[
+ \operatorname{Leb}\{\theta\in[0,1):K(\theta)=x\}=0.
+\]
+Consequently the distribution function
+$F(x)=\operatorname{Leb}\{\theta:K(\theta)\le x\}$ is continuous at
+\emph{every} real $x$, and the normalized survival probabilities satisfy
+\[
+ \boxed{\lim_{M\to\infty}\frac1M
+ \#\{1\le n\le M:n^{3/2}h_n/\rho^n\le x\}=F(x)
+ \quad\text{for every }x\in\mathbb R.}
+\]
+In fact, convergence of the empirical distribution functions is uniform:
+\[
+ \sup_{x\in\mathbb R}\left|\frac1M\#\{1\le n\le M:R_n\le x\}
+ -F(x)\right|\longrightarrow0.
+\]
+\end{theorem}
+\begin{proof}
+The distributional derivative identity in
+Theorem~\ref{thm:variation} reads
+\[
+ DK=(\log q)K(\theta)\,d\theta+
+ C_0\sum_{k\ge0}u_k\delta_{\beta_k}.
+\]
+Since $K$ has bounded variation, it is differentiable at Lebesgue-almost
+all phases, and its ordinary derivative agrees almost everywhere with
+the density of the absolutely continuous part of $DK$. Thus
+\[
+ K'(\theta)=(\log q)K(\theta)<0
+ \quad\text{for almost every }\theta.
+\]
+The strict inequality follows from $0<q<1$ and $K(\theta)>0$.
+
+Fix $x$ and let $E_x=\{\theta:K(\theta)=x\}$. Suppose that
+$\operatorname{Leb}(E_x)>0$. By the Lebesgue density theorem,
+almost every point of $E_x$ is a density-one point of $E_x$.
+Choose such a point $\theta$ where $K$ is differentiable and
+$K'(\theta)<0$; this is possible because the exceptional set for
+differentiability and the derivative identity is null. Density one
+ensures there are points $\theta_j\ne\theta$ in $E_x$ approaching
+$\theta$. At those points the difference quotients are exactly zero:
+\[
+ \frac{K(\theta_j)-K(\theta)}{\theta_j-\theta}=0.
+\]
+Differentiability would then force $K'(\theta)=0$, a contradiction.
+Therefore every level set $E_x$ has zero Lebesgue measure.
+
+Theorem~\ref{thm:phase-distribution} now applies to every threshold,
+not merely to thresholds assumed to be continuity points. To prove the
+uniform statement, fix $\varepsilon>0$. Since $F$ is a continuous
+distribution function, choose a finite increasing grid of real numbers
+whose $F$-increments are at most $\varepsilon$, including sufficiently
+far-out endpoints with tails of mass at most $\varepsilon$. Pointwise
+convergence at the grid points, together with monotonicity of both the
+empirical distribution functions and $F$, bounds their difference
+uniformly by $2\varepsilon$ for all sufficiently large $M$.
+Let $\varepsilon\downarrow0$.
+\end{proof}
+
+\paragraph{Interpretation and example.}
+Although $K$ has a dense collection of upward jumps, it spends zero
+Lebesgue phase-time at any \emph{single} height. In particular, for
+$x=C_0/(1-q)$, the frequency of indices $n$ with $R_n\le x$ has an
+unambiguous limit $F(x)$; no separate continuity assumption is needed.
+This is a statement about the limiting phase law, not a claim that the
+individual values $R_n$ are all distinct.
+
+
+\section{An exact variance identity and certified finite enclosures}
+The phase law also admits a nonnegative spectral expression for its
+variance. This is useful because its infinite tail can be bounded without
+assuming that a numerical phase grid captures the extrema.
+
+\begin{theorem}[Spectral variance formula and finite error bounds]
+\label{thm:spectralvariance}
+Write $a=\log q<0$, $c_n=b_n/(n\rho^n)$, and
+$S=\sum_{n\ge1}c_n$. If $\Theta$ is uniform on $[0,1)$ and
+$X=K(\Theta)$, then
+\[
+ \mathbb E X=\frac{C_0e^S}{-a},\qquad
+ \boxed{\operatorname{Var}(X)=
+ 2C_0^2\sum_{j=1}^{\infty}
+ \frac{\exp\!\left(2\sum_{n=1}^{\infty}
+ c_n\cos(2\pi j\alpha n)\right)}{a^2+4\pi^2j^2}.}
+\]
+In particular, the variance is strictly positive. For integers
+$N,J\ge1$, suppose a proved tail bound
+$0\le S-S_N\le E_N$ is available, where
+$S_N=\sum_{n=1}^Nc_n$. Set
+\[
+ B_{j,N}=\sum_{n=1}^Nc_n\cos(2\pi j\alpha n),\qquad
+ V_{N,J}^{\pm}=2C_0^2\sum_{j=1}^J
+ \frac{e^{2B_{j,N}\pm2E_N}}{a^2+4\pi^2j^2}.
+\]
+Then the following two-sided, mathematically rigorous enclosure holds:
+\[
+ \boxed{V_{N,J}^{-}\le\operatorname{Var}(X)\le
+ V_{N,J}^{+}+\frac{C_0^2e^{2(S_N+E_N)}}{2\pi^2J}.}
+\]
+The enclosure becomes a computer-assisted certificate only when the
+finite quantities, including the cosines, are evaluated with certified
+outward rounding.
+\end{theorem}
+\begin{proof}
+The earlier Fourier identity gives, for each integer $j$,
+\[
+ \widehat K(j)=\frac{C_0}{2\pi i j-a}
+ \sum_{k\ge0}u_ke^{-2\pi i j\alpha k}.
+\]
+Because $\sum_k u_k=e^S<\infty$, the series converges absolutely on
+the unit circle. The Spitzer generating identity therefore implies
+\[
+ \sum_{k\ge0}u_ke^{-2\pi i j\alpha k}
+ =\exp\left(\sum_{n\ge1}c_ne^{-2\pi i j\alpha n}\right).
+\]
+Taking squared absolute values and applying Parseval to the real
+bounded function $K$ gives
+$\operatorname{Var}(X)=\sum_{j\ne0}|\widehat K(j)|^2$.
+Pairing $j$ with $-j$ proves the displayed formula. Each summand is
+strictly positive, so the variance is positive. The mean follows from
+the zero Fourier coefficient.
+
+For each $j\le J$, the omitted cosine sum has absolute value at most
+$E_N$, hence its exponential lies between
+$e^{2B_{j,N}-2E_N}$ and $e^{2B_{j,N}+2E_N}$.
+For $j>J$, the real part of the complete exponent is at most $S$, so
+\[
+ 2C_0^2\sum_{j>J}\frac{e^{2S}}{a^2+4\pi^2j^2}
+ \le\frac{C_0^2e^{2S}}{2\pi^2}
+ \sum_{j>J}\frac1{j^2}
+ \le\frac{C_0^2e^{2(S_N+E_N)}}{2\pi^2J}.
+\]
+Combining the finite-harmonic bounds with this tail bound completes the
+proof.
+\end{proof}
+
+\paragraph{Worked one-harmonic example.}
+Take $N=1$ and $J=1$. Since $c_1=2/(3\rho)$, the finite exponent is
+$B_{1,1}=\frac{2}{3\rho}\cos(2\pi\alpha)$. For any independently
+proved $E_1\ge\sum_{n>1}c_n$, the theorem immediately supplies
+\[
+ \frac{2C_0^2e^{2B_{1,1}-2E_1}}{a^2+4\pi^2}
+ \le\operatorname{Var}(X)
+ \le\frac{2C_0^2e^{2B_{1,1}+2E_1}}{a^2+4\pi^2}
+ +\frac{C_0^2e^{2(c_1+E_1)}}{2\pi^2}.
+\]
+The bound is intentionally conservative at $N=J=1$; increasing both
+cutoffs tightens it. This is an exact symbolic illustration, not an
+unverified decimal certificate.
+
+
+\section{A real-space second-moment identity and an independent spectral check}
+The Fourier variance formula has a complementary derivation that uses only
+integration of the explicit phase kernel. This gives a useful independent
+check of the spectral normalization and the zero-frequency subtraction.
+
+\begin{theorem}[Exact phase autocorrelation and second moment]
+\label{thm:autocorrelation}
+Put $L=-\log q>0$, $C_0=(2\pi\alpha(\alpha-1))^{-1/2}$,
+$U=\sum_{k\ge0}u_k=e^S$, and
+\[
+ F(d)=\frac{C_0^2}{2(1-q)L}
+       \bigl(q^d+q^{1-d}\bigr),\qquad 0\le d<1.
+\]
+For uniform $\Theta\in[0,1)$, the exact second moment and variance of
+$X=K(\Theta)$ satisfy
+\[
+ \boxed{\mathbb E X^2=
+ \sum_{k,\ell\ge0}u_ku_\ell
+ F(\{\alpha(k-\ell)\}),\qquad
+ \operatorname{Var}(X)=\mathbb E X^2-
+ \frac{C_0^2U^2}{L^2}.}
+\]
+Both double sums are absolutely convergent. If
+$K_N(\theta)=\sum_{k=0}^Nu_kf(\{\theta-\alpha k\})$,
+$U_N=\sum_{k=0}^Nu_k$, and $T_N=U-U_N$, then
+\[
+ 0\le\mathbb E X^2-\mathbb E K_N(\Theta)^2
+ \le \frac{C_0^2}{(1-q)^2}(2U_NT_N+T_N^2).
+\]
+Thus any independently established bound on $T_N$ also certifies a
+finite real-space approximation to the second moment.
+\end{theorem}
+\begin{proof}
+For $0\le d<1$, split the integral at $1-d$ to account for the
+single wrap of the fractional part:
+\[
+\begin{aligned}
+ \int_0^1 f(x)f(\{x+d\})\,dx
+ &=\frac{C_0^2}{(1-q)^2}
+ \left(q^d\int_0^{1-d}q^{2x}\,dx
+       +q^{d-1}\int_{1-d}^1q^{2x}\,dx\right)\\
+ &=\frac{C_0^2}{2(1-q)L}(q^d+q^{1-d})=F(d).
+\end{aligned}
+\]
+The symmetry $F(d)=F(1-d)$ shows that the correlation is unchanged
+if the shift is reversed. Expanding $K^2$, applying Tonelli's theorem
+(all summands are nonnegative), and using invariance of circle
+integration proves the second-moment identity. The mean is
+$\int K=C_0U/L$, as established earlier. Since
+$0<f\le C_0/(1-q)$, the omitted terms of the nonnegative double
+sum have total coefficient mass
+$U^2-U_N^2=2U_NT_N+T_N^2$; bounding each
+kernel correlation by $\|f\|_\infty^2$ proves the finite error bound.
+\end{proof}
+
+\paragraph{Worked diagonal example.}
+The $k=\ell$ contribution for the first coefficient $u_0=1$ is
+\[
+ F(0)=\int_0^1 f(x)^2\,dx
+ =\frac{C_0^2(1+q)}{2(1-q)L}.
+\]
+For the two-term approximation $K_1=f(\theta)+u_1f(\{\theta-\alpha\})$,
+$u_1=2/(3\rho)$, the complete exact expression is
+\[
+ \mathbb E K_1(\Theta)^2
+ =(1+u_1^2)F(0)+2u_1F(\{\alpha\}).
+\]
+This identity can be checked by elementary integration without
+computing a single Fourier coefficient. It is consistent with the
+Parseval formula in Theorem~\ref{thm:spectralvariance}, but it does
+not itself certify any previously reported decimal upper bound for
+$W$.
+
+
+\section{Shifted phase covariance and a direct spectral consistency check}
+The second-moment calculation also determines correlations between two
+phase observations. This provides a further check on the Fourier formula,
+without introducing a new probabilistic assumption.
+
+\begin{theorem}[Exact shifted covariance]\label{thm:shiftcov}
+Let $\Theta$ be uniform on $[0,1)$, let $X_t=K(\{\Theta+t\})$,
+and write $\mu=C_0e^S/L$ and
+$F(d)=C_0^2(q^d+q^{1-d})/[2(1-q)L]$ for $0\le d<1$.
+For every real $t$,
+\[
+ \boxed{\operatorname{Cov}(X_0,X_t)
+ =\sum_{k,\ell\ge0}u_ku_\ell
+ F(\{t+\alpha(k-\ell)\})-\mu^2.}
+\]
+The double series converges absolutely and uniformly in $t$. Moreover,
+with $\widehat K(j)=\int_0^1K(\theta)e^{-2\pi i j\theta}\,d\theta$,
+\[
+ \boxed{\operatorname{Cov}(X_0,X_t)
+ =2\sum_{j\ge1}|\widehat K(j)|^2\cos(2\pi jt),}
+ \qquad
+ |\widehat K(j)|^2=
+ \frac{C_0^2\exp\!\bigl(2\sum_{n\ge1}c_n
+ \cos(2\pi j\alpha n)\bigr)}{L^2+4\pi^2j^2}.
+\]
+In particular, the covariance is continuous, even, and positive
+semidefinite, and its value at $t=0$ equals the variance in
+Theorem~\ref{thm:autocorrelation}.
+\end{theorem}
+\begin{proof}
+Expand $K(\Theta)K(\{\Theta+t\})$ as a nonnegative double
+sum. Circle translation invariance and the defining correlation
+integral give the first formula; the sign of the shift is immaterial
+because $F(d)=F(\{-d\})$. Since $F$ is bounded and
+$\sum_ku_k=e^S<\infty$, the Weierstrass test gives uniform
+absolute convergence. The function $F$ is continuous across the
+circle seam because $F(0)=\lim_{d\uparrow1}F(d)$.
+
+For the spectral formula, write the $L^2$ Fourier expansion of $K$.
+Parseval applied to $K(\cdot)$ and its translate yields
+$\int K(\theta)K(\theta+t)\,d\theta
+=\sum_{j\in\mathbb Z}|\widehat K(j)|^2e^{2\pi ijt}$.
+The zero-frequency term is $\mu^2$. The nonzero Fourier coefficients
+were calculated earlier from the distributional derivative identity:
+$(2\pi i j-\log q)\widehat K(j)
+=C_0\sum_{k\ge0}u_ke^{-2\pi i j\alpha k}$.
+The generating identity
+$\sum_{k\ge0}u_kz^k=\exp(\sum_{n\ge1}c_nz^n)$,
+valid continuously on $|z|=1$ by absolute convergence, gives the
+stated modulus. The Fourier series for covariance converges
+absolutely, because $|\widehat K(j)|\le
+C_0e^S/(2\pi|j|)$ for $j\ne0$.
+Finally, for any real $a_r$ and shifts $t_r$,
+$\sum_{r,s}a_ra_s\operatorname{Cov}(X_{t_r},X_{t_s})
+=\operatorname{Var}(\sum_ra_rX_{t_r})\ge0$.
+\end{proof}
+
+\paragraph{Two-term worked example.}
+For $K_1(\theta)=f(\theta)+u_1f(\{\theta-\alpha\})$,
+$u_1=2/(3\rho)$, the uncentered correlation at shift $t$ is
+\[
+ \begin{aligned}
+ \mathbb E[K_1(\Theta)K_1(\{\Theta+t\})]
+ ={}&(1+u_1^2)F(\{t\})\\
+ &+u_1F(\{t+\alpha\})+u_1F(\{t-\alpha\}).
+ \end{aligned}
+\]
+At $t=0$ this reduces to $(1+u_1^2)F(0)+2u_1F(\{\alpha\})$,
+exactly the independently derived second-moment check above.
+This finite formula is a useful unit test for implementations of
+both the real-space and Fourier methods.
+
+
+\section{Strict positive definiteness of the phase covariance}
+\label{sec:strict-pd}
+The covariance formula above has a stronger consequence than positive
+semidefiniteness.  In fact, no nontrivial finite linear combination of
+phase-translated, centered copies of $K$ can vanish in $L^2$.
+
+\begin{theorem}[Strict positive definiteness at distinct phases]
+\label{thm:strict-pd}
+Let $t_1,\ldots,t_m$ be distinct modulo one and let
+$a_1,\ldots,a_m$ be real numbers, not all zero.  With
+$X_t=K(\{\Theta+t\})$ and $\Theta$ uniform on $[0,1)$, one has
+\[
+ \boxed{\operatorname{Var}\!\left(\sum_{r=1}^m a_rX_{t_r}\right)>0.}
+\]
+Equivalently, the $m\times m$ matrix
+$\bigl(\operatorname{Cov}(X_{t_r},X_{t_s})\bigr)_{r,s}$
+is positive definite, not merely positive semidefinite.
+\end{theorem}
+\begin{proof}
+For each nonzero integer $j$, the previously established Fourier
+identity is
+\[
+ \widehat K(j)=\frac{C_0}{2\pi i j-\log q}
+ \exp\!\left(\sum_{n\ge1}c_ne^{-2\pi i j\alpha n}\right).
+\]
+The series in the exponent converges absolutely because
+$\sum_nc_n=S<\infty$.  The complex exponential never vanishes,
+and the denominator is nonzero.  Thus
+$\widehat K(j)\ne0$ for \emph{every} $j\ne0$.
+
+Put $Y=\sum_{r=1}^m a_r(X_{t_r}-\mu)$, where
+$\mu=\int_0^1K$.  Parseval and translation invariance give
+\[
+ \operatorname{Var}(Y)
+ =\sum_{j\in\mathbb Z\setminus\{0\}}
+ |\widehat K(j)|^2
+ \left|\sum_{r=1}^m a_re^{2\pi i jt_r}\right|^2.
+\]
+Every summand is nonnegative.  If the variance were zero, the inner
+sum would vanish for $j=1,\ldots,m$.  Let
+$z_r=e^{2\pi i t_r}$; these are distinct nonzero complex numbers.
+The linear system $\sum_ra_rz_r^j=0$ for $j=1,\ldots,m$
+has coefficient matrix $(z_r^j)_{1\le j,r\le m}$, whose determinant is
+\[
+ \left(\prod_{r=1}^m z_r\right)
+ \prod_{1\le r<s\le m}(z_s-z_r)\ne0.
+\]
+Consequently all $a_r$ must be zero, a contradiction.  This proves
+strict positivity.
+\end{proof}
+
+\paragraph{Worked example: two separated phases.}
+Choose $t_1=0$ and $t_2=1/2$, and let $a_1=1$, $a_2=-1$.
+Then $X_0-X_{1/2}$ is not constant and, more precisely,
+\[
+ \operatorname{Var}(X_0-X_{1/2})
+ =4\sum_{\substack{j\in\mathbb Z\\j\text{ odd}}}
+ |\widehat K(j)|^2
+ \ge8|\widehat K(1)|^2>0.
+\]
+The last quantity is explicitly
+\[
+ 8|\widehat K(1)|^2
+ =\frac{8C_0^2}{(\log q)^2+4\pi^2}
+ \exp\!\left(2\sum_{n\ge1}c_n\cos(2\pi\alpha n)\right).
+\]
+This provides a nonzero, fully analytic lower bound on the
+variance of a phase difference.  It is not a numerical certificate
+for the global range $W$.
+
+\paragraph{Audit note.}
+The proof uses only the absolutely convergent Spitzer generating
+series, the established Fourier identity, Parseval's theorem, and a
+finite Vandermonde determinant.  It does not use any uncertified
+floating-point evaluation.  It strengthens the covariance theorem
+without changing the strict-barrier model or its main asymptotic.
+
+
+\section{A sharp local cusp law for phase covariance}
+\label{sec:cusp}
+The preceding strict-positive-definiteness theorem concerns distinct phase
+observations.  A different, local question is how quickly covariance drops
+when two phases are separated by a very small distance.  The answer is
+controlled exactly by the squared jump sizes of the phase function.
+
+\begin{theorem}[Exact one-sided covariance cusp]\label{thm:cusp}
+Let $\Theta$ be uniform on $\mathbb T$, let $X_t=K(\{\Theta+t\})$,
+and put $C(t)=\operatorname{Cov}(X_0,X_t)$.  Under the assumptions of
+Theorem~\ref{thm:barrier}, the series $\sum_{k\ge0}u_k^2$ converges and
+\begin{equation}\label{eq:cusp}
+ \boxed{\displaystyle
+ \lim_{t\downarrow0}\frac{C(0)-C(t)}{t}
+ =\frac{C_0^2}{2}\sum_{k=0}^{\infty}u_k^2>0.}
+\end{equation}
+Here $C_0=(2\pi\alpha(\alpha-1))^{-1/2}$.  Since $C(t)=C(-t)$,
+the covariance has a genuine corner at the origin: its right derivative
+is the negative of the quantity in \eqref{eq:cusp}, while its left
+derivative is positive.  In particular $C$ is not differentiable at
+zero, despite being continuous and positive definite.
+\end{theorem}
+\begin{proof}
+The distributional-derivative theorem gives the finite signed measure
+\[
+ \nu=DK=(\log q)K(x)\,dx+C_0\sum_{k\ge0}u_k\delta_{\beta_k},
+ \qquad \beta_k=\{\alpha k\}.
+\]
+Its total variation is finite, and the points $\beta_k$ are distinct:
+$\alpha$ is irrational.  For $0<t<1/2$, the bounded-variation
+representative satisfies, for almost every $x$,
+\[
+ K(x+t)-K(x)=\nu((x,x+t])
+\]
+with intervals interpreted on the unit circle.  The stationary mean
+cancels, and translation invariance yields
+\[
+ 2(C(0)-C(t))
+ =\int_0^1\bigl(K(x+t)-K(x)\bigr)^2\,dx.
+\]
+Expanding the squared measure of the moving arc and applying Fubini
+with the finite product signed measure $\nu\otimes\nu$ gives
+\[
+ \frac1t\int_0^1\nu((x,x+t])^2\,dx
+ =\iint_{\mathbb T^2}J_t(a,b)\,d\nu(a)\,d\nu(b),
+\]
+where
+\[
+ J_t(a,b)=\frac1t\operatorname{Leb}\{x:\ a,b\in(x,x+t]\}.
+\]
+The kernel obeys $0\le J_t\le1$, equals $1$ on the diagonal, and
+converges to $0$ for each pair of distinct points as $t\downarrow0$.
+Dominated convergence with respect to the finite positive measure
+$|\nu|\otimes|\nu|$ therefore gives
+\[
+ \lim_{t\downarrow0}\frac1t\int_0^1
+       \bigl(K(x+t)-K(x)\bigr)^2\,dx
+ = (\nu\otimes\nu)\{(a,a):a\in\mathbb T\}
+ =\sum_{a\in\mathbb T}\nu\{a\}^2.
+\]
+The absolutely continuous part has no atoms, and
+$\nu\{\beta_k\}=C_0u_k$.  Consequently the last sum is
+$C_0^2\sum_{k\ge0}u_k^2$.  This proves \eqref{eq:cusp}.
+The sum is finite because $u_k\ge0$ and $\sum u_k=e^S<\infty$.
+It is positive because $u_0=1$.  Evenness of covariance gives the
+assertion about the two one-sided derivatives.
+\end{proof}
+
+\paragraph{Worked example and a fully analytic lower bound.}
+The first two coefficients are $u_0=1$ and
+$u_1=2/(3\rho)$.  Dropping the remaining nonnegative squares gives
+\[
+ \lim_{t\downarrow0}\frac{C(0)-C(t)}t
+ \ge \frac{C_0^2}{2}\left(1+\frac4{9\rho^2}\right)
+ >\frac{C_0^2}{2}>0.
+\]
+This is a rigorous inequality, not a floating-point certificate.
+It illustrates a distinction: the exact total variation of $K$ uses
+$\sum u_k$, whereas the small-lag covariance cusp uses $\sum u_k^2$.
+Both are determined by the same positive jump amplitudes.
+
+\paragraph{Numerical and publication status.}
+The cusp identity is analytical and needs no interval arithmetic.
+It does not validate the exploratory numerical upper bound for the
+full phase range $W$, and it does not establish novelty relative to
+all existing renewal-theory results.  Those are separate audit tasks.
+
+
+
+
+\section{Exact finite-phase geometry and a minimal worked example}
+\label{sec:release-phase-geometry}
+The finite certificate rests on two facts that can be proved without
+numerical approximations. We state them explicitly to make the final
+computational claim independently auditable.
+
+\begin{proposition}[Exact ordering of the discontinuities]
+For $i\ge1$, let $m_i$ be the unique integer satisfying
+$3^{m_i}<4^i<3^{m_i+1}$, and set $m_0=0$.
+For $\beta_i=\{\alpha i\}$, one has
+\[
+\beta_i<\beta_j\quad\Longleftrightarrow\quad
+4^i3^{m_j}<4^j3^{m_i}.
+\]
+The phases $\beta_i$ are pairwise distinct.
+\end{proposition}
+\begin{proof}
+The identity $\beta_i=\log_3(4^i/3^{m_i})$ and the strict
+monotonicity of the logarithm give the displayed equivalence by
+cross-multiplication. Equality of two phases would give
+$4^{i-j}=3^{m_i-m_j}$; unique prime factorization forces $i=j$.
+\end{proof}
+
+\begin{proposition}[Finite range from one-sided jump values]
+\label{prop:release-jumps}
+For $N\ge0$, let $K_N(\theta)=\sum_{k=0}^N
+u_k f(\theta-\alpha k)$ and $V_i=K_N(\beta_i)$.
+Then
+\[
+\sup_{\theta\in\mathbb T}K_N(\theta)=\max_{0\le i\le N}V_i,
+\qquad
+\inf_{\theta\in\mathbb T}K_N(\theta)
+=\min_{0\le i\le N}(V_i-C_0u_i).
+\]
+The infimum is interpreted using left limits and need not be attained.
+\end{proposition}
+\begin{proof}
+The preceding proposition ensures distinct jump phases. Each
+summand is strictly decreasing between its jumps, since
+$f'=(\log q)f<0$, and the only jump at $\beta_i$ has size
+$C_0u_i$. Hence each open arc has its maximum at the right-continuous
+value immediately following its initial jump and its infimum at the
+left limit before its terminal jump. Taking extrema over the finite
+collection of arcs proves the claim.
+\end{proof}
+
+\paragraph{Exact one-term illustration.}
+For $N=0$, the phase approximation is $K_0(\theta)=f(\theta)$,
+so $V_0=C_0/(1-q)$ and its left limit at zero is
+$V_0-C_0=C_0q/(1-q)$. Thus
+\[
+\Delta_0=\sup K_0-\inf K_0=C_0.
+\]
+This example makes the one-sided convention visible before the
+$401$-jump computation, and shows why evaluating only the values
+at the discontinuities would miss the correct infimum.
+
+\section{Final reproducible certificate for the oscillation width}\label{sec:hybridcertificate}
+We record the final numerical certificate in one place, rather than
+retaining the successive historical versions of the computation.
+Write $K_N(\theta)=\sum_{k=0}^N u_k f(\theta-\alpha k)$,
+$\beta_i=\{\alpha i\}$, and $U_N=\sum_{k=0}^N u_k$.
+The exact jump structure yields
+\[
+\Delta_N:=\sup K_N-\inf K_N
+=\max_{0\le i\le N}K_N(\beta_i)
+ -\min_{0\le i\le N}\bigl(K_N(\beta_i)-C_0u_i\bigr).
+\]
+The second term uses the \emph{left limit}, not the value at the
+jump. The infinite remainder is bounded uniformly by $C_0T_N$, where
+$T_N=e^S-U_N$ and $S=\sum_{n\ge1}b_n/(n\rho^n)$.
+For $M\ge1$, the analytic concentration estimate proved in
+Section~\ref{sec:local-constant-audit} gives
+\[
+ S\le S_M+E_M,\qquad
+ E_M=\frac{2C_{\rm loc}}{(1-q)\sqrt M},\qquad
+ W\le\Delta_N+C_0\bigl(e^{S_M+E_M}-U_N\bigr).
+\]
+With $N=400$ and $M=3200$, a self-contained Python implementation
+using only the standard library computes exact rational survival
+coefficients, integer-exact phase floors, and outward-rounded decimal
+intervals for all transcendental quantities. The reported enclosures imply
+\[
+\begin{aligned}
+ \Delta_{400}&<0.849781, & S_{3200}&<2.234232,\\
+ E_{3200}&<0.155596, & U_{400}&>8.431171,\\
+ T_{400}&<2.480440, &
+ \Delta_{400}+C_0T_{400}&<2.571249.
+\end{aligned}
+\]
+Consequently the certified-computation conclusion is
+\[
+ \boxed{\qquad C_0\le W<2.572.\qquad}
+\]
+The upper endpoint of the computed \emph{bound expression} is below
+$2.571248526258845$; this is not an estimate or an interval enclosure
+of the unknown true value of $W$. The number $2.335219$ occurring in
+an earlier exploratory calculation was an uncertified upper-bound
+\emph{evaluation}, not an estimate of $W$, and is not used here.
+
+\paragraph{Implementation and reproducibility.}
+The accompanying file
+\texttt{v4\_zenodo\_certificate.py} is the standalone, hardened
+certificate: no third-party Python package and no external source path
+are required. It uses the \texttt{decimal} module with directed rounding,
+checks square-root enclosures using exact rational inequalities, and
+computes the remainder terms of logarithm and exponential series with
+outward rounding throughout. Its terminal assertion tests the strict
+threshold $2.572$. A saved output log is distributed with the source.
+The numerical claim is conditional on correctness of the source,
+Python's documented directed-rounding behavior, and the analytic
+inequalities. It is not a machine-checked formal proof and has not
+undergone independent external peer review.
+
+\section{Analytical audit of the uniform local-concentration constant}
+\label{sec:local-constant-audit}
+The endpoint-tail certificate depends on a global, not merely asymptotic,
+local probability estimate.  We give a direct check of its constant and
+record the distinction between the analytic inequality and its numerical
+implementation.
+
+\begin{proposition}[Explicit concentration bound]
+Let $X_1,\ldots,X_n$ be independent geometric variables on
+$\{1,2,\ldots\}$ with mean $\alpha>1$ and variance
+$\sigma^2=\alpha(\alpha-1)$.  Then, for every $n\ge1$ and every
+integer $s$,
+\[
+ \Pr(X_1+\cdots+X_n=s)\le
+ \frac{\sqrt{\pi(1+4\sigma^2)}}{2\sqrt{2\sigma^2}}\,n^{-1/2}.
+\]
+\end{proposition}
+\begin{proof}
+The geometric characteristic function satisfies
+\[
+ |\varphi(t)|=\bigl(1+4\sigma^2\sin^2(t/2)\bigr)^{-1/2}.
+\]
+For $|t|\le\pi$, concavity of sine on $[0,\pi/2]$ gives
+$\sin(|t|/2)\ge |t|/\pi$.  Since
+$0\le4\sigma^2\sin^2(t/2)\le4\sigma^2$ and
+$\log(1+x)\ge x/(1+4\sigma^2)$ throughout this interval,
+\[
+ |\varphi(t)|^n\le
+ \exp\!\left(-\frac{2n\sigma^2t^2}
+ {\pi^2(1+4\sigma^2)}\right).
+\]
+Fourier inversion and extension of the integral to the real line yield
+\[
+ \Pr(X_1+\cdots+X_n=s)
+ \le\frac1{2\pi}\int_{-\infty}^{\infty}
+ \exp\!\left(-\frac{2n\sigma^2t^2}
+ {\pi^2(1+4\sigma^2)}\right)dt
+ =\frac{\sqrt{\pi(1+4\sigma^2)}}{2\sqrt{2\sigma^2n}}.
+\]
+This holds for all $n$, including $n=1$, with no local limit theorem
+and no floating-point computation.
+\end{proof}
+
+\begin{proposition}[Uniform tail of the Spitzer exponent]
+With the notation of Theorem~\ref{thm:barrier}, for every integer
+$M\ge1$,
+\[
+ 0\le\sum_{n>M}\frac{b_n}{n\rho^n}
+ \le\frac{2C_{\rm loc}}{(1-q)\sqrt M}.
+\]
+\end{proposition}
+\begin{proof}
+The exact change-of-measure identity and the preceding proposition give
+\[
+ \frac{b_n}{\rho^n}
+ \le q^{\{\alpha n\}}\sum_{j\ge0}q^j
+ \frac{C_{\rm loc}}{\sqrt n}
+ \le\frac{C_{\rm loc}}{(1-q)\sqrt n}.
+\]
+Divide by $n$ and use the integral comparison
+$\sum_{n>M}n^{-3/2}\le\int_M^\infty x^{-3/2}dx=2/\sqrt M$.
+\end{proof}
+
+\paragraph{Audit conclusion.}
+This argument independently rederives the precise analytic constant
+used in every $E_M$ enclosure, including $M=3200$.  It does not
+recalculate the 401 jump values, nor does it certify any implementation
+of elementary transcendental functions.  Those are separate components
+of the supplied numerical certificates.  The standalone directed-decimal certificate reported in
+Section~\ref{sec:hybridcertificate} is the current numerical status.
+
+
+
+\section{Reproduction instructions and scope of the numerical certificate}
+\label{sec:release-reproduction}
+The supplementary program \texttt{v4\_zenodo\_certificate.py} is
+self-contained and uses Python's standard library. Execute
+\texttt{python v4\_zenodo\_certificate.py} in a directory containing
+the script. The successful run terminates with
+\texttt{PASS: full independent directed-decimal interval certificate W<2.572}.
+The accompanying text output records the numerical enclosures from
+that run. The integer threshold comparisons and exact rational
+coefficients are separate from the outward-rounded decimal
+evaluations of transcendental constants. The interval program is an
+executable certificate subject to its implementation and mathematical
+assumptions, not a formally verified proof assistant development.
+The release archive includes the source, a captured output file,
+and a manifest of cryptographic hashes so that the deposited files
+can be identified unambiguously.
+
+\begin{thebibliography}{10}
+\bibitem{feller} W. Feller, \emph{An Introduction to Probability Theory and Its Applications}, Vol. II, Chapter XII.
+\bibitem{doney1982} R. A. Doney, ``On the exact asymptotic behaviour of the distribution of ladder epochs,'' \emph{Stochastic Processes and their Applications} \textbf{12} (1982), 203--214.
+\bibitem{doney1998} R. A. Doney, ``The Martin Boundary and Ratio Limit Theorems for Killed Random Walks,'' \emph{Journal of the London Mathematical Society} \textbf{58} (1998), 761--768.
+\bibitem{doneyjones} R. A. Doney and E. Jones, ``Large deviation results for random walks conditioned to stay positive,'' \emph{Electronic Communications in Probability} \textbf{17} (2012), article 38.
+\bibitem{spitzer} F. Spitzer, ``A combinatorial lemma and its application to probability theory,'' \emph{Transactions of the American Mathematical Society} \textbf{82} (1956), 323--339.
+\bibitem{sparre} E. Sparre Andersen, ``On the fluctuations of sums of random variables,'' \emph{Mathematica Scandinavica} \textbf{1} (1953), 263--285.
+\bibitem{janssen2018} A. J. E. M. Janssen and J. S. H. van Leeuwaarden, ``Spitzer's identity for discrete random walks,'' \emph{Operations Research Letters} \textbf{46} (2018), 168--172. DOI:10.1016/j.orl.2017.12.003.
+\bibitem{v3} F. Banazadeh, foundational manuscript and analytical decomposition of the ternary Collatz-type research program (2026). Zenodo records: \href{https://doi.org/10.5281/zenodo.22964212}{doi:10.5281/zenodo.22964212}; \href{https://doi.org/10.5281/zenodo.22685074}{doi:10.5281/zenodo.22685074}; \href{https://doi.org/10.5281/zenodo.22195652}{doi:10.5281/zenodo.22195652}.
+\end{thebibliography}
+\end{document}
