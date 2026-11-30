@@ -1,4 +1,4 @@
-# Phase Structure and Limiting Laws for First-Descent Densities in the (4k − 1(2))/3 Ternary Collatz-Type Map — V4
+# Phase Structure and Limiting Laws for First-Descent Densities in the (4k−1(2))/3 Ternary Collatz-Type Map — V4
 
 ![Research](https://img.shields.io/badge/Research-Number%20Theory-blue)
 ![Version](https://img.shields.io/badge/Version-V4-orange)
@@ -107,17 +107,25 @@ The existence or absence of longer positive cycles remains an open question.
 
 For an admissible starting integer n, define the first strict descent time by
 
-$$\tau(n)=\inf\{j\geq1:T^j(n)\lt n\}.$$
+```math
+\tau(n)=\inf\{j\geq1:T^j(n)<n\}.
+```
 
 If no strict descent occurs, the descent time is infinite.
 
 For a subset A of S, define its relative natural density, whenever the limit exists, by
 
-$$d_S(A)=\lim_{X\to\infty}\frac{\#(A\cap[1,X])}{\#(S\cap[1,X])}.$$
+```math
+d_S(A)=\lim_{X\to\infty}\frac{\lvert A\cap[1,X]\rvert}{\lvert S\cap[1,X]\rvert}.
+```
+
+Here, the vertical bars denote the cardinality of a finite set.
 
 The first-descent density at step m is
 
-$$D_m=d_S(\{n\in S:\tau(n)=m\}).$$
+```math
+D_m=d_S(\{n\in S:\tau(n)=m\}).
+```
 
 The foundational V3 study establishes the fixed-depth arithmetic density transfer used throughout this manuscript.
 
@@ -294,7 +302,7 @@ $$v_j=\rho^{-1}u_{j-1}-u_j,\qquad j\geq1.$$
 
 The coefficients satisfy
 
-$$v_j>0,\qquad \sum_{j=1}^{\infty}v_j<\infty.$$
+$$v_j>0,\qquad \sum_{j=1}^{\infty}v_j\lt\infty.$$
 
 The first-descent phase function is
 
@@ -368,7 +376,7 @@ $$L(\theta)>0.$$
 
 The manuscript establishes the representation
 
-$$L(\theta)=q^\theta L(0)+C_0\sum_{0<\beta_j\leq\theta}v_jq^{\theta-\beta_j}.$$
+$$L(\theta)=q^\theta L(0)+C_0\sum_{0\lt\beta_j\leq\theta}v_jq^{\theta-\beta_j}.$$
 
 For every fixed positive epsilon smaller than one, L has a strictly positive lower bound on the interval from epsilon to one.
 
@@ -614,7 +622,11 @@ They do not constitute formal machine-checked proofs of the underlying analytica
 
 For fixed depth m, let the arithmetic survival count be
 
-$$H_m(X)=\#\{n\in S\cap[1,X]:\tau(n)>m\}.$$
+```math
+H_m(X)=\lvert\{n\in S\cap[1,X]:\tau(n)>m\}\rvert.
+```
+
+The vertical bars denote the number of elements in the specified finite set.
 
 Let the barrier-survival count be denoted by B_m(X).
 
