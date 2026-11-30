@@ -1,4 +1,4 @@
-# Phase-Modulated Strict Barrier Asymptotics for the (4k±1)/3 Domain — V4
+# Phase-Modulated Strict Barrier Asymptotics for the (4k ± 1)/3 Domain — V4
 
 ![Research](https://img.shields.io/badge/Research-Number%20Theory-blue)
 ![Version](https://img.shields.io/badge/Version-V4-orange)
