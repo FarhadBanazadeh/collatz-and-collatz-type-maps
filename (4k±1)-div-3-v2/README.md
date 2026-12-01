@@ -1,4 +1,4 @@
-# Extended Computational Verification of the Ternary (4k ± 1)/3 Collatz-Type Map up to 10¹¹
+# Extended Computational Verification of the Ternary (4k±1)/3 Collatz-Type Map up to 10¹¹
 
 ## A 128-Bit Exhaustive Certification
 
@@ -313,37 +313,29 @@ This observation forms the logical foundation of the computational extension.
 For a starting integer n greater than B, define the certificate entry time
 
 $$
-\tau_B(n)=
-\min\left\{
-j\geq0:T^j(n)\leq B
-\right\},
+\tau_B(n)=\min\lbrace j\geq 0:T^j(n)\leq B\rbrace
 $$
 
 whenever this minimum exists.
 
-The quantity measures the number of iterations required to enter the previously verified base interval.
+This quantity measures the number of iterations required to enter the previously verified base interval.
 
 It is distinct from the full stopping time
 
 $$
-\sigma(n)=
-\min\left\{
-j\geq0:T^j(n)=1
-\right\}.
+\sigma(n)=\min\lbrace j\geq 0:T^j(n)=1\rbrace
 $$
 
 For a certified starting value, the two quantities satisfy
 
 $$
-\sigma(n)=
-\tau_B(n)+
-\sigma\left(T^{\tau_B(n)}(n)\right).
+\sigma(n)=\tau_B(n)+\sigma(T^{\tau_B(n)}(n))
 $$
 
 Consequently,
 
 $$
-\tau_B(n)\leq\sigma(n).
+\tau_B(n)\leq\sigma(n)
 $$
 
 The present extension measures certificate entry times rather than complete stopping times to 1.
@@ -869,9 +861,9 @@ $$
 The two intervals are disjoint and their union is
 
 $$
-[1,10^9]\cup(10^9,10^{11}]
+[1,10^9]\cup(10^9,10^11]
 =
-[1,10^{11}].
+[1,10^11].
 $$
 
 Combining the two computational results gives
