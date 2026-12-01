@@ -19,6 +19,15 @@
 **Manuscript length:** 28 pages  
 **DOI:** [10.5281/zenodo.24421155](https://doi.org/10.5281/zenodo.24421155)
 
+### Associated OEIS Sequence
+
+The positive-offset ternary (4k + 1(2))/3 Collatz-type map studied in this research is associated with the following registered sequence in The On-Line Encyclopedia of Integer Sequences (OEIS):
+
+- **OEIS identifier:** A399761
+- **Contributor:** Farhad Banazadeh
+- **Sequence record:** https://oeis.org/A399761
+
+The OEIS entry provides a complementary reference for the arithmetic dynamical system investigated in this publication.
 This manuscript develops a systematic arithmetic and measure-theoretic framework for the positive-offset ternary Collatz-type map.
 
 The principal contributions concern exact finite arithmetic cylinders, mixed-modulus congruence fibers, measurable Bernoulli coding, entropy, conditional valuation compositions, modular distributions, valuation bridges, extremal statistics, run-length profiles, and algebraic constraints on periodic symbolic words.
