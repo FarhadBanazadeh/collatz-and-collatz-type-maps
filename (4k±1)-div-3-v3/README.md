@@ -67,7 +67,7 @@ The central global convergence problem asks whether every positive integer event
 Define the admissible state space
 
 $$
-S=\left\{k\in\mathbb{Z}_{>0}:3\nmid k\right\}.
+S=\lbrace k\in\mathbb{Z}_{>0}:3\nmid k\rbrace.
 $$
 
 For an admissible integer, define the sign function
@@ -122,7 +122,7 @@ $$
 \phi_{\varepsilon,a}(y)=
 \frac{\varepsilon+3^a y}{4},
 \qquad
-\varepsilon\in\left\{-1,1\right\},
+\varepsilon\in\lbrace-1,1\rbrace,
 \qquad
 a\geq1.
 $$
@@ -272,7 +272,7 @@ actual no-first-descent survival through depth 50 is equivalent to valuation-bar
 Define the barrier-survivor set
 
 $$
-B_m=\left\{x:A_t(x)<t\log_3 4,\quad 1\leq t\leq m\right\}.
+B_m=\lbrace x:A_t(x)<t\log_3 4,\quad 1\leq t\leq m\rbrace.
 $$
 
 The manuscript computes its Haar measure using exact-rational dynamic programming.
@@ -316,7 +316,7 @@ Combining the exact symbolic law, finite-discrepancy theorem, and natural-densit
 Therefore,
 
 $$
-d_S\left(\left\{n\in S:\exists j\geq1,\quad T^j(n)<n\right\}\right)=1.
+d_S(\lbrace n\in S:\exists j\geq1,\quad T^j(n)<n\rbrace)=1.
 $$
 
 The corresponding first-descent property also holds with ordinary natural density one for the original map on all positive integers.
