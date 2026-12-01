@@ -1,17 +1,23 @@
 # A Ternary (4k ± 1)/3 Collatz-Type Map — Version 3.0
 
-### Exact 3-Adic Symbolic Dynamics, Density-One First Descent, Cycle Constraints, and an Audited Exhaustive Certification through 10¹¹
+## Exact 3-Adic Symbolic Dynamics, Density-One First Descent, Cycle Constraints, and an Audited Exhaustive Certification through 10¹¹
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22964212.svg)](https://doi.org/10.5281/zenodo.22964212)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.22964212-blue)](https://doi.org/10.5281/zenodo.22964212)
 [![Version](https://img.shields.io/badge/Version-3.0-blue)](https://doi.org/10.5281/zenodo.22964212)
-[![OEIS](https://img.shields.io/badge/OEIS-A185023-green)](https://oeis.org/A185023)
+[![OEIS](https://img.shields.io/badge/OEIS-A185023-orange)](https://oeis.org/A185023)
 [![Verification](https://img.shields.io/badge/Verification-10%5E11-brightgreen)](https://doi.org/10.5281/zenodo.22964212)
-[![ORCID](https://img.shields.io/badge/ORCID-0009--0004--7023--0298-A6CE39)](https://orcid.org/0009-0004-7023-0298)
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0004--7023--0298-green)](https://orcid.org/0009-0004-7023-0298)
 
-**Author:** Farhad Banazadeh  
-**Research status:** Independent mathematical research  
-**Publication date:** September 25, 2026  
-**Version:** 3.0  
+---
+
+**Author:** Farhad Banazadeh
+
+**Research status:** Independent mathematical research
+
+**Publication date:** September 25, 2026
+
+**Version:** 3.0
+
 **DOI:** [10.5281/zenodo.22964212](https://doi.org/10.5281/zenodo.22964212)
 
 ---
@@ -35,18 +41,16 @@ The principal contributions include:
 - Exact arbitrary-precision replay of global computational records.
 - Finite-verification-assisted lower bounds for hypothetical nontrivial positive cycles.
 
----
-
 ## 2. Mathematical Definition
 
 The original ternary map is defined on the positive integers by
 
 $$
-F(n)=
+F(k)=
 \begin{cases}
-n/3, & n\equiv 0\pmod{3},\\
-(4n-1)/3, & n\equiv 1\pmod{3},\\
-(4n+1)/3, & n\equiv 2\pmod{3}.
+k/3,&k\equiv0\pmod3,\\
+(4k-1)/3,&k\equiv1\pmod3,\\
+(4k+1)/3,&k\equiv2\pmod3.
 \end{cases}
 $$
 
@@ -58,30 +62,28 @@ $$
 
 The central global convergence problem asks whether every positive integer eventually reaches this fixed point.
 
----
-
 ## 3. Accelerated Ternary Map
 
 Define the admissible state space
 
 $$
-S=\{n\in\mathbb{Z}_{>0}:3\nmid n\}.
+S=\left\{k\in\mathbb{Z}_{>0}:3\nmid k\right\}.
 $$
 
 For an admissible integer, define the sign function
 
 $$
-\sigma(n)=
+\varepsilon(k)=
 \begin{cases}
-1,&n\equiv1\pmod3,\\
--1,&n\equiv2\pmod3.
+1,&k\equiv1\pmod3,\\
+-1,&k\equiv2\pmod3.
 \end{cases}
 $$
 
 Let
 
 $$
-a(n)=\nu_3(4n-\sigma(n)),
+a(k)=v_3(4k-\varepsilon(k)),
 $$
 
 where the valuation denotes the exact exponent of 3 dividing the affine numerator.
@@ -89,39 +91,40 @@ where the valuation denotes the exact exponent of 3 dividing the affine numerato
 The accelerated map is
 
 $$
-T(n)=\frac{4n-\sigma(n)}{3^{a(n)}}.
+T(k)=\frac{4k-\varepsilon(k)}{3^{a(k)}}.
 $$
 
 The acceleration preserves the admissible state space and satisfies
 
 $$
-F^{a(n)}(n)=T(n).
+F^{a(k)}(k)=T(k).
 $$
 
 For every admissible integer greater than 1:
 
 - Valuation 1 produces strict local expansion.
 - Valuation at least 2 produces strict local contraction.
+- Every reduced image is odd.
 
-Every reduced image is odd, and the unique positive fixed point is 1.
-
----
+The unique positive fixed point is 1.
 
 ## 4. Exact 3-Adic Symbolic Dynamics
 
 On the 3-adic unit space
 
 $$
-U=\mathbb{Z}_3^\times,
+X=\mathbb{Z}_3^{\times},
 $$
 
 the inverse branches are
 
 $$
-\phi_{\varepsilon,k}(y)
-=\frac{\varepsilon+3^k y}{4},
+\phi_{\varepsilon,a}(y)=
+\frac{\varepsilon+3^a y}{4},
 \qquad
-\varepsilon\in\{-1,1\},\quad k\geq1.
+\varepsilon\in\left\{-1,1\right\},
+\qquad
+a\geq1.
 $$
 
 After removing a countable exceptional set of Haar measure zero, these branches yield an exact symbolic decomposition.
@@ -129,19 +132,19 @@ After removing a countable exceptional set of Haar measure zero, these branches 
 Under normalized Haar measure,
 
 $$
-\mathbb{P}(\sigma=\varepsilon,a=k)=3^{-k}.
+\Pr(\varepsilon=e,\ a=r)=3^{-r}.
 $$
 
 Consequently,
 
 $$
-\mathbb{P}(\sigma=\varepsilon)=\frac12,
+\Pr(\varepsilon=e)=\frac{1}{2},
 $$
 
 and
 
 $$
-\mathbb{P}(a=k)=\frac{2}{3^k}.
+\Pr(a=r)=\frac{2}{3^r}.
 $$
 
 The signed valuation pairs are independent and identically distributed.
@@ -149,9 +152,9 @@ The signed valuation pairs are independent and identically distributed.
 The valuation moments are
 
 $$
-\mathbb{E}[a]=\frac32,
+\mathbb{E}[a]=\frac{3}{2},
 \qquad
-\operatorname{Var}(a)=\frac34.
+\mathrm{Var}(a)=\frac{3}{4}.
 $$
 
 The critical multiplicative slope is
@@ -165,68 +168,82 @@ The typical 3-adic valuation rate therefore exceeds the critical slope.
 
 This is an exact measure-theoretic result, not an assumed probabilistic model for every individual positive integer orbit.
 
----
-
 ## 5. Exact Signed Affine Cocycle
 
 For an accelerated orbit, write
 
 $$
-x_0=n,\qquad x_{i+1}=T(x_i),
+x_0=x,
+\qquad
+x_{j+1}=T(x_j),
 $$
 
 and define
 
 $$
-A_j=\sum_{i=0}^{j-1}a_i.
-$$
-
-The exact multi-step identity is
-
-$$
-T^j(n)=\frac{4^j n-C_j}{3^{A_j}},
+A_t=\sum_{j=0}^{t-1}a_j,
 $$
 
 where
 
 $$
-C_j=\sum_{i=0}^{j-1}
-\sigma_i4^{j-1-i}3^{A_i}.
+a_j=a(x_j),
+\qquad
+\varepsilon_j=\varepsilon(x_j).
+$$
+
+The exact multi-step identity is
+
+$$
+T^t(x)=\frac{4^t x-C_t}{3^{A_t}},
+$$
+
+where
+
+$$
+C_t=
+\sum_{j=0}^{t-1}
+\varepsilon_j4^{t-1-j}3^{A_j}.
 $$
 
 The signed correction term satisfies the recurrence
 
 $$
-C_{j+1}=4C_j+\sigma_j3^{A_j},
-\qquad C_0=0.
+C_{t+1}=4C_t+\varepsilon_t3^{A_t},
+\qquad
+C_0=0.
 $$
 
 A universal normalized correction bound is established:
 
 $$
-\frac{|C_j|}{3^{A_j}}
+\frac{|C_t|}{3^{A_t}}
 \leq
-\left(\frac43\right)^j-1.
+\left(\frac{4}{3}\right)^t-1.
 $$
 
 These identities provide a deterministic foundation for first-descent analysis and periodic-orbit constraints.
 
----
-
 ## 6. First Descent and the Valuation Barrier
 
-The exact first-descent criterion is
+The exact strict-descent criterion at accelerated depth t is
 
 $$
-T^j(n)<n
-\iff
-(4^j-3^{A_j})n<C_j.
+T^t(x)<x.
 $$
+
+Using the signed affine cocycle identity, this is equivalent to
+
+$$
+(4^t-3^{A_t})x<C_t.
+$$
+
+The first strict reduced descent occurs at the smallest positive t satisfying this inequality.
 
 The critical valuation barrier is
 
 $$
-A_j=j\log_3 4.
+A_t=t\log_3 4.
 $$
 
 The manuscript establishes that, for every fixed finite horizon, disagreements between actual first-descent survival and valuation-barrier survival are confined to an explicitly bounded finite interval.
@@ -245,20 +262,17 @@ Selected certified discrepancy cutoffs are:
 In particular, for every admissible integer
 
 $$
-n\geq84,746,117,
+x\geq84,746,117,
 $$
 
 actual no-first-descent survival through depth 50 is equivalent to valuation-barrier survival through the same horizon.
-
----
 
 ## 7. Exact-Rational Dynamic Programming
 
 Define the barrier-survivor set
 
 $$
-B_m=
-\{x:A_t(x)<t\log_3 4,\ 1\leq t\leq m\}.
+B_m=\left\{x:A_t(x)<t\log_3 4,\quad 1\leq t\leq m\right\}.
 $$
 
 The manuscript computes its Haar measure using exact-rational dynamic programming.
@@ -281,9 +295,7 @@ $$
 {127173474825648610542883299603}.
 $$
 
-The corresponding relative natural density of admissible integers exhibiting first descent within 50 accelerated edges is approximately 99.76280738%.
-
----
+The corresponding relative natural density of admissible integers exhibiting first descent within 50 accelerated edges is approximately **99.76280738%**.
 
 ## 8. Density-One First-Descent Theorem
 
@@ -304,18 +316,14 @@ Combining the exact symbolic law, finite-discrepancy theorem, and natural-densit
 Therefore,
 
 $$
-d_S\left(
-\{n\in S:\exists j\geq1,\ T^j(n)<n\}
-\right)=1.
+d_S\left(\left\{n\in S:\exists j\geq1,\quad T^j(n)<n\right\}\right)=1.
 $$
 
 The corresponding first-descent property also holds with ordinary natural density one for the original map on all positive integers.
 
-Universal first descent is proved to be equivalent to global convergence to 1 by strong induction.
+Universal first descent for admissible integers greater than 1 is equivalent to global convergence to 1 by strong induction.
 
 However, density-one first descent does not establish universal first descent or global convergence.
-
----
 
 ## 9. Audited Exhaustive Computational Certification
 
@@ -351,9 +359,9 @@ Every admissible starting value in the interval from 10⁹ to 10¹¹, excluding 
 | Total production checkpoints | 1,000 |
 | Arbitrary-precision record replays | 9 |
 
-Every positive multiple of 3 reduces by repeated division to an admissible integer. Consequently, the finite certification covers convergence for all positive starting integers through 10¹¹.
+Every positive multiple of 3 reduces by repeated division to an admissible integer.
 
----
+Consequently, the finite certification covers convergence for all positive starting integers through 10¹¹.
 
 ## 10. Exact Barrier-Crossing Coincidence
 
@@ -367,8 +375,6 @@ This coincidence was observed for all 66,666,666,666 nonfixed admissible startin
 An independent depth-50 discrepancy audit also reported zero discrepancy cases throughout the complete possible discrepancy zone.
 
 This is a finite computational result. Universal barrier-crossing rigidity remains an open problem.
-
----
 
 ## 11. Global Computational Records
 
@@ -391,14 +397,18 @@ The production computation uses fixed-width arithmetic with overflow checks, whi
 
 Certificate-segment lengths must not be confused with complete stopping times to the fixed point 1.
 
----
-
 ## 12. Algebraic Cycle Analysis
 
-For a hypothetical accelerated cycle of period $\ell$, define the total valuation
+For a hypothetical accelerated cycle of period
 
 $$
-A=\sum_{i=0}^{\ell-1}a_i.
+\ell\geq1,
+$$
+
+define the total valuation
+
+$$
+A=\sum_{j=0}^{\ell-1}a_j.
 $$
 
 The exact cycle equation is
@@ -406,8 +416,8 @@ The exact cycle equation is
 $$
 x_0=
 \frac{
-\sum_{i=0}^{\ell-1}
-\sigma_i4^{\ell-1-i}3^{A_i}
+\sum_{j=0}^{\ell-1}
+\varepsilon_j4^{\ell-1-j}3^{A_j}
 }{
 4^\ell-3^A
 }.
@@ -417,8 +427,8 @@ The cycle-product identity is
 
 $$
 3^A=
-\prod_{i=0}^{\ell-1}
-\left(4-\frac{\sigma_i}{x_i}\right).
+\prod_{j=0}^{\ell-1}
+\left(4-\frac{\varepsilon_j}{x_j}\right).
 $$
 
 The manuscript establishes:
@@ -429,11 +439,15 @@ The manuscript establishes:
 - Necessary expansion and contraction steps in every nontrivial positive cycle.
 - Unconditional exclusion of nontrivial positive accelerated cycles of periods 1 through 6.
 
----
-
 ## 13. Lower Bounds for Hypothetical Nontrivial Cycles
 
-Combining the exhaustive finite certification, deterministic cycle-product identity, and an exact continued-fraction certificate for $\log_3 4$ gives the following necessary conditions for any hypothetical nontrivial positive accelerated cycle.
+Combining the exhaustive finite certification, deterministic cycle-product identity, and an exact continued-fraction certificate for
+
+$$
+\log_3 4
+$$
+
+gives the following necessary conditions for any hypothetical nontrivial positive accelerated cycle.
 
 | Cycle parameter | Certified lower bound |
 |---|---:|
@@ -457,11 +471,11 @@ $$
 A\geq190,537.
 $$
 
+Here, m denotes the minimum state of the hypothetical positive accelerated cycle.
+
 These bounds combine exact mathematical arguments with the finite computational certification.
 
 They do not exclude every possible nontrivial positive cycle.
-
----
 
 ## 14. Computational Reproducibility and Audit
 
@@ -485,19 +499,17 @@ The manuscript reports that all 1,000 expected production checkpoints were prese
 
 The full-base statistics and extension certificate-segment statistics are intentionally distinguished to preserve their correct mathematical and computational interpretation.
 
----
-
 ## 15. OEIS Integration
 
-[![OEIS A185023](https://img.shields.io/badge/OEIS-A185023-green)](https://oeis.org/A185023)
+### OEIS A185023
 
-The original ternary map investigated in this research is associated with integer sequence **A185023** in The On-Line Encyclopedia of Integer Sequences (OEIS).
+The original ternary map investigated in this research is associated with integer sequence A185023 in The On-Line Encyclopedia of Integer Sequences (OEIS).
 
 The sequence concerns the number of iterations required for a positive integer to reach the fixed point 1 under the original ternary map.
 
-- **OEIS identifier:** A185023
-- **Original sequence author:** Michel Lagneau
-- **Research contributor:** Farhad Banazadeh
+- **OEIS identifier:** A185023.
+- **Original sequence author:** Michel Lagneau.
+- **Research contributor:** Farhad Banazadeh.
 - **OEIS entry:** https://oeis.org/A185023
 - **Related research publication:** https://doi.org/10.5281/zenodo.22964212
 
@@ -505,23 +517,19 @@ The original sequence authorship is acknowledged and distinguished from subseque
 
 The ordinary stopping times represented by the OEIS sequence should be distinguished from accelerated first-descent times and finite certificate-segment lengths.
 
----
-
 ## 16. Open Mathematical Problems
 
 The principal remaining research questions include:
 
-1. Universal first descent for every admissible integer greater than 1.
-2. Global convergence of every positive integer to the fixed point 1.
-3. Universal coincidence of first descent and valuation-barrier crossing.
-4. Existence or nonexistence of additional positive periodic orbits.
-5. Asymptotic behavior of barrier-survival probabilities.
-6. Rigidity of low-valuation orbit prefixes.
-7. Further improvements to the lower bounds for hypothetical nontrivial cycles.
+- Universal first descent for every admissible integer greater than 1.
+- Global convergence of every positive integer to the fixed point 1.
+- Universal coincidence of first descent and valuation-barrier crossing.
+- Existence or nonexistence of additional positive periodic orbits.
+- Asymptotic behavior of barrier-survival probabilities.
+- Rigidity of low-valuation orbit prefixes.
+- Further improvements to the lower bounds for hypothetical nontrivial cycles.
 
 The central global convergence conjecture remains open.
-
----
 
 ## 17. Repository Contents
 
@@ -536,8 +544,6 @@ This directory is dedicated to Version 3.0 of the ternary Collatz-type map resea
 
 The version-specific directory preserves the manuscript and its supporting research materials independently of earlier versions.
 
----
-
 ## 18. Research Version History
 
 | Version | Research scope | Zenodo DOI |
@@ -549,8 +555,6 @@ The version-specific directory preserves the manuscript and its supporting resea
 Version 3.0 represents a substantial theoretical and computational development rather than merely an increase in the numerical verification bound.
 
 Earlier versions are preserved as part of the research history.
-
----
 
 ## 19. Scientific Scope and Claim Boundaries
 
@@ -569,11 +573,10 @@ Neither density-one first descent nor exhaustive verification through 10¹¹ con
 
 This work does not claim to solve the classical 3x + 1 Collatz conjecture.
 
----
-
 ## 20. Publication and Citation
 
-**Farhad Banazadeh (2026).**  
+Farhad Banazadeh (2026).
+
 *A Ternary (4k ± 1)/3 Collatz-Type Map: Exact 3-Adic Symbolic Dynamics, Density-One First Descent, Cycle Constraints, and an Audited Exhaustive Certification through 10¹¹.*
 
 Version 3.0. Zenodo. September 25, 2026.
@@ -587,9 +590,9 @@ Version 3.0. Zenodo. September 25, 2026.
   author    = {Banazadeh, Farhad},
   title     = {A Ternary $(4k \pm 1)/3$ Collatz-Type Map:
                Exact 3-Adic Symbolic Dynamics,
-               Density-One First Descent,
-               Cycle Constraints, and an Audited
-               Exhaustive Certification through $10^{11}$},
+               Density-One First Descent, Cycle Constraints,
+               and an Audited Exhaustive Certification
+               through $10^{11}$},
   year      = {2026},
   month     = sep,
   version   = {3.0},
@@ -599,21 +602,19 @@ Version 3.0. Zenodo. September 25, 2026.
 }
 ```
 
----
-
 ## 21. Author and Research Profiles
 
-**Farhad Banazadeh**  
+**Farhad Banazadeh**
+
 Independent Mathematical Researcher
 
-- [ORCID](https://orcid.org/0009-0004-7023-0298)
-- [DataCite Commons](https://commons.datacite.org/orcid.org/0009-0004-7023-0298)
-- [GitHub Research Profile](https://github.com/FarhadBanazadeh)
-- [OEIS Research Profile](https://oeis.org/wiki/User:Farhad_Banazadeh)
-- [Zenodo Research Publication](https://doi.org/10.5281/zenodo.22964212)
-- [Collatz and Collatz-Type Maps Repository](https://github.com/FarhadBanazadeh/collatz-and-collatz-type-maps)
-
----
+- **ORCID:** [0009-0004-7023-0298](https://orcid.org/0009-0004-7023-0298)
+- **DataCite Commons:** [Research Publication Record](https://commons.datacite.org/doi.org/10.5281/zenodo.22964212)
+- **GitHub:** [FarhadBanazadeh](https://github.com/FarhadBanazadeh)
+- **OEIS:** [Farhad Banazadeh](https://oeis.org/wiki/User:Farhad_Banazadeh)
+- **Zenodo:** [Research Publication](https://doi.org/10.5281/zenodo.22964212)
+- **Research repository:** Collatz and Collatz-Type Maps
+- **Email:** [fn.bana@hotmail.com](mailto:fn.bana@hotmail.com)
 
 ## 22. Research Keywords
 
@@ -621,4 +622,4 @@ Collatz-type maps · Generalized Collatz dynamics · Ternary dynamical systems �
 
 ---
 
-**Research preservation, mathematical transparency, computational reproducibility, and version-specific scientific documentation.**
+*Research preservation, mathematical transparency, computational reproducibility, and version-specific scientific documentation.*
