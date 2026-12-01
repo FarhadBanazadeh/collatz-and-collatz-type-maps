@@ -846,48 +846,47 @@ The reported computation uses certificate-based termination to avoid recomputing
 
 ## 26. Combined Exhaustive Verification Through 10¹¹
 
-The earlier computation establishes convergence to 1 for every starting value satisfying
+The earlier computation establishes convergence to 1 for every positive integer satisfying
 
-$$
-1\leq n\leq10^9.
-$$
+```math
+1 \leq n \leq 10^9
+```
 
-The present computation establishes entry into the verified base interval for every starting value satisfying
+The present computation establishes entry into the verified base interval for every positive integer satisfying
 
-$$
-10^9\lt n\leq10^{11}.
-$$
+```math
+10^9 < n \leq 10^{11}
+```
 
 The two intervals are disjoint and their union is
 
-$$
-[1,10^9]\cup(10^9,10^11]
-=
-[1,10^11].
-$$
+```math
+[1,10^9] \cup (10^9,10^{11}] = [1,10^{11}]
+```
 
-Combining the two computational results gives
+Combining the two computational results, every positive integer satisfying
 
-$$
-\boxed{
-\begin{aligned}
-&\forall n\in\mathbb{Z}_{\gt0},\\
-&1\leq n\leq10^{11}\\
-&\Longrightarrow
-\exists j\geq0:T^j(n)=1.
-\end{aligned}
-}
-$$
+```math
+1 \leq n \leq 10^{11}
+```
+
+eventually reaches the fixed point 1. Equivalently,
+
+```math
+\exists j \geq 0 : T^j(n)=1
+```
 
 The combined verified domain contains exactly
 
-$$
+```math
 100,000,000,000
-$$
+```
 
 positive starting integers.
 
 The final conclusion depends on the validity of both the earlier base computation and the present exhaustive certificate extension.
+
+This is an exhaustive finite computational result, not a proof of unrestricted global convergence.
 
 ---
 
