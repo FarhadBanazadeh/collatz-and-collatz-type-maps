@@ -32,6 +32,16 @@
 
 https://doi.org/10.5281/zenodo.22823314
 
+### Associated OEIS Sequence
+
+The positive-offset ternary (4k + 1(2))/3 Collatz-type map studied in this research is associated with the following registered sequence in The On-Line Encyclopedia of Integer Sequences (OEIS):
+
+- **OEIS identifier:** A399761
+- **Contributor:** Farhad Banazadeh
+- **Sequence record:** https://oeis.org/A399761
+
+The OEIS entry provides a complementary reference for the arithmetic dynamical system investigated in this publication.
+
 ---
 
 ## 2. Research Overview
