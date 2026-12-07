@@ -903,13 +903,13 @@ The predecessor must belong to the correct scaled domain.
 The multiplicative orders of 2 and 3 modulo 7 are
 
 ```math
-\operatorname{ord}_7(2)=3,\qquad\operatorname{ord}_7(3)=6.
+\mathrm{ord}_7(2)=3,\qquad \mathrm{ord}_7(3)=6.
 ```
 
 Therefore, the inverse-branch congruence conditions depend periodically on
 
 ```math
-a\bmod3,\qquad b\bmod6.
+a\bmod 3,\qquad b\bmod 6.
 ```
 
 The residue table for the product of the prime powers is:
@@ -923,7 +923,7 @@ The residue table for the product of the prime powers is:
 Each entry represents
 
 ```math
-2^a3^b\bmod7.
+2^a3^b\bmod 7.
 ```
 
 The scale factor changes the absolute predecessor magnitudes but not the admissible exponent-pair structure.
@@ -931,19 +931,19 @@ The scale factor changes the absolute predecessor magnitudes but not the admissi
 Define the predecessor set of a base state z by
 
 ```math
-\operatorname{Pred}_0(z)=\{n\in D:T_0(n)=z\}.
+\mathrm{Pred}_0(z)=\{n\in D:T_0(n)=z\}.
 ```
 
-Similarly,
+Similarly, define the predecessor set of a scaled state y by
 
 ```math
-\operatorname{Pred}_r(y)=\{x\in D_r:T_r(x)=y\}.
+\mathrm{Pred}_r(y)=\{x\in D_r:T_r(x)=y\}.
 ```
 
 Exact conjugacy gives
 
 ```math
-\boxed{\operatorname{Pred}_r(7^rz)=7^r\operatorname{Pred}_0(z)}
+\boxed{\mathrm{Pred}_r(7^rz)=7^r\mathrm{Pred}_0(z)}
 ```
 
 Iterating this correspondence establishes isomorphism of the complete predecessor structures at every depth.
@@ -1815,13 +1815,13 @@ It is not a claim that arbitrary inputs under the modified affine formula genera
 For a positive cutoff X, define the base counting function
 
 ```math
-A_0(X)=\left|\{n\in D:n\lt X\}\right|.
+A_0(X)=|\{n\in D:n\lt X\}|.
 ```
 
 For the scaled domain, define
 
 ```math
-A_r(Y)=\left|\{x\in D_r:x\lt Y\}\right|.
+A_r(Y)=|\{x\in D_r:x\lt Y\}|.
 ```
 
 The scaling bijection gives
@@ -1864,7 +1864,7 @@ All cutoffs are strict upper bounds within their corresponding scaled domains.
 The absolute natural density of the scaled domain is
 
 ```math
-\operatorname{dens}(D_r)=\frac{1}{3\cdot7^r}.
+\mathrm{dens}(D_r)=\frac{1}{3\cdot7^r}.
 ```
 
 Thus increasing the scale factor produces a sparser arithmetic lattice.
