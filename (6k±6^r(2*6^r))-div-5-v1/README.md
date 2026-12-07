@@ -24,7 +24,7 @@
 - **Research field:** Number Theory and Discrete Dynamical Systems
 - **Zenodo record:** [22809470](https://zenodo.org/records/22809470)
 - **DOI:** [10.5281/zenodo.22809470](https://doi.org/10.5281/zenodo.22809470)
-- Related base OEIS entry: A400182
+- **Related base OEIS entry:** [A400182](https://oeis.org/A400182)
 - **Base publication:** [10.5281/zenodo.22786203](https://doi.org/10.5281/zenodo.22786203)
 - **ORCID:** [0009-0004-7023-0298](https://orcid.org/0009-0004-7023-0298)
 - **Email:** [fn.bana@hotmail.com](mailto:fn.bana@hotmail.com)
