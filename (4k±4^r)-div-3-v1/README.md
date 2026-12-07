@@ -1,116 +1,331 @@
 
-# A Ternary (4k ± 1)/3 Collatz-Type Map and Its (4n ± 4ʳ)/3 Scaled Family — V1
+# A Ternary (4k ± 1)/3 Collatz-Type Map and Its (4n ± 4ʳ)/3 Scaled Family
+
+## Exact Algebraic Conjugacy, Independent Rediscovery, Orbit Preservation, and Extended Computational Verification
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22228200.svg)](https://doi.org/10.5281/zenodo.22228200)
-[![Research](https://img.shields.io/badge/Research-Number%20Theory-purple)](https://doi.org/10.5281/zenodo.22228200)
-[![Dynamics](https://img.shields.io/badge/Dynamics-Ternary%20Collatz--Type-blue)](https://doi.org/10.5281/zenodo.22228200)
-[![OEIS](https://img.shields.io/badge/Related%20OEIS-A085023-blue)](https://oeis.org/A085023)
-[![OEIS Contribution](https://img.shields.io/badge/OEIS%20Role-Contributor-orange)](https://oeis.org/A085023)
-[![Scaling](https://img.shields.io/badge/Scaling-4%5Er-blue)](https://doi.org/10.5281/zenodo.22228200)
+[![OEIS](https://img.shields.io/badge/OEIS-A185023-blue)](https://oeis.org/A185023)
+[![Former OEIS Registration](https://img.shields.io/badge/Former%20OEIS%20Registration-A399797-orange)](https://oeis.org/wiki/Deleted_sequences#September_2026)
+[![Independent Rediscovery](https://img.shields.io/badge/Independent%20Rediscovery-2026-purple)](https://github.com/FarhadBanazadeh/sequence-computations)
+[![OEIS Contributor](https://img.shields.io/badge/OEIS%20Contributor-Farhad%20Banazadeh-blue)](https://oeis.org/wiki/User:Farhad_Banazadeh)
+[![Original Verification](https://img.shields.io/badge/Original%20Verification-10%5E9-brightgreen)](https://doi.org/10.5281/zenodo.22195651)
+[![Extended Verification](https://img.shields.io/badge/Extended%20Verification-10%5E11-brightgreen)](https://doi.org/10.5281/zenodo.22685074)
+[![Arithmetic](https://img.shields.io/badge/Extended%20Computation-128--Bit-blue)](https://doi.org/10.5281/zenodo.22685074)
 [![Conjugacy](https://img.shields.io/badge/Exact%20Conjugacy-Proved-brightgreen)](https://doi.org/10.5281/zenodo.22228200)
-[![Verification](https://img.shields.io/badge/Base%20Verification-10%5E9-brightgreen)](https://doi.org/10.5281/zenodo.22195651)
-[![Verified Starts](https://img.shields.io/badge/Verified%20Starts-1%20Billion-brightgreen)](https://doi.org/10.5281/zenodo.22195651)
-[![Attractor](https://img.shields.io/badge/Observed%20Attractor-1-orange)](https://doi.org/10.5281/zenodo.22195651)
-[![Global Convergence](https://img.shields.io/badge/Global%20Convergence-Open-yellow)](https://doi.org/10.5281/zenodo.22228200)
-[![ORCID](https://img.shields.io/badge/ORCID-0009--0004--7023--0298-A6CE39?logo=orcid)](https://orcid.org/0009-0004-7023-0298)
-[![GitHub](https://img.shields.io/badge/GitHub-FarhadBanazadeh-181717?logo=github)](https://github.com/FarhadBanazadeh)
+[![Global Convergence](https://img.shields.io/badge/Global%20Convergence-Open-orange)](https://doi.org/10.5281/zenodo.22228200)
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0004--7023--0298-A6CE39)](https://orcid.org/0009-0004-7023-0298)
+[![GitHub](https://img.shields.io/badge/GitHub-FarhadBanazadeh-black?logo=github)](https://github.com/FarhadBanazadeh)
 
-## Publication and Research Information
+---
 
-**A Ternary (4k ± 1)/3 Collatz-Type Map and Its (4n ± 4ʳ)/3 Scaled Family**
+## Research Metadata
 
-- **Research paper author:** [Farhad Banazadeh](https://orcid.org/0009-0004-7023-0298)
-- **Affiliation:** Independent Researcher
-- **Manuscript date:** September 1, 2026
-- **Repository version:** V1
-- **Zenodo record:** [22228200](https://zenodo.org/records/22228200)
-- **DOI:** [10.5281/zenodo.22228200](https://doi.org/10.5281/zenodo.22228200)
-- **Earlier computational publication:** [10.5281/zenodo.22195651](https://doi.org/10.5281/zenodo.22195651)
-- **Related scaled-family note:** [10.5281/zenodo.22195652](https://doi.org/10.5281/zenodo.22195652)
-- **Related OEIS sequence:** [A085023](https://oeis.org/A085023)
-- **OEIS role:** Contributor
-- **Research contribution:** Extended computational investigation, arithmetic analysis, and exact scaling conjugacy.
-- **ORCID:** [0009-0004-7023-0298](https://orcid.org/0009-0004-7023-0298)
-- **Email:** [fn.bana@hotmail.com](mailto:fn.bana@hotmail.com)
-- **GitHub:** [FarhadBanazadeh](https://github.com/FarhadBanazadeh)
-- **Research repository:** [sequence-computations](https://github.com/FarhadBanazadeh/sequence-computations)
-- **Research fields:** Number Theory, Arithmetic Dynamics, Computational Mathematics, and Discrete Dynamical Systems.
+| Field | Information |
+|---|---|
+| Research author | Farhad Banazadeh |
+| Research status | Independent mathematical research |
+| Manuscript date | September 1, 2026 |
+| Research article | A Ternary (4k ± 1)/3 Collatz-Type Map and Its (4n ± 4ʳ)/3 Scaled Family |
+| Article DOI | [10.5281/zenodo.22228200](https://doi.org/10.5281/zenodo.22228200) |
+| Zenodo record | [22228200](https://zenodo.org/records/22228200) |
+| Original computational article | [10.5281/zenodo.22195651](https://doi.org/10.5281/zenodo.22195651) |
+| Related structural note | [10.5281/zenodo.22195652](https://doi.org/10.5281/zenodo.22195652) |
+| Extended computational article | [10.5281/zenodo.22685074](https://doi.org/10.5281/zenodo.22685074) |
+| Associated OEIS sequence | [A185023](https://oeis.org/A185023) |
+| Original OEIS author | Michel Lagneau |
+| Original OEIS registration | February 4, 2012 |
+| Independent rediscovery | Farhad Banazadeh, 2026 |
+| Former independent OEIS submission | A399797 |
+| Official OEIS contribution date | September 15, 2026 |
+| Recorded duplicate removal | September 30, 2026 |
+| OEIS editorial documentation | [September 2026 deleted sequences](https://oeis.org/wiki/Deleted_sequences#September_2026) |
+| Original computational boundary | 10⁹ |
+| Extended computational boundary | 10¹¹ |
+| Extended arithmetic precision | 128-bit |
+| Base observed attractor | 1 |
+| Scaled observed attractor | 4ʳ |
+| Scaling parameter | Any nonnegative integer r |
+| Exact algebraic conjugacy | Proved |
+| Global reaching conjecture | Open |
+| ORCID | [0009-0004-7023-0298](https://orcid.org/0009-0004-7023-0298) |
+| Email | [fn.bana@hotmail.com](mailto:fn.bana@hotmail.com) |
+| GitHub | [FarhadBanazadeh](https://github.com/FarhadBanazadeh) |
+| Research repository | [sequence-computations](https://github.com/FarhadBanazadeh/sequence-computations) |
 
 ---
 
 ## 1. Research Overview
 
-This research investigates a ternary Collatz-type arithmetic map based on multiplication by four, division by three, and residue-dependent additive corrections.
+This repository presents a mathematical and computational investigation of a ternary Collatz-type arithmetic dynamical system based on multiplication by four, division by three, and residue-dependent additive corrections.
 
-The associated arithmetic dynamics are related to the existing OEIS sequence [A085023](https://oeis.org/A085023).
+The base system is associated with the integer sequence [OEIS A185023](https://oeis.org/A185023).
 
-The present research combines an extended computational investigation of the base map with an exact mathematical analysis of an infinite family of scaled dynamical systems.
+The present research investigates both the original arithmetic dynamics and an infinite family of scaled domains obtained by restricting the state space to positive multiples of powers of four.
 
-The central structural result establishes that every scaled system indexed by a nonnegative integer r is algebraically conjugate to the base map.
+For every nonnegative integer r, the corresponding scaled domain is
 
-The principal contributions include:
+$$
+D_r=4^r\mathbb{N}
+$$
 
-- Extended computational verification through one billion positive starting values.
+The central mathematical result establishes that the scaled system is exactly conjugate to the base system.
+
+The scaling transformation is
+
+$$
+S_r(k)=4^r k
+$$
+
+The corresponding scaled map satisfies
+
+$$
+\boxed{T_r(4^r k)=4^r T(k)}
+$$
+
+The exact conjugacy relation is
+
+$$
+\boxed{T_r=S_r\circ T\circ S_r^{-1}}
+$$
+
+Consequently, every orbit of the scaled system is an exact scaled copy of an orbit of the base system.
+
+The research establishes preservation of:
+
+- Complete orbit structure.
+- Fixed points.
+- Periodic orbits.
+- Minimal cycle periods.
+- First hitting times.
+- Stopping times.
+- Residue-class itineraries.
+- Functional graph structure.
+- Normalized orbit geometry.
+- Relative maximum intermediate values.
+- Convergence behavior.
+
+The original computational study verified the reaching-one property through
+
+$$
+10^9
+$$
+
+A subsequent extended computational publication reports verification through
+
+$$
+10^{11}
+$$
+
+The exact conjugacy transfers these finite computational results to every corresponding scaled domain.
+
+The universal convergence conjecture remains open.
+
+---
+
+## 2. Historical Attribution, Independent Rediscovery, and OEIS Registration History
+
+### 2.1. Original Historical OEIS Registration
+
+The currently approved OEIS sequence associated with the arithmetic map investigated in this repository is
+
+**[A185023](https://oeis.org/A185023).**
+
+The original sequence was registered by
+
+**[Michel Lagneau](https://oeis.org/wiki/User:Michel_Lagneau)**
+
+on February 4, 2012.
+
+The historical priority of this original OEIS registration is fully acknowledged.
+
+The research author of the present repository, Farhad Banazadeh, does not claim original authorship of OEIS sequence A185023.
+
+However, original historical registration and independent mathematical rediscovery are distinct scientific concepts.
+
+The present research has its own independent mathematical and computational development history.
+
+### 2.2. Independent Mathematical Origin of the Present Research
+
+According to the research author's account, the arithmetic domain investigated in this repository was independently conceived, formulated, constructed, implemented, and computationally studied without prior knowledge of the existence of OEIS A185023.
+
+The mathematical idea and the development of the arithmetic transformation were not derived from the work of Michel Lagneau.
+
+At the time of the independent construction, the research author was unaware that an equivalent arithmetic system and stopping-time sequence had already been registered in OEIS in 2012.
+
+The independent investigation involved:
+
+- Construction of the residue-dependent arithmetic map.
+- Mathematical examination of its three branches.
+- Generation of integer trajectories.
+- Construction of the associated stopping-time sequence.
+- Development of independent computational implementations.
+- Exhaustive finite computational verification.
+- Investigation of maximum stopping times.
+- Investigation of maximum intermediate values.
 - Construction of an infinite family of scaled arithmetic domains.
-- Exact preservation of residue classes modulo three.
-- Derivation of explicit scaled affine branches.
-- Proof of arithmetic closure.
-- Exact algebraic conjugacy.
-- Preservation of all forward iterates.
-- Preservation of periodic orbits and minimal periods.
-- Exact transport of the observed fixed-point attractor.
-- Invariance of stopping times.
-- Scaling of absolute intermediate values and orbit peaks.
-- Exact transport of inverse branches.
-- Derivation of the constant-term discrepancy between scaled and unscaled dynamics.
-- Generalization to positive scaling factors congruent to one modulo three.
-- Algebraic transfer of the finite computational verification.
-- Equivalence of the base and scaled global convergence conjectures.
+- Proof of exact algebraic conjugacy.
+- Development of the corresponding global convergence conjecture.
 
-The algebraic conjugacy is proved unconditionally.
+The earlier OEIS entry was identified only during the subsequent editorial process.
 
-The universal reaching-one conjecture remains open.
+Accordingly, the research presented here is described as an independent rediscovery followed by mathematical, structural, and computational development.
 
-## 2. OEIS Attribution and Research Contribution
+This independent origin is compatible with full acknowledgment of the historical priority of the earlier registration.
 
-[![Related OEIS](https://img.shields.io/badge/OEIS-A085023-blue)](https://oeis.org/A085023)
+### 2.3. Initial Independent OEIS Submission Under A399797
 
-The related OEIS sequence A085023 existed independently of the present research.
+The independently generated stopping-time sequence was submitted to OEIS under the identifier
 
-Farhad Banazadeh is a contributor to this existing sequence, not its original author or creator.
+**A399797 — Farhad Banazadeh.**
 
-The present research concerns the extended computational investigation and mathematical development of the associated arithmetic dynamics.
+According to the author's retained editorial correspondence, the submission was initially accepted and published by OEIS in September 2026.
 
-The contributions documented in the research publications include:
+The research author received an official publication notification from
 
-- Computational investigation of the ternary arithmetic map.
-- Exhaustive finite verification through one billion starting values.
-- Identification and documentation of computational records.
-- Construction of the scaled arithmetic family.
-- Exact algebraic conjugacy.
-- Structural analysis of the scaled and unscaled transformations.
-- Formulation of the corresponding global convergence conjecture.
+[Sean A. Irvine](https://oeis.org/wiki/User:Sean_A._Irvine),
 
-Original sequence authorship and earlier contributions remain attributed to their respective authors as documented by OEIS.
+an OEIS Editor-in-Chief.
 
-The official OEIS entry should be consulted for the complete attribution history, original sequence definition, formulas, comments, and subsequent contributions.
+At the time of this independent submission, the research author had not been aware of the previously existing sequence A185023.
 
-### OEIS resources
+The initial submission and reported publication under A399797 form part of the historical provenance of the present research.
 
-- [A085023 — Official sequence entry](https://oeis.org/A085023)
-- [A085023 — Internal format and contribution history](https://oeis.org/A085023/internal)
+The former identifier is preserved in this repository for historical documentation.
 
-The authorship of the present research article is distinct from the original authorship of the OEIS sequence.
+It is not represented as a currently active independent OEIS entry.
+
+### 2.4. Subsequent Editorial Identification of the Earlier Sequence
+
+According to the research author's account, less than two days after the initial publication notification, a subsequent editorial communication was received from OEIS.
+
+The communication explained that the independently submitted sequence corresponded to a previously registered sequence.
+
+The earlier sequence was
+
+[A185023](https://oeis.org/A185023),
+
+originally registered by Michel Lagneau on February 4, 2012.
+
+The relevant contributions were subsequently incorporated into the existing OEIS entry.
+
+The former identifier A399797 was removed as a duplicate.
+
+The editorial decision concerned the mathematical equivalence of the two integer sequences and the consolidation of their database records.
+
+It does not establish that the independently developed research was derived from the earlier entry.
+
+Nor does the removal of the duplicate identifier invalidate the subsequent mathematical research, computational investigations, or structural theorems.
+
+### 2.5. Official OEIS Documentary Record
+
+The historical relationship between A399797 and A185023 is documented in the official OEIS deleted-sequences register.
+
+**Official archival source:**
+
+[OEIS Deleted Sequences — September 2026](https://oeis.org/wiki/Deleted_sequences#September_2026)
+
+The relevant editorial record identifies the following information:
+
+| Field | Official archival information |
+|---|---|
+| Former identifier | A399797 |
+| Associated researcher | Farhad Banazadeh |
+| Retained sequence | A185023 |
+| Editorial classification | Duplicate |
+| Recorded by | Alois P. Heinz |
+| Recorded date | September 30, 2026 |
+| Recorded time | 14:53 EDT |
+
+The public archival record explicitly connects the former independent submission with the retained sequence A185023.
+
+The recorded duplicate-removal date is distinct from the September 15, 2026 date attached to the research author's contributions within A185023.
+
+### 2.6. Chronological Research History
+
+| Date | Event | Attribution |
+|---|---|---|
+| February 4, 2012 | Original OEIS registration of A185023 | Michel Lagneau |
+| February 6, 2012 | Comment relating the map to the classical Collatz problem | T. D. Noe |
+| July 20, 2013 | Mathematica implementation | Harvey P. Dale |
+| 2026 | Independent mathematical rediscovery | Farhad Banazadeh |
+| 2026 | Original exhaustive computation through 10⁹ | Farhad Banazadeh |
+| September 1, 2026 | Date of the present scaled-family manuscript | Farhad Banazadeh |
+| September 2026 | Independent OEIS submission and reported initial publication under A399797 | Farhad Banazadeh |
+| September 15, 2026 | Officially attributed contributions within A185023 | Farhad Banazadeh |
+| September 30, 2026 | Recorded removal of A399797 as a duplicate of A185023 | Alois P. Heinz |
+| September 30, 2026 | Additional Maple implementation | Alois P. Heinz |
+
+The initial publication and subsequent editorial correspondence are described according to the author's account and retained correspondence.
+
+The original sequence attribution, contribution dates, and duplicate-removal record are documented in the corresponding OEIS materials.
+
+### 2.7. Current Scientific Attribution
+
+| Scientific role | Attribution |
+|---|---|
+| Original OEIS sequence authorship | Michel Lagneau |
+| Original historical registration | February 4, 2012 |
+| Independent rediscovery in 2026 | Farhad Banazadeh |
+| Former independent submission A399797 | Farhad Banazadeh |
+| Original exhaustive computation through 10⁹ | Farhad Banazadeh |
+| Extended exhaustive computation through 10¹¹ | Farhad Banazadeh |
+| Contributed stopping-time recurrences | Farhad Banazadeh |
+| Contributed C implementation | Farhad Banazadeh |
+| Present scaled-family article | Farhad Banazadeh |
+| Exact conjugacy analysis presented here | Farhad Banazadeh |
+| Current approved OEIS identifier | A185023 |
+
+The scientific role of the research author is therefore described as:
+
+**Independent Rediscoverer, Mathematical Researcher, Computational Investigator, Research Author, and OEIS Contributor.**
+
+### 2.8. Scientific Significance of Independent Rediscovery
+
+Independent rediscovery occurs when separate mathematical investigations arrive at equivalent structures without prior knowledge of one another.
+
+Historical priority remains with the earlier documented work.
+
+Nevertheless, independent reconstruction, new mathematical results, computational extensions, and reproducibility materials constitute distinct research contributions.
+
+The existence of an earlier sequence registration does not, by itself, establish that a subsequent researcher obtained the mathematical construction from that registration.
+
+The present research is evaluated through its independently documented mathematical analysis, computational investigations, structural theorems, and officially attributed OEIS contributions.
+
+No claim is made concerning absolute historical priority for every related mathematical construction in the broader literature.
+
+### 2.9. Historical and Editorial Sources
+
+- [Current approved OEIS sequence A185023](https://oeis.org/A185023)
+- [A185023 revision history](https://oeis.org/history?seq=A185023)
+- [A185023 internal format](https://oeis.org/A185023/internal)
+- [Former identifier A399797](https://oeis.org/A399797)
+- [Official OEIS deleted-sequences register](https://oeis.org/wiki/Deleted_sequences#September_2026)
+- [Farhad Banazadeh — OEIS profile](https://oeis.org/wiki/User:Farhad_Banazadeh)
+- [Michel Lagneau — OEIS profile](https://oeis.org/wiki/User:Michel_Lagneau)
+- [Sean A. Irvine — OEIS profile](https://oeis.org/wiki/User:Sean_A._Irvine)
+- [Alois P. Heinz — OEIS profile](https://oeis.org/wiki/User:Alois_P._Heinz)
+
+---
 
 ## 3. Definition of the Base Arithmetic Domain
 
-Let the base state space be the positive integers.
+Let the positive integers be denoted by
 
 $$
-\mathbb{N}=\{1,2,3,4,\ldots\}
+\mathbb{N}=\{1,2,3,\ldots\}
 $$
 
-Every positive integer belongs to exactly one of three residue classes modulo three.
+The base arithmetic domain is
+
+$$
+D_0=\mathbb{N}
+$$
+
+Unlike accelerated Collatz-type systems that restrict the state space to odd integers or integers coprime to a particular divisor, the present base map is defined on every positive integer.
+
+All three residue classes modulo three are included.
+
+The arithmetic partition is determined by
 
 $$
 n\equiv0\pmod3
@@ -124,79 +339,111 @@ $$
 n\equiv2\pmod3
 $$
 
-Unlike arithmetic maps restricted to odd integers or integers coprime to a particular divisor, this ternary system acts on all positive integers.
+Every positive integer belongs to exactly one of these three classes.
 
-## 4. Definition of the Base Ternary Map
+---
 
-Define the transformation
+## 4. Definition of the Ternary Base Map
+
+Define
 
 $$
 T:\mathbb{N}\to\mathbb{N}
 $$
 
-by the following three branches.
+The division branch is
 
 $$
-T(n)=\frac n3,\qquad n\equiv0\pmod3
+T(n)=\frac{n}{3}
 $$
 
-$$
-T(n)=\frac{4n-1}{3},\qquad n\equiv1\pmod3
-$$
+when
 
 $$
-T(n)=\frac{4n+1}{3},\qquad n\equiv2\pmod3
+n\equiv0\pmod3
+$$
+
+The negative affine branch is
+
+$$
+T(n)=\frac{4n-1}{3}
+$$
+
+when
+
+$$
+n\equiv1\pmod3
+$$
+
+The positive affine branch is
+
+$$
+T(n)=\frac{4n+1}{3}
+$$
+
+when
+
+$$
+n\equiv2\pmod3
 $$
 
 The complete branch structure is summarized below.
 
-| Residue modulo 3 | Transformation | Branch type |
+| Residue modulo 3 | Arithmetic branch | Branch type |
 |---:|---|---|
-| 0 | n/3 | Division |
-| 1 | (4n - 1)/3 | Negative affine correction |
-| 2 | (4n + 1)/3 | Positive affine correction |
+| 0 | n / 3 | Division |
+| 1 | (4n - 1) / 3 | Negative affine |
+| 2 | (4n + 1) / 3 | Positive affine |
 
-Every application of one of these branches counts as one iteration.
+The map performs exactly one elementary transformation at each iteration.
 
-No additional automatic division by powers of three is included in this iteration convention.
+Repeated divisions by three are counted as separate iterations.
+
+---
 
 ## 5. Arithmetic Well-Definedness
 
-The congruence
+The fundamental congruence is
 
 $$
 4\equiv1\pmod3
 $$
 
-ensures that every branch produces an integer.
+For the division branch, divisibility follows directly from
 
-For the zero residue class, divisibility by three is immediate.
+$$
+n\equiv0\pmod3
+$$
 
-For the first nonzero residue class,
+For the negative affine branch,
 
 $$
 4n-1\equiv n-1\equiv0\pmod3
 $$
 
-For the second nonzero residue class,
+For the positive affine branch,
 
 $$
 4n+1\equiv n+1\equiv0\pmod3
 $$
 
-All three branches produce positive integers for their respective admissible inputs.
+Thus every selected numerator is divisible by three.
 
-Consequently,
+Furthermore, every numerator is positive for the relevant positive input.
+
+Therefore,
 
 $$
 \boxed{T(\mathbb{N})\subseteq\mathbb{N}}
 $$
 
-The base arithmetic system is closed on the positive integers.
+The base arithmetic map is well-defined and closed on the positive integers.
 
-## 6. Equivalent Quotient-Based Representation
+---
 
-Every positive integer can be written in one of the forms
+## 6. Quotient-Based Representation
+
+Every positive integer can be expressed in one of the forms
 
 $$
 n=3m
@@ -213,26 +460,30 @@ $$
 Substitution into the branch formulas gives
 
 $$
-T(3m)=m
+\boxed{T(3m)=m}
 $$
 
 $$
-T(3m+1)=4m+1
+\boxed{T(3m+1)=4m+1}
 $$
 
 $$
-T(3m+2)=4m+3
+\boxed{T(3m+2)=4m+3}
 $$
 
-This equivalent representation avoids division in the two nonzero residue branches.
+The first identity applies for positive integers m.
 
-It also provides a convenient form for computational implementation.
+The remaining two identities apply for nonnegative integers m.
 
-The zero-residue branch requires a positive input, so m is positive in that branch.
+These quotient-based identities are useful for arithmetic analysis, recursive stopping-time formulas, inverse branches, and exact computational implementations.
 
-## 7. Elementary Map Examples
+---
 
-| Initial state | Residue modulo 3 | Next state |
+## 7. Elementary Numerical Examples
+
+The first values of the base map are:
+
+| n | Residue modulo 3 | T(n) |
 |---:|---:|---:|
 | 1 | 1 | 1 |
 | 2 | 2 | 3 |
@@ -247,11 +498,23 @@ The zero-residue branch requires a positive input, so m is positive in that bran
 | 11 | 2 | 15 |
 | 12 | 0 | 4 |
 
-These examples illustrate the interaction between the two expanding affine branches and the contracting division branch.
+For example,
 
-## 8. The Base Fixed-Point Attractor
+$$
+T(7)=\frac{28-1}{3}=9
+$$
 
-The smallest positive integer satisfies
+and
+
+$$
+T(8)=\frac{32+1}{3}=11
+$$
+
+---
+
+## 8. The Fixed-Point Attractor
+
+The base map satisfies
 
 $$
 T(1)=\frac{4-1}{3}=1
@@ -265,50 +528,64 @@ $$
 
 is a fixed-point orbit.
 
-The first elementary transient orbit is
+The smallest transient orbit is
 
 $$
 2\to3\to1
 $$
 
-The earlier exhaustive computation reports that every starting value through one billion eventually reaches this fixed point.
+The computational investigations reported by the research author identify one as the terminal attractor for every starting value in the verified finite ranges.
 
-The global exhaustiveness of this attractor remains conjectural.
+The existence of this fixed point is an exact mathematical fact.
+
+Universal convergence to this fixed point remains conjectural.
+
+---
 
 ## 9. Uniqueness of the Positive Fixed Point
 
-The uniqueness of the positive fixed point follows directly from the three branch equations.
-
-For the division branch, a fixed point would satisfy
+A fixed point satisfies
 
 $$
-n=\frac n3
+T(n)=n
+$$
+
+In the division branch, this would require
+
+$$
+\frac n3=n
 $$
 
 which implies
 
 $$
-n=0
+2n=0
 $$
 
-This value is outside the positive state space.
+There is no positive solution.
 
-For the negative affine branch,
+In the negative affine branch,
 
 $$
-n=\frac{4n-1}{3}
+\frac{4n-1}{3}=n
 $$
 
-which gives
+Therefore,
+
+$$
+4n-1=3n
+$$
+
+and hence
 
 $$
 n=1
 $$
 
-For the positive affine branch,
+In the positive affine branch,
 
 $$
-n=\frac{4n+1}{3}
+\frac{4n+1}{3}=n
 $$
 
 which gives
@@ -317,98 +594,222 @@ $$
 n=-1
 $$
 
-This value is also outside the positive state space.
+This is outside the positive arithmetic domain.
 
 Consequently,
 
 $$
-\boxed{n=1}
+\boxed{1\text{ is the unique positive fixed point}}
 $$
 
-is the unique positive fixed point.
+This result does not exclude hypothetical periodic orbits of length greater than one.
 
-This elementary result does not exclude periodic orbits of greater length.
+---
 
-## 10. Explicit Base Trajectories
+## 10. Representative Base Trajectories
 
-Several elementary trajectories are given below.
-
-### Starting value 2
+Starting from two,
 
 $$
 2\to3\to1
 $$
 
-### Starting value 4
+Starting from four,
 
 $$
 4\to5\to7\to9\to3\to1
 $$
 
-### Starting value 7
+Starting from eight,
 
 $$
-7\to9\to3\to1
+8\to11\to15\to5\to7\to9\to3\to1
 $$
 
-### Starting value 11
+Starting from ten,
+
+$$
+10\to13\to17\to23\to31\to41
+$$
+
+$$
+41\to55\to73\to97\to129\to43
+$$
+
+$$
+43\to57\to19\to25\to33\to11
+$$
 
 $$
 11\to15\to5\to7\to9\to3\to1
 $$
 
-### Starting value 27
+The trajectory beginning at ten requires 21 elementary iterations to reach one.
+
+These examples demonstrate that an orbit may increase substantially before eventually reaching the observed attractor.
+
+---
+
+## 11. Association with OEIS A185023
+
+[![OEIS A185023](https://img.shields.io/badge/Integer%20Sequence-A185023-blue)](https://oeis.org/A185023)
+
+OEIS A185023 records the number of iterations required to reach one under the ternary arithmetic map.
+
+For every starting value whose orbit reaches one, define
 
 $$
-27\to9\to3\to1
+a(n)=\min\{j\geq0:T^j(n)=1\}
 $$
 
-| Starting value | Steps to 1 | Maximum state |
-|---:|---:|---:|
-| 1 | 0 | 1 |
-| 2 | 2 | 3 |
-| 4 | 5 | 9 |
-| 7 | 3 | 9 |
-| 11 | 6 | 15 |
-| 27 | 3 | 27 |
+In particular,
 
-The maximum state includes the initial value and the terminal fixed point.
+$$
+a(1)=0
+$$
 
-## 11. Definition of the Scaling Parameter
+The first terms are:
+
+    0, 2, 1, 5, 4, 3, 3, 7, 2, 21,
+    6, 6, 20, 10, 5, 5, 19, 4, 9, 4,
+    4, 23, 18, 8, 8, 8, 3, 27, 22, 22,
+    17, 12, 7, 7, 7, 7, 26, 21, 21, 16
+
+The offset of the sequence is 1,2.
+
+The sequence records stopping times, rather than the direct values of the arithmetic map.
+
+| Starting value | Stopping time |
+|---:|---:|
+| 1 | 0 |
+| 2 | 2 |
+| 3 | 1 |
+| 4 | 5 |
+| 5 | 4 |
+| 6 | 3 |
+| 7 | 3 |
+| 8 | 7 |
+| 9 | 2 |
+| 10 | 21 |
+
+For the trajectory beginning at eight,
+
+$$
+\boxed{a(8)=7}
+$$
+
+---
+
+## 12. Official OEIS Contributions by Farhad Banazadeh
+
+The updated OEIS entry supplied for this research attributes the following contributions to Farhad Banazadeh, dated September 15, 2026:
+
+- Global reaching-one conjecture.
+- Computational verification through 10¹¹.
+- Recursive stopping-time formulas.
+- Conditional propagation of non-reaching classifications.
+- C programming implementation.
+- Bibliographic link to the extended computational publication.
+
+The contributions are incorporated within the existing sequence A185023.
+
+They are distinct from the original historical authorship of the sequence.
+
+The extended computational publication is
+
+**Extended Computational Verification of the Ternary (4k ± 1)/3 Collatz-Type Map up to 10¹¹: A 128-Bit Exhaustive Certification**
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22685074.svg)](https://doi.org/10.5281/zenodo.22685074)
+
+---
+
+## 13. Recursive Stopping-Time Formulas
+
+The contributed stopping-time formulas follow directly from the quotient-based branch identities.
+
+The initial condition is
+
+$$
+\boxed{a(1)=0}
+$$
+
+Since
+
+$$
+T(3n)=n
+$$
+
+the corresponding stopping-time relation is
+
+$$
+\boxed{a(3n)=a(n)+1}
+$$
+
+for positive integers n whenever the target stopping time is nonnegative.
+
+Similarly,
+
+$$
+T(3n+1)=4n+1
+$$
+
+implies
+
+$$
+\boxed{a(3n+1)=a(4n+1)+1}
+$$
+
+for positive integers n whenever the target stopping time is nonnegative.
+
+Finally,
+
+$$
+T(3n+2)=4n+3
+$$
+
+implies
+
+$$
+\boxed{a(3n+2)=a(4n+3)+1}
+$$
+
+for nonnegative integers n whenever the target stopping time is nonnegative.
+
+The complete contributed recurrence convention is:
+
+| Input | Condition | Result |
+|---|---|---|
+| 1 | Initial condition | 0 |
+| 3n | a(n) is nonnegative | a(n) + 1 |
+| 3n | Otherwise | -1 |
+| 3n + 1 | a(4n + 1) is nonnegative | a(4n + 1) + 1 |
+| 3n + 1 | Otherwise | -1 |
+| 3n + 2 | a(4n + 3) is nonnegative | a(4n + 3) + 1 |
+| 3n + 2 | Otherwise | -1 |
+
+The value minus one is a convention for a hypothetical non-reaching classification.
+
+It does not imply that a non-reaching trajectory has been discovered.
+
+These recurrences are exact conditional identities.
+
+They do not independently prove global convergence.
+
+**Contribution attribution:** Farhad Banazadeh, September 15, 2026.
+
+---
+
+## 14. Definition of the Infinite Scaled Family
 
 Let r be an arbitrary nonnegative integer.
 
-$$
-r=0,1,2,3,\ldots
-$$
-
-Define the scaling factor by
+Define the scaling factor
 
 $$
-q=4^r
+q_r=4^r
 $$
 
-The first scaling factors are:
-
-| r | Scaling factor |
-|---:|---:|
-| 0 | 1 |
-| 1 | 4 |
-| 2 | 16 |
-| 3 | 64 |
-| 4 | 256 |
-| 5 | 1,024 |
-| 6 | 4,096 |
-| 7 | 16,384 |
-| 8 | 65,536 |
-| 9 | 262,144 |
-| 10 | 1,048,576 |
-
-There is no finite upper bound on the scaling exponent in the mathematical theorem.
-
-## 12. Definition of the Scaled State Space
-
-For every nonnegative integer r, define
+The scaled arithmetic domain is
 
 $$
 \boxed{D_r=4^r\mathbb{N}}
@@ -420,90 +821,51 @@ $$
 D_r=\{4^r,2\cdot4^r,3\cdot4^r,\ldots\}
 $$
 
-Every admissible scaled state has a unique representation
-
-$$
-n=4^r k,\qquad k\in\mathbb{N}
-$$
-
 The first scaled domains are:
 
-| r | Initial admissible states |
-|---:|---|
-| 0 | 1, 2, 3, 4, 5, ... |
-| 1 | 4, 8, 12, 16, 20, ... |
-| 2 | 16, 32, 48, 64, 80, ... |
-| 3 | 64, 128, 192, 256, 320, ... |
-| 4 | 256, 512, 768, 1024, 1280, ... |
+| r | Scaling factor | Domain |
+|---:|---:|---|
+| 0 | 1 | Positive integers |
+| 1 | 4 | Positive multiples of 4 |
+| 2 | 16 | Positive multiples of 16 |
+| 3 | 64 | Positive multiples of 64 |
+| 4 | 256 | Positive multiples of 256 |
+| 5 | 1,024 | Positive multiples of 1,024 |
+| 6 | 4,096 | Positive multiples of 4,096 |
+| 7 | 16,384 | Positive multiples of 16,384 |
+| 8 | 65,536 | Positive multiples of 65,536 |
 
-These domains are infinite arithmetic lattices.
+There is no finite upper bound on the scaling parameter.
 
-The scaled map is defined on its corresponding lattice, not on all positive integers.
+---
 
-## 13. Natural Density of the Scaled Domains
+## 15. Fundamental Modular Scaling Identity
 
-As an elementary consequence of the domain definition, the natural density of the scaled lattice among the positive integers is
-
-$$
-\boxed{d(D_r)=\frac1{4^r}}
-$$
-
-The number of admissible states not exceeding a positive integer X is
-
-$$
-\boxed{A_r(X)=\left\lfloor\frac{X}{4^r}\right\rfloor}
-$$
-
-In particular,
-
-$$
-A_r(4^r X)=X
-$$
-
-for every positive integer X.
-
-| r | Natural density |
-|---:|---:|
-| 0 | 1 |
-| 1 | 1/4 |
-| 2 | 1/16 |
-| 3 | 1/64 |
-| 4 | 1/256 |
-| 5 | 1/1024 |
-
-The absolute size of the scaled state space increases with the scale factor, while its relative density decreases.
-
-## 14. Preservation of Residues Modulo Three
-
-The fundamental arithmetic identity is
+Since
 
 $$
 4\equiv1\pmod3
 $$
 
-Raising both sides to a nonnegative integer power gives
+raising both sides to any nonnegative integer power gives
 
 $$
 \boxed{4^r\equiv1\pmod3}
 $$
 
-Therefore,
+Consequently,
 
 $$
 \boxed{4^r k\equiv k\pmod3}
 $$
 
-Multiplication by the scaling factor preserves every residue class modulo three.
+Multiplication by a power of four preserves every residue class modulo three.
 
-| Base residue | Scaled residue |
-|---:|---:|
-| 0 | 0 |
-| 1 | 1 |
-| 2 | 2 |
+This identity is the fundamental arithmetic mechanism behind the explicit scaled branch formulas.
 
-This preservation ensures that corresponding base and scaled states select the same arithmetic branch.
+---
 
-## 15. The Scaling Bijection
+## 16. The Scaling Bijection
 
 Define
 
@@ -517,83 +879,65 @@ $$
 \boxed{S_r(k)=4^r k}
 $$
 
-The inverse is
+The inverse transformation is
 
 $$
-\boxed{S_r^{-1}(n)=\frac n{4^r}}
+\boxed{S_r^{-1}(n)=\frac{n}{4^r}}
 $$
 
-The scaling map is injective because multiplication by a positive nonzero integer is injective.
+for every state in the scaled domain.
 
-It is surjective onto the scaled domain by definition.
+The map is injective because multiplication by a positive integer preserves equality only when the original integers are equal.
 
-Consequently, the scaling map is a bijection.
+It is surjective because every element of the scaled domain is a positive multiple of the scaling factor.
 
-Every scaled state corresponds to exactly one positive base state.
+Therefore,
 
-## 16. Definition of the Scaled Transformation
+$$
+S_r^{-1}(S_r(k))=k
+$$
 
-For every admissible scaled state, define
+and
+
+$$
+S_r(S_r^{-1}(n))=n
+$$
+
+The scaling transformation is a bijection.
+
+---
+
+## 17. Definition of the Scaled Map
+
+Define
+
+$$
+T_r:D_r\to D_r
+$$
+
+through the relation
 
 $$
 \boxed{T_r(4^r k)=4^r T(k)}
 $$
 
+The scaled map first normalizes the state by dividing by the scaling factor.
+
+It then applies the base map.
+
+Finally, it multiplies the resulting state by the same scaling factor.
+
 Equivalently,
 
 $$
-T_r(n)=4^r T\left(\frac n{4^r}\right)
+T_r(n)=4^r T\left(\frac{n}{4^r}\right)
 $$
 
-The normalized state is always a positive integer.
+The scaling parameter remains fixed throughout each trajectory.
 
-The transformation first applies the base map to the normalized state and then multiplies the result by the same scaling factor.
+---
 
-For r equal to zero,
-
-$$
-T_0=T
-$$
-
-Thus the original arithmetic map is the first member of the infinite scaled family.
-
-## 17. Explicit Scaled Branch Form
-
-Using the residue-preservation identity, the scaled map has the following explicit branches.
-
-$$
-T_r(n)=\frac n3,\qquad n\equiv0\pmod3
-$$
-
-$$
-T_r(n)=\frac{4n-4^r}{3},\qquad n\equiv1\pmod3
-$$
-
-$$
-T_r(n)=\frac{4n+4^r}{3},\qquad n\equiv2\pmod3
-$$
-
-These formulas apply to
-
-$$
-n\in D_r
-$$
-
-The corresponding branch table is:
-
-| Residue modulo 3 | Scaled transformation |
-|---:|---|
-| 0 | n/3 |
-| 1 | (4n - 4ʳ)/3 |
-| 2 | (4n + 4ʳ)/3 |
-
-The affine multiplier remains four.
-
-The divisor remains three.
-
-Only the additive correction and the state space are scaled.
-
-## 18. Derivation of the Scaled Branches
+## 18. Explicit Scaled Branch Formulas
 
 Let
 
@@ -601,71 +945,185 @@ $$
 n=4^r k
 $$
 
-If the normalized state is divisible by three, then
+For the division branch,
 
 $$
-T_r(n)=4^r\frac k3=\frac n3
+T_r(n)=\frac n3
 $$
 
-If the normalized state is congruent to one modulo three, then
+when
 
 $$
-T_r(n)=4^r\frac{4k-1}{3}
+n\equiv0\pmod3
 $$
 
-Therefore,
+For the negative affine branch,
 
 $$
 T_r(n)=\frac{4n-4^r}{3}
 $$
 
-If the normalized state is congruent to two modulo three, then
+when
 
 $$
-T_r(n)=4^r\frac{4k+1}{3}
+n\equiv1\pmod3
 $$
 
-Therefore,
+For the positive affine branch,
 
 $$
 T_r(n)=\frac{4n+4^r}{3}
 $$
 
-Since the scaling factor is congruent to one modulo three, the residue conditions may equivalently be expressed using n or k.
-
-## 19. Arithmetic Closure of the Scaled Map
-
-Every admissible scaled state has the form
+when
 
 $$
-n=4^r k
+n\equiv2\pmod3
 $$
 
-The base map produces a positive integer.
+These formulas apply only to states belonging to the scaled domain.
 
-Consequently,
+| Residue modulo 3 | Scaled arithmetic branch |
+|---:|---|
+| 0 | n / 3 |
+| 1 | (4n - 4ʳ) / 3 |
+| 2 | (4n + 4ʳ) / 3 |
+
+The correction term is scaled together with the arithmetic state.
+
+The domain restriction is essential.
+
+---
+
+## 19. Explicit Maps at the First Scaling Levels
+
+### Scale r = 0
+
+$$
+q_0=1
+$$
+
+The map is the original base map, with affine branches
+
+$$
+\frac{4n-1}{3}
+$$
+
+and
+
+$$
+\frac{4n+1}{3}
+$$
+
+### Scale r = 1
+
+$$
+q_1=4
+$$
+
+The affine branches become
+
+$$
+\frac{4n-4}{3}
+$$
+
+and
+
+$$
+\frac{4n+4}{3}
+$$
+
+### Scale r = 2
+
+$$
+q_2=16
+$$
+
+The affine branches become
+
+$$
+\frac{4n-16}{3}
+$$
+
+and
+
+$$
+\frac{4n+16}{3}
+$$
+
+### Scale r = 3
+
+$$
+q_3=64
+$$
+
+The affine branches become
+
+$$
+\frac{4n-64}{3}
+$$
+
+and
+
+$$
+\frac{4n+64}{3}
+$$
+
+In every case, the division branch remains
+
+$$
+\frac n3
+$$
+
+---
+
+## 20. Proof of Arithmetic Closure of the Scaled Domains
+
+Let
+
+$$
+n=4^r k\in D_r
+$$
+
+By definition,
 
 $$
 T_r(n)=4^r T(k)
 $$
 
-is a positive multiple of the scaling factor.
+The base map is closed on the positive integers.
 
 Therefore,
+
+$$
+T(k)\in\mathbb{N}
+$$
+
+It follows that
+
+$$
+4^r T(k)\in4^r\mathbb{N}
+$$
+
+Hence,
 
 $$
 \boxed{T_r(D_r)\subseteq D_r}
 $$
 
-Every forward iterate remains inside the same scaled arithmetic lattice.
+Every scaled trajectory remains inside its corresponding scaled arithmetic domain.
 
-This closure is essential to the dynamical equivalence.
+This closure is exact and holds for every nonnegative integer r.
 
-## 20. Exact Scale Conjugacy Theorem
+---
 
-**Theorem 1 — Scale isomorphism.**
+## 21. Main Theorem: Exact Algebraic Conjugacy
 
-For every nonnegative integer r, the base map and the corresponding scaled map are conjugate through the scaling bijection.
+**Theorem.**
+
+For every nonnegative integer r, the base map and the scaled map are conjugate through the scaling bijection.
+
+The conjugacy relation is
 
 $$
 \boxed{T_r\circ S_r=S_r\circ T}
@@ -677,11 +1135,19 @@ $$
 \boxed{T_r=S_r\circ T\circ S_r^{-1}}
 $$
 
-This theorem establishes exact dynamical equivalence between the base system and every member of the scaled family.
+The inverse conjugacy relation is
 
-The equivalence is algebraic and does not depend on computational sampling.
+$$
+\boxed{T=S_r^{-1}\circ T_r\circ S_r}
+$$
 
-## 21. Proof of the Conjugacy Theorem
+This theorem establishes exact dynamical equivalence between the base system and every scaled system.
+
+It is an algebraic theorem, independent of computational verification.
+
+---
+
+## 22. Proof of the Exact Conjugacy Theorem
 
 Let
 
@@ -691,98 +1157,128 @@ $$
 
 and let k be a positive integer.
 
-Because
+Since
 
 $$
 q\equiv1\pmod3
 $$
 
-we have
+the integers k and qk select the same residue branch.
+
+### Case 1: Division branch
+
+Suppose
 
 $$
-qk\equiv k\pmod3
+k\equiv0\pmod3
 $$
 
-Consider the three residue classes.
-
-### Case 1: Zero residue
+Then
 
 $$
-T_r(qk)=\frac{qk}{3}=qT(k)
+T_r(qk)=\frac{qk}{3}
 $$
 
-### Case 2: First nonzero residue
+Therefore,
+
+$$
+T_r(qk)=q\frac{k}{3}=qT(k)
+$$
+
+### Case 2: Negative affine branch
+
+Suppose
+
+$$
+k\equiv1\pmod3
+$$
+
+Then
 
 $$
 T_r(qk)=\frac{4qk-q}{3}
 $$
 
-Factoring out q gives
+Factoring q gives
 
 $$
-T_r(qk)=q\frac{4k-1}{3}=qT(k)
+T_r(qk)=q\frac{4k-1}{3}
 $$
 
-### Case 3: Second nonzero residue
+Hence,
+
+$$
+T_r(qk)=qT(k)
+$$
+
+### Case 3: Positive affine branch
+
+Suppose
+
+$$
+k\equiv2\pmod3
+$$
+
+Then
 
 $$
 T_r(qk)=\frac{4qk+q}{3}
 $$
 
-Factoring out q gives
+Factoring q gives
 
 $$
-T_r(qk)=q\frac{4k+1}{3}=qT(k)
+T_r(qk)=q\frac{4k+1}{3}
 $$
 
-Thus all three branches satisfy
+Hence,
 
 $$
-\boxed{T_r(qk)=qT(k)}
+T_r(qk)=qT(k)
 $$
 
-Since the scaling map is a bijection,
+All three residue classes satisfy the same scaling identity.
+
+Therefore,
 
 $$
-T_r=S_r\circ T\circ S_r^{-1}
+T_r(S_r(k))=S_r(T(k))
 $$
 
-This completes the proof.
+Since the scaling transformation is bijective,
 
-## 22. Commutative Diagram
+$$
+\boxed{T_r=S_r\circ T\circ S_r^{-1}}
+$$
 
-The conjugacy can be represented by the following diagram.
+The theorem is proved.
 
-    Base state k -------- T --------> T(k)
-         |                              |
-         | S_r                          | S_r
-         v                              v
-    Scaled state 4^r k --- T_r ---> 4^r T(k)
+---
 
-Both routes produce exactly the same state.
+## 23. Exact Iteration Identity
 
-Scaling before iteration is equivalent to iteration before scaling.
+The one-step conjugacy extends to every nonnegative iteration index j.
 
-## 23. Exact All-Iterate Conjugacy
-
-**Theorem 2 — Iterate identity.**
-
-For every nonnegative integer r, every positive integer k, and every nonnegative iteration index j,
+The resulting identity is
 
 $$
 \boxed{T_r^j(4^r k)=4^r T^j(k)}
 $$
 
-The entire scaled trajectory is obtained by multiplying every base trajectory state by the scaling factor.
+This formula holds for every positive integer k and every nonnegative integer r.
 
-This identity applies to finite and infinite trajectories.
+### Proof by induction
 
-## 24. Inductive Proof of the Iterate Identity
-
-For zero iterations,
+For the initial iteration,
 
 $$
 T_r^0(4^r k)=4^r k
+$$
+
+and
+
+$$
+4^r T^0(k)=4^r k
 $$
 
 Assume that
@@ -800,14 +1296,22 @@ $$
 Applying the one-step conjugacy gives
 
 $$
+T_r^{j+1}(4^r k)=4^r T(T^j(k))
+$$
+
+Therefore,
+
+$$
 T_r^{j+1}(4^r k)=4^r T^{j+1}(k)
 $$
 
-The identity follows by mathematical induction for every nonnegative iteration index.
+Induction completes the proof.
 
-## 25. Exact Orbit Correspondence
+---
 
-Let the base trajectory be
+## 24. Complete Orbit Correspondence
+
+Let the base orbit be
 
 $$
 k_0=k
@@ -817,7 +1321,7 @@ $$
 k_{j+1}=T(k_j)
 $$
 
-Define the corresponding scaled trajectory by
+Define the corresponding scaled orbit by
 
 $$
 n_0=4^r k
@@ -827,108 +1331,66 @@ $$
 n_{j+1}=T_r(n_j)
 $$
 
-The all-iterate conjugacy gives
+The iterate identity gives
 
 $$
 \boxed{n_j=4^r k_j}
 $$
 
-for every iteration index.
+for every nonnegative iteration index.
 
-In orbit notation,
+Thus the entire scaled trajectory is obtained by multiplying every base trajectory state by the same factor.
 
-$$
-\boxed{\mathrm{Orb}_{T_r}(4^r k)=4^r\mathrm{Orb}_T(k)}
-$$
-
-The order of states, branch sequence, and iteration indices are preserved exactly.
-
-## 26. Explicit Scaled Map Examples
-
-Consider the base trajectory
+The normalized orbit satisfies
 
 $$
-7\to9\to3\to1
+\boxed{\frac{n_j}{4^r}=k_j}
 $$
 
-At scaling level one,
+No approximation is involved.
+
+---
+
+## 25. Preservation of Residue-Class Itineraries
+
+For every corresponding pair of orbit states,
 
 $$
-28\to36\to12\to4
+n_j=4^r k_j
 $$
 
-At scaling level two,
+Since the scaling factor is congruent to one modulo three,
 
 $$
-112\to144\to48\to16
+\boxed{n_j\equiv k_j\pmod3}
 $$
 
-At scaling level three,
+Therefore, the complete sequence of residue classes is preserved.
+
+The base and scaled trajectories select corresponding arithmetic branches at every iteration.
+
+The scaling transformation preserves:
+
+- Division-branch positions.
+- Negative-affine-branch positions.
+- Positive-affine-branch positions.
+- Complete symbolic branch words.
+- The number of occurrences of each branch in corresponding finite orbit segments.
+
+---
+
+## 26. The Scaled Fixed-Point Attractor
+
+The base fixed point satisfies
 
 $$
-448\to576\to192\to64
+T(1)=1
 $$
 
-At scaling level four,
+By conjugacy,
 
 $$
-1792\to2304\to768\to256
-$$
-
-| r | Starting state | Maximum state | Terminal state | Steps |
-|---:|---:|---:|---:|---:|
-| 0 | 7 | 9 | 1 | 3 |
-| 1 | 28 | 36 | 4 | 3 |
-| 2 | 112 | 144 | 16 | 3 |
-| 3 | 448 | 576 | 64 | 3 |
-| 4 | 1792 | 2304 | 256 | 3 |
-
-The absolute state values change.
-
-The number of iterations remains unchanged.
-
-## 27. A Second Explicit Scaled Trajectory
-
-Consider the base trajectory
-
-$$
-11\to15\to5\to7\to9\to3\to1
-$$
-
-At scaling level one,
-
-$$
-44\to60\to20\to28\to36\to12\to4
-$$
-
-At scaling level two,
-
-$$
-176\to240\to80\to112\to144\to48\to16
-$$
-
-At scaling level three,
-
-$$
-704\to960\to320\to448\to576\to192\to64
-$$
-
-Every corresponding trajectory has six iterations before reaching its fixed-point attractor.
-
-The complete branch sequence remains unchanged.
-
-## 28. The Scaled Fixed-Point Attractor
-
-The base fixed point is transported by the scaling bijection to
-
-$$
-\boxed{n=4^r}
-$$
-
-Direct verification gives
-
-$$
-T_r(4^r)=\frac{4\cdot4^r-4^r}{3}
+T_r(4^r)=4^r T(1)
 $$
 
 Therefore,
@@ -937,9 +1399,15 @@ $$
 \boxed{T_r(4^r)=4^r}
 $$
 
-Since the base map has exactly one positive fixed point, conjugacy implies that the scaled map has exactly one fixed point inside its specified domain.
+The corresponding fixed-point orbit is
 
-| r | Scaled fixed point |
+$$
+\boxed{4^r\to4^r}
+$$
+
+The first scaled fixed points are:
+
+| r | Fixed point |
 |---:|---:|
 | 0 | 1 |
 | 1 | 4 |
@@ -950,232 +1418,550 @@ Since the base map has exactly one positive fixed point, conjugacy implies that 
 | 6 | 4,096 |
 | 7 | 16,384 |
 | 8 | 65,536 |
+| 9 | 262,144 |
+| 10 | 1,048,576 |
 
-The existence and uniqueness of these fixed points are exact mathematical results.
+Because the base map has exactly one positive fixed point, every scaled map also has exactly one fixed point in its corresponding domain.
 
-Universal capture by these fixed points remains conjectural.
+---
 
-## 29. Exact Cycle Preservation
+## 27. Preservation of Periodic Orbits
 
-Suppose a positive base state satisfies
+Suppose a base state belongs to a periodic orbit of period L.
 
-$$
-T^m(k)=k
-$$
-
-for some positive integer m.
-
-The all-iterate identity gives
+Then
 
 $$
-T_r^m(4^r k)=4^r T^m(k)
+T^L(k)=k
+$$
+
+Applying the iterate identity gives
+
+$$
+T_r^L(4^r k)=4^r T^L(k)
 $$
 
 Therefore,
+
+$$
+\boxed{T_r^L(4^r k)=4^r k}
+$$
+
+Conversely, if a scaled state is periodic, dividing its orbit by the scaling factor produces a periodic base orbit.
+
+Thus every periodic orbit of the scaled system corresponds to exactly one periodic orbit of the base system.
+
+The scaling construction cannot independently create additional periodic orbits.
+
+However, if an additional periodic orbit exists in the base system, corresponding scaled copies must exist at every scaling level.
+
+---
+
+## 28. Preservation of Minimal Periods
+
+Suppose the minimal period of k under the base map is L.
+
+The corresponding scaled state satisfies
+
+$$
+T_r^L(4^r k)=4^r k
+$$
+
+Assume that the scaled state has a smaller positive period m.
+
+Then
 
 $$
 T_r^m(4^r k)=4^r k
 $$
 
-Conversely, suppose an admissible scaled state satisfies
-
-$$
-T_r^m(n)=n
-$$
-
-Writing
-
-$$
-n=4^r k
-$$
-
-and applying conjugacy gives
+Using the iterate identity,
 
 $$
 4^r T^m(k)=4^r k
 $$
 
-Division by the scaling factor yields
+Dividing by the positive scaling factor gives
 
 $$
 T^m(k)=k
 $$
 
-Consequently, every base periodic orbit corresponds to exactly one scaled periodic orbit, and every scaled periodic orbit corresponds to a base periodic orbit.
+This contradicts the minimality of L.
 
-## 30. Preservation of Minimal Periods
+Consequently, the minimal periods are identical.
 
-Suppose a base periodic state has minimal period m.
+$$
+\boxed{L_r(4^r k)=L_0(k)}
+$$
 
-Its scaled image returns to itself after m iterations.
+---
 
-If the scaled image returned after fewer positive iterations, applying the inverse scaling bijection would produce a shorter base period.
+## 29. Definition and Preservation of Stopping Time
 
-This would contradict the minimality of m.
+For a base trajectory that reaches one, define its first hitting time by
+
+$$
+\tau_0(k)=\min\{j\geq0:T^j(k)=1\}
+$$
+
+For the corresponding scaled trajectory, define
+
+$$
+\tau_r(n)=\min\{j\geq0:T_r^j(n)=4^r\}
+$$
+
+Using exact conjugacy,
+
+$$
+T_r^j(4^r k)=4^r
+$$
+
+if and only if
+
+$$
+T^j(k)=1
+$$
+
+The sets of hitting indices are therefore identical.
 
 Consequently,
 
 $$
-\boxed{m_r=m_0}
+\boxed{\tau_r(4^r k)=\tau_0(k)}
 $$
 
-Every minimal cycle period is preserved exactly.
+The identity also holds with infinite stopping times if neither corresponding trajectory reaches its fixed point.
 
-This result applies to the known fixed point and to any hypothetical additional periodic orbit.
+The stopping-time sequence is preserved exactly under normalization.
 
-## 31. Conjugacy Between Arbitrary Scaling Levels
+---
 
-Let p and r be two nonnegative scaling exponents.
+## 30. Scaled Copies of OEIS A185023
 
-Define
+Define the scaled stopping-time function on the domain of multiples of the scaling factor.
 
-$$
-\Psi_{p,r}=S_r\circ S_p^{-1}
-$$
-
-For a state in the domain indexed by p,
+For every corresponding starting value,
 
 $$
-\Psi_{p,r}(n)=\frac{4^r n}{4^p}
+a_r(4^r k)=a(k)
 $$
 
-This expression is an integer on the specified domain.
-
-The corresponding transformations satisfy
+Hence,
 
 $$
-\boxed{T_r\circ\Psi_{p,r}=\Psi_{p,r}\circ T_p}
+\boxed{a_r(4^r k)=a_0(k)}
 $$
 
-Therefore, every pair of members of the scaled family is algebraically conjugate.
+The numerical stopping-time sequence remains unchanged when indexed by the normalized positive integer k.
 
-This is a direct consequence of the base conjugacy theorem.
+| Normalized starting value | Base stopping time | r = 1 starting value | Scaled stopping time |
+|---:|---:|---:|---:|
+| 1 | 0 | 4 | 0 |
+| 2 | 2 | 8 | 2 |
+| 3 | 1 | 12 | 1 |
+| 4 | 5 | 16 | 5 |
+| 5 | 4 | 20 | 4 |
+| 6 | 3 | 24 | 3 |
+| 7 | 3 | 28 | 3 |
+| 8 | 7 | 32 | 7 |
+| 9 | 2 | 36 | 2 |
+| 10 | 21 | 40 | 21 |
 
-## 32. The Original Map Is Not the Scaled Map
+The scaled family is mathematically related to OEIS A185023 through exact conjugacy.
 
-A fundamental distinction must be maintained between
+No separate OEIS registration is claimed for each scaling level.
 
-$$
-T_r(4^r k)
-$$
+---
 
-and
+## 31. Representative Scaled Trajectories
 
-$$
-T(4^r k)
-$$
-
-The first expression applies the induced scaled map.
-
-The second expression applies the original unscaled map directly to a scaled input.
-
-Although
-
-$$
-T_r(4^r k)=4^r T(k)
-$$
-
-the corresponding identity for the original map is generally false.
-
-The unscaled map retains its original additive corrections of minus one and plus one.
-
-The scaled map uses corrections of minus the scaling factor and plus the scaling factor.
-
-This difference produces an exact additive discrepancy.
-
-## 33. Constant-Term Relation: Zero Residue Branch
-
-Let
+Consider the base trajectory
 
 $$
-k\equiv0\pmod3
+8\to11\to15\to5\to7\to9\to3\to1
+$$
+
+At scaling level one,
+
+$$
+32\to44\to60\to20\to28\to36\to12\to4
+$$
+
+At scaling level two,
+
+$$
+128\to176\to240\to80\to112\to144\to48\to16
+$$
+
+At scaling level three,
+
+$$
+512\to704\to960\to320
+$$
+
+$$
+320\to448\to576\to192\to64
+$$
+
+Every corresponding trajectory has seven elementary iterations.
+
+| r | Starting value | Terminal value | Stopping time | Maximum state |
+|---:|---:|---:|---:|---:|
+| 0 | 8 | 1 | 7 | 15 |
+| 1 | 32 | 4 | 7 | 60 |
+| 2 | 128 | 16 | 7 | 240 |
+| 3 | 512 | 64 | 7 | 960 |
+| 4 | 2,048 | 256 | 7 | 3,840 |
+| 5 | 8,192 | 1,024 | 7 | 15,360 |
+
+These examples illustrate exact state scaling and exact stopping-time invariance.
+
+---
+
+## 32. Preservation of First-Descent Times
+
+The following is an additional consequence of the exact orbit identity.
+
+Define the first-descent time as the first positive iteration at which the orbit becomes smaller than its starting value.
+
+For the base map,
+
+$$
+\sigma_0(k)=\min\{j\geq1:T^j(k)\lt k\}
+$$
+
+For the scaled map,
+
+$$
+\sigma_r(n)=\min\{j\geq1:T_r^j(n)\lt n\}
+$$
+
+Since multiplication by a positive scaling factor preserves strict inequalities,
+
+$$
+T_r^j(4^r k)\lt4^r k
+$$
+
+if and only if
+
+$$
+T^j(k)\lt k
+$$
+
+Consequently,
+
+$$
+\boxed{\sigma_r(4^r k)=\sigma_0(k)}
+$$
+
+If no first descent exists, both corresponding first-descent times are infinite.
+
+This is a derived structural consequence, rather than an additional independently reported computational record.
+
+---
+
+## 33. Scaling of Maximum Intermediate Values
+
+For a base orbit reaching one, define the maximum intermediate value by
+
+$$
+M_0(k)=\max_{0\leq j\leq\tau_0(k)}T^j(k)
+$$
+
+For the corresponding scaled orbit,
+
+$$
+M_r(n)=\max_{0\leq j\leq\tau_r(n)}T_r^j(n)
+$$
+
+By exact orbit correspondence,
+
+$$
+M_r(4^r k)=\max_{0\leq j\leq\tau_0(k)}4^r T^j(k)
+$$
+
+The positive constant can be taken outside the maximum.
+
+Therefore,
+
+$$
+\boxed{M_r(4^r k)=4^r M_0(k)}
+$$
+
+The iteration indices at which the maximum is attained are unchanged.
+
+Absolute maximum intermediate values scale linearly with the scaling factor.
+
+---
+
+## 34. Preservation of Normalized Orbit Geometry
+
+For every corresponding orbit state,
+
+$$
+\frac{T_r^j(4^r k)}{4^r k}
+=
+\frac{T^j(k)}{k}
+$$
+
+Consequently,
+
+$$
+\boxed{\frac{M_r(4^r k)}{4^r k}=\frac{M_0(k)}{k}}
+$$
+
+The normalized peak-to-start ratio is invariant.
+
+The scaling changes the absolute numerical size of the orbit but does not change its relative geometry.
+
+Expansion factors, contraction factors, and relative excursions are preserved.
+
+---
+
+## 35. Preservation of Functional Graph Structure
+
+The base map defines a directed functional graph whose vertices are positive integers.
+
+Every vertex has one outgoing edge,
+
+$$
+k\to T(k)
+$$
+
+The corresponding scaled graph has vertices in the domain of positive multiples of the scaling factor.
+
+Its edges are
+
+$$
+4^r k\to T_r(4^r k)
+$$
+
+Using conjugacy,
+
+$$
+4^r k\to4^r T(k)
+$$
+
+Therefore,
+
+$$
+k\to T(k)
+$$
+
+corresponds exactly to
+
+$$
+4^r k\to4^r T(k)
+$$
+
+The scaling bijection is a directed functional graph isomorphism.
+
+All incoming and outgoing edge relationships are preserved.
+
+---
+
+## 36. Exact Inverse Branches of the Base Map
+
+The inverse branches can be derived directly from the quotient-based representation.
+
+Let y be a positive target state.
+
+### Division predecessor
+
+From
+
+$$
+T(x)=\frac x3=y
+$$
+
+we obtain
+
+$$
+\boxed{x=3y}
+$$
+
+This predecessor exists for every positive target y.
+
+### Negative affine predecessor
+
+From
+
+$$
+\frac{4x-1}{3}=y
+$$
+
+we obtain
+
+$$
+\boxed{x=\frac{3y+1}{4}}
+$$
+
+This is an integer precisely when
+
+$$
+y\equiv1\pmod4
+$$
+
+### Positive affine predecessor
+
+From
+
+$$
+\frac{4x+1}{3}=y
+$$
+
+we obtain
+
+$$
+\boxed{x=\frac{3y-1}{4}}
+$$
+
+This is an integer precisely when
+
+$$
+y\equiv3\pmod4
+$$
+
+The resulting predecessor structure is:
+
+| Target residue modulo 4 | Division predecessor | Additional affine predecessor |
+|---:|---|---|
+| 0 | 3y | None |
+| 1 | 3y | (3y + 1) / 4 |
+| 2 | 3y | None |
+| 3 | 3y | (3y - 1) / 4 |
+
+These inverse formulas are supplementary deductions from the base branch definitions.
+
+---
+
+## 37. Inverse-Tree Transport to the Scaled Domains
+
+Let the scaled target be
+
+$$
+w=4^r y
+$$
+
+The division predecessor is
+
+$$
+\boxed{x=3w}
+$$
+
+The negative affine predecessor is
+
+$$
+\boxed{x=\frac{3w+4^r}{4}}
+$$
+
+provided that the normalized target satisfies
+
+$$
+y\equiv1\pmod4
+$$
+
+The positive affine predecessor is
+
+$$
+\boxed{x=\frac{3w-4^r}{4}}
+$$
+
+provided that
+
+$$
+y\equiv3\pmod4
+$$
+
+The normalized target conditions are essential for ensuring membership in the scaled domain.
+
+Define the base predecessor set by
+
+$$
+P_0(y)=\{k\in\mathbb{N}:T(k)=y\}
+$$
+
+Define the scaled predecessor set by
+
+$$
+P_r(w)=\{n\in D_r:T_r(n)=w\}
 $$
 
 Then
 
 $$
-T(4^r k)=\frac{4^r k}{3}
+\boxed{P_r(4^r y)=4^r P_0(y)}
 $$
 
-Therefore,
+Here multiplication of a set by a positive integer means multiplication of every element by that integer.
+
+All inverse trees are transported exactly by the scaling bijection.
+
+---
+
+## 38. Examples of Immediate Predecessors
+
+For the base target one,
 
 $$
-\boxed{T(4^r k)=4^r T(k)}
+P_0(1)=\{1,3\}
 $$
 
-In the division branch, the scaled and unscaled transformations agree.
-
-There is no additive discrepancy.
-
-## 34. Constant-Term Relation: Negative Affine Branch
-
-Let
+For the base target two,
 
 $$
-k\equiv1\pmod3
+P_0(2)=\{6\}
 $$
 
-The original map applied to the scaled input gives
+For the base target three,
 
 $$
-T(4^r k)=\frac{4^{r+1}k-1}{3}
+P_0(3)=\{2,9\}
 $$
 
-On the other hand,
+For the base target five,
 
 $$
-4^r T(k)=\frac{4^{r+1}k-4^r}{3}
+P_0(5)=\{4,15\}
 $$
 
-Subtracting these expressions gives
+At scaling level one,
 
 $$
-T(4^r k)-4^r T(k)=\frac{4^r-1}{3}
+P_1(4)=\{4,12\}
 $$
 
-Consequently,
-
 $$
-\boxed{T(4^r k)=4^r T(k)+\frac{4^r-1}{3}}
+P_1(8)=\{24\}
 $$
 
-The unscaled map introduces a positive additive discrepancy relative to the conjugate scaled map.
-
-## 35. Constant-Term Relation: Positive Affine Branch
-
-Let
-
 $$
-k\equiv2\pmod3
+P_1(12)=\{8,36\}
 $$
 
-The original map gives
-
 $$
-T(4^r k)=\frac{4^{r+1}k+1}{3}
+P_1(20)=\{16,60\}
 $$
 
-The scaled base result is
+| Base target | Base predecessors | Scaled target at r = 1 | Scaled predecessors |
+|---:|---|---:|---|
+| 1 | 1, 3 | 4 | 4, 12 |
+| 2 | 6 | 8 | 24 |
+| 3 | 2, 9 | 12 | 8, 36 |
+| 5 | 4, 15 | 20 | 16, 60 |
+
+---
+
+## 39. The Constant-Term Discrepancy of the Unscaled Map
+
+The original map applied directly to a scaled input must be distinguished from the induced scaled map.
+
+In general,
 
 $$
-4^r T(k)=\frac{4^{r+1}k+4^r}{3}
+T(4^r k)\neq4^r T(k)
 $$
-
-Subtracting yields
-
-$$
-T(4^r k)-4^r T(k)=-\frac{4^r-1}{3}
-$$
-
-Therefore,
-
-$$
-\boxed{T(4^r k)=4^r T(k)-\frac{4^r-1}{3}}
-$$
-
-The unscaled map introduces a negative additive discrepancy relative to the conjugate scaled map.
-
-## 36. Complete Constant-Term Discrepancy
 
 Define
 
@@ -1183,41 +1969,147 @@ $$
 \delta_r=\frac{4^r-1}{3}
 $$
 
-This is an integer because
+Since the numerator is divisible by three, this discrepancy is an integer.
+
+For the division branch,
 
 $$
-4^r\equiv1\pmod3
+T(4^r k)=4^r T(k)
 $$
 
-The exact relation is summarized below.
-
-| Normalized residue modulo 3 | Unscaled result |
-|---:|---|
-| 0 | Scaled result |
-| 1 | Scaled result plus δᵣ |
-| 2 | Scaled result minus δᵣ |
-
-Equivalently,
+when
 
 $$
-T(4^r k)-T_r(4^r k)=0
+k\equiv0\pmod3
 $$
 
-for the zero residue branch,
+For the negative affine branch,
 
 $$
-T(4^r k)-T_r(4^r k)=\delta_r
+\boxed{T(4^r k)=4^r T(k)+\delta_r}
 $$
 
-for the first nonzero residue branch, and
+when
 
 $$
-T(4^r k)-T_r(4^r k)=-\delta_r
+k\equiv1\pmod3
 $$
 
-for the second nonzero residue branch.
+For the positive affine branch,
 
-| r | Scaling factor | Absolute discrepancy |
+$$
+\boxed{T(4^r k)=4^r T(k)-\delta_r}
+$$
+
+when
+
+$$
+k\equiv2\pmod3
+$$
+
+The discrepancy originates from the difference between the original correction of magnitude one and the scaled correction of magnitude 4ʳ.
+
+---
+
+## 40. Derivation of the Constant-Term Discrepancy
+
+For the negative affine branch,
+
+$$
+T(4^r k)=\frac{4^{r+1}k-1}{3}
+$$
+
+Meanwhile,
+
+$$
+4^r T(k)=\frac{4^{r+1}k-4^r}{3}
+$$
+
+Subtracting gives
+
+$$
+T(4^r k)-4^r T(k)=\frac{4^r-1}{3}
+$$
+
+For the positive affine branch,
+
+$$
+T(4^r k)=\frac{4^{r+1}k+1}{3}
+$$
+
+and
+
+$$
+4^r T(k)=\frac{4^{r+1}k+4^r}{3}
+$$
+
+Subtracting gives
+
+$$
+T(4^r k)-4^r T(k)=-\frac{4^r-1}{3}
+$$
+
+The division branch has zero discrepancy.
+
+This establishes the complete constant-term relation.
+
+---
+
+## 41. Failure of Lattice Preservation Under the Original Map
+
+For every positive scaling exponent,
+
+$$
+0\lt\delta_r\lt4^r
+$$
+
+Consequently, the discrepancy is nonzero and is not divisible by the scaling factor.
+
+For states selecting either affine branch, the original unscaled map therefore leaves the scaled lattice.
+
+For example, at scaling level one,
+
+$$
+T(4)=5
+$$
+
+but
+
+$$
+T_1(4)=4
+$$
+
+The original output five is not a multiple of four.
+
+At scaling level two,
+
+$$
+T(16)=21
+$$
+
+but
+
+$$
+T_2(16)=16
+$$
+
+The original output 21 is not a multiple of 16.
+
+Therefore, the original map does not preserve the scaled domain for positive scaling exponents.
+
+The induced map preserves the domain exactly.
+
+---
+
+## 42. Numerical Values of the Constant-Term Discrepancy
+
+The discrepancy is
+
+$$
+\delta_r=\frac{4^r-1}{3}
+$$
+
+| r | Scaling factor | Discrepancy |
 |---:|---:|---:|
 | 0 | 1 | 0 |
 | 1 | 4 | 1 |
@@ -1227,499 +2119,35 @@ for the second nonzero residue branch.
 | 5 | 1,024 | 341 |
 | 6 | 4,096 | 1,365 |
 | 7 | 16,384 | 5,461 |
+| 8 | 65,536 | 21,845 |
+| 9 | 262,144 | 87,381 |
+| 10 | 1,048,576 | 349,525 |
 
-The discrepancy also satisfies the recurrence
+For positive r, the discrepancy can also be expressed as a geometric sum.
+
+$$
+\boxed{\delta_r=\sum_{i=0}^{r-1}4^i}
+$$
+
+The discrepancy sequence satisfies
 
 $$
 \delta_{r+1}=4\delta_r+1
 $$
 
-with
+with initial value
 
 $$
 \delta_0=0
 $$
 
-## 37. Why the Unscaled Map Does Not Preserve the Lattice
+---
 
-For every positive scaling exponent,
+## 43. Generalization Beyond Powers of Four
 
-$$
-0\lt\delta_r\lt4^r
-$$
+The structural construction can be extended to other positive scaling factors.
 
-Therefore, the discrepancy is nonzero and is not divisible by the scaling factor.
-
-For a normalized state in either nonzero residue class, the unscaled result differs from a multiple of the scaling factor by this nonzero discrepancy.
-
-Consequently, the unscaled result lies outside the scaled lattice.
-
-Thus, for positive r,
-
-$$
-\boxed{T(D_r)\not\subseteq D_r}
-$$
-
-By contrast,
-
-$$
-\boxed{T_r(D_r)\subseteq D_r}
-$$
-
-The induced scaled map is necessary to obtain an invariant arithmetic lattice.
-
-## 38. Explicit Comparison of Scaled and Unscaled Dynamics
-
-At scaling level one, the scaling factor is four.
-
-Consider the admissible scaled states 4, 8, and 12.
-
-| State | Original map T | Scaled map T₁ | Difference |
-|---:|---:|---:|---:|
-| 4 | 5 | 4 | +1 |
-| 8 | 11 | 12 | -1 |
-| 12 | 4 | 4 | 0 |
-
-At scaling level two, the scaling factor is sixteen.
-
-| State | Original map T | Scaled map T₂ | Difference |
-|---:|---:|---:|---:|
-| 16 | 21 | 16 | +5 |
-| 32 | 43 | 48 | -5 |
-| 48 | 16 | 16 | 0 |
-
-These examples demonstrate that the two transformations are genuinely different when evaluated at the same scaled input.
-
-Their distinction is central to the structural analysis.
-
-## 39. Branch-Sequence Invariance
-
-Let corresponding trajectories satisfy
-
-$$
-n_j=4^r k_j
-$$
-
-Since
-
-$$
-4^r\equiv1\pmod3
-$$
-
-we obtain
-
-$$
-n_j\equiv k_j\pmod3
-$$
-
-at every iteration.
-
-Therefore, the complete sequence of residue classes is preserved.
-
-The division, negative affine, and positive affine branches occur at identical iteration indices.
-
-The number of occurrences of each branch over any matched finite trajectory segment is unchanged.
-
-This is an exact consequence of the conjugacy and residue-preservation identities.
-
-## 40. Stopping-Time Definition
-
-The terminal stopping time of a base state is the first iteration at which the trajectory reaches one.
-
-Denote this quantity by
-
-$$
-\tau(k)
-$$
-
-It is the smallest nonnegative integer j satisfying
-
-$$
-T^j(k)=1
-$$
-
-If no such iteration exists, the stopping time may be defined as infinity.
-
-For the scaled map, define
-
-$$
-\tau_r(n)
-$$
-
-as the first iteration at which the trajectory reaches the scaled fixed point.
-
-Thus the target state is
-
-$$
-4^r
-$$
-
-rather than one.
-
-## 41. Exact Stopping-Time Invariance
-
-By the all-iterate identity,
-
-$$
-T_r^j(4^r k)=4^r T^j(k)
-$$
-
-The equality
-
-$$
-T_r^j(4^r k)=4^r
-$$
-
-holds exactly when
-
-$$
-T^j(k)=1
-$$
-
-Therefore,
-
-$$
-\boxed{\tau_r(4^r k)=\tau(k)}
-$$
-
-The first hitting time is preserved exactly.
-
-This result also preserves infinite stopping times.
-
-Increasing the scaling exponent does not increase the number of iterations required by a corresponding trajectory.
-
-## 42. First-Descent Stopping Time
-
-A useful additional orbit statistic is the first-descent stopping time.
-
-For a base starting value k, this is the first positive iteration at which
-
-$$
-T^j(k)\lt k
-$$
-
-The corresponding scaled condition is
-
-$$
-T_r^j(4^r k)\lt4^r k
-$$
-
-Since multiplication by a positive integer preserves strict inequalities, these conditions are equivalent.
-
-Consequently,
-
-$$
-\boxed{\sigma_r(4^r k)=\sigma(k)}
-$$
-
-where sigma denotes the first-descent stopping time.
-
-This is an additional consequence of exact orbit conjugacy.
-
-First descent and terminal stopping time are distinct quantities.
-
-## 43. Scaling of First-Lower Values
-
-Suppose the first-descent stopping time exists.
-
-Define the first-lower base state by
-
-$$
-L(k)=T^{\sigma(k)}(k)
-$$
-
-The corresponding scaled first-lower state is
-
-$$
-L_r(4^r k)=T_r^{\sigma_r(4^r k)}(4^r k)
-$$
-
-Using stopping-time invariance and all-iterate conjugacy gives
-
-$$
-\boxed{L_r(4^r k)=4^r L(k)}
-$$
-
-The iteration at which the first descent occurs is unchanged.
-
-The first-lower state itself is multiplied by the scaling factor.
-
-## 44. Scaling of Maximum Intermediate Values
-
-For a finite base orbit segment containing j iterations, define
-
-$$
-P(k;j)=\max_{0\leq i\leq j}T^i(k)
-$$
-
-For the corresponding scaled orbit,
-
-$$
-P_r(4^r k;j)=\max_{0\leq i\leq j}T_r^i(4^r k)
-$$
-
-Using the all-iterate identity,
-
-$$
-\boxed{P_r(4^r k;j)=4^r P(k;j)}
-$$
-
-In particular, the maximum intermediate value before first arrival at the attractor is multiplied by the scaling factor.
-
-This exact identity transfers the published maximum-peak record to every corresponding scaled finite domain.
-
-## 45. Normalized Orbit-Profile Invariance
-
-Corresponding trajectory states satisfy
-
-$$
-n_j=4^r k_j
-$$
-
-The starting values satisfy
-
-$$
-n_0=4^r k_0
-$$
-
-Therefore,
-
-$$
-\boxed{\frac{n_j}{n_0}=\frac{k_j}{k_0}}
-$$
-
-The complete normalized orbit profile is invariant.
-
-The normalized maximum growth ratio is also preserved:
-
-$$
-\boxed{\frac{P_r(4^r k;j)}{4^r k}=\frac{P(k;j)}k}
-$$
-
-Scaling changes the absolute numerical magnitudes but does not change the relative growth of corresponding trajectories.
-
-## 46. Preservation of Peak Iteration Indices
-
-Multiplication by a positive constant preserves the ordering of all corresponding orbit states.
-
-Consequently, every iteration index at which the maximum state occurs is preserved.
-
-If the first occurrence of the maximum is used as the record convention, that first occurrence is also preserved.
-
-Thus both the normalized peak magnitude and its location within the trajectory are invariant.
-
-This is a direct mathematical consequence of the exact scaling identity.
-
-## 47. Complete Orbit-Statistic Transformation Table
-
-| Statistic | Effect of scaling |
-|---|---|
-| Starting value | Multiplied by 4ʳ |
-| State at iteration j | Multiplied by 4ʳ |
-| Residue modulo 3 | Unchanged |
-| Branch sequence | Unchanged |
-| Branch occurrence counts | Unchanged |
-| Affine correction magnitude | Multiplied by 4ʳ |
-| Minimal cycle period | Unchanged |
-| Terminal stopping time | Unchanged |
-| First-descent stopping time | Unchanged |
-| First-lower state | Multiplied by 4ʳ |
-| Maximum intermediate value | Multiplied by 4ʳ |
-| Peak iteration indices | Unchanged |
-| Normalized orbit profile | Unchanged |
-| Peak/start ratio | Unchanged |
-| Fixed-point attractor | Multiplied by 4ʳ |
-| Number of corresponding finite starts | Unchanged |
-| Capture or noncapture | Preserved |
-
-These identities distinguish quantities measured in the state space from quantities measured in iteration time.
-
-## 48. Exact Base Inverse Branches
-
-The following inverse-branch analysis is an elementary extension of the base arithmetic formulas.
-
-Suppose
-
-$$
-T(k)=z
-$$
-
-The division branch gives the predecessor
-
-$$
-\boxed{k=3z}
-$$
-
-This predecessor exists for every positive target z.
-
-The negative affine branch gives
-
-$$
-3z=4k-1
-$$
-
-Therefore,
-
-$$
-\boxed{k=\frac{3z+1}{4}}
-$$
-
-The positive affine branch gives
-
-$$
-3z=4k+1
-$$
-
-Therefore,
-
-$$
-\boxed{k=\frac{3z-1}{4}}
-$$
-
-The affine predecessors exist only when their corresponding quotients are positive integers.
-
-## 49. Modular Classification of Inverse Branches
-
-For the negative affine predecessor, integrality requires
-
-$$
-3z+1\equiv0\pmod4
-$$
-
-Equivalently,
-
-$$
-z\equiv1\pmod4
-$$
-
-For the positive affine predecessor, integrality requires
-
-$$
-3z-1\equiv0\pmod4
-$$
-
-Equivalently,
-
-$$
-z\equiv3\pmod4
-$$
-
-The complete inverse classification is:
-
-| Target residue modulo 4 | Division predecessor | Additional affine predecessor |
-|---:|---|---|
-| 0 | 3z | None |
-| 1 | 3z | (3z + 1)/4 |
-| 2 | 3z | None |
-| 3 | 3z | (3z - 1)/4 |
-
-Every positive target has at least one predecessor.
-
-Odd targets have two predecessors.
-
-Even targets have exactly one predecessor.
-
-The required source residue modulo three follows automatically from the inverse affine equation.
-
-## 50. Exact Scaled Inverse Branches
-
-Let the scaled target be
-
-$$
-w=4^r z
-$$
-
-The division predecessor is
-
-$$
-\boxed{n=3w}
-$$
-
-The negative affine predecessor is
-
-$$
-\boxed{n=\frac{3w+4^r}{4}}
-$$
-
-The positive affine predecessor is
-
-$$
-\boxed{n=\frac{3w-4^r}{4}}
-$$
-
-Substituting the normalized target gives
-
-$$
-n=4^r\frac{3z+1}{4}
-$$
-
-or
-
-$$
-n=4^r\frac{3z-1}{4}
-$$
-
-The normalized quotient must be a positive integer.
-
-For positive scaling exponents, the unnormalized target is divisible by four.
-
-Therefore, the inverse-branch classification must use the normalized target z rather than the unnormalized target w.
-
-## 51. Exact Transport of Inverse Trees
-
-Let the predecessor set of a base state z be denoted by
-
-$$
-\mathrm{Pred}(z)
-$$
-
-Let the corresponding scaled predecessor set be denoted by
-
-$$
-\mathrm{Pred}_r(4^r z)
-$$
-
-The inverse-branch correspondence gives
-
-$$
-\boxed{\mathrm{Pred}_r(4^r z)=4^r\mathrm{Pred}(z)}
-$$
-
-Here multiplication of a set means multiplication of every member by the scaling factor.
-
-Every base inverse edge corresponds to exactly one scaled inverse edge.
-
-Every scaled inverse edge inside the specified domain corresponds to exactly one base inverse edge.
-
-Consequently, the directed functional graphs are isomorphic.
-
-The inverse structure rooted at the fixed point is transported exactly, including its fixed-point self-loop.
-
-## 52. Attractor Basin Transport
-
-Let B denote the set of positive base states whose trajectories eventually reach one.
-
-Let the corresponding scaled basin be denoted by
-
-$$
-B_r
-$$
-
-The all-iterate identity gives
-
-$$
-\boxed{B_r=4^r B}
-$$
-
-A base state belongs to the reaching-one basin exactly when its scaled copy belongs to the reaching-4ʳ basin.
-
-The same correspondence applies to states that do not reach the displayed fixed point.
-
-The basin transport theorem does not prove that the base basin contains every positive integer.
-
-## 53. Generalization Beyond Powers of Four
-
-The structural argument extends to any positive integer q satisfying
+Let q be a positive integer satisfying
 
 $$
 q\equiv1\pmod3
@@ -1737,186 +2165,255 @@ $$
 S_q(k)=qk
 $$
 
-The induced map is
+The corresponding induced map is
 
 $$
 T_q(qk)=qT(k)
 $$
 
-The explicit branch formulas are
-
-$$
-T_q(n)=\frac n3,\qquad n\equiv0\pmod3
-$$
-
-$$
-T_q(n)=\frac{4n-q}{3},\qquad n\equiv1\pmod3
-$$
-
-$$
-T_q(n)=\frac{4n+q}{3},\qquad n\equiv2\pmod3
-$$
-
-Consequently,
+The conjugacy relation is
 
 $$
 \boxed{T_q=S_q\circ T\circ S_q^{-1}}
 $$
 
-The powers of four are a particularly natural subfamily because the multiplier four is already present in the base affine branches.
+The congruence condition ensures that multiplication by q preserves the original residue-class labels.
 
-## 54. Distinction Between Abstract and Residue-Preserving Scaling
-
-For any positive integer q, an abstract conjugate map can be defined by
+The explicit affine branches are
 
 $$
-T_q(qk)=qT(k)
+\frac{4n-q}{3}
 $$
 
-This definition automatically produces a conjugacy on the scaled domain.
-
-However, the explicit branch formulas using the residue of the unnormalized scaled state require appropriate residue preservation.
-
-The condition
+and
 
 $$
-q\equiv1\pmod3
+\frac{4n+q}{3}
 $$
 
-ensures that the scaled state selects exactly the same residue branch as the normalized state.
-
-The powers of four satisfy this condition for every nonnegative exponent.
-
-This distinction clarifies the arithmetic significance of the chosen scaling family.
-
-## 55. Original Base Computational Verification
-
-The earlier computational publication reports exhaustive verification of every positive starting value in the inclusive interval
+The division branch remains
 
 $$
-1\leq n\leq10^9
+\frac n3
 $$
 
-The total number of tested starting values was
+The abstract conjugacy construction itself can be defined for any positive integer q.
+
+The condition that q is congruent to one modulo three is needed for preserving the same explicit residue-based branch labels.
+
+The powers of four form the natural multiplicative family emphasized in the present research.
+
+---
+
+## 44. Counting the Scaled Arithmetic Domains
+
+For a positive integer cutoff X, the number of positive multiples of the scaling factor not exceeding X is
+
+$$
+\boxed{A_r(X)=\left\lfloor\frac{X}{4^r}\right\rfloor}
+$$
+
+For an inclusive normalized cutoff N,
+
+$$
+A_r(4^r N)=\left\lfloor\frac{4^r N}{4^r}\right\rfloor
+$$
+
+Therefore,
+
+$$
+\boxed{A_r(4^r N)=N}
+$$
+
+Every corresponding scaled finite set contains exactly the same number of admissible starting values as the base finite set.
+
+The absolute numerical cutoff increases with the scaling factor.
+
+The number of corresponding starting values does not.
+
+---
+
+## 45. Natural Density of the Scaled Domains
+
+The natural density of the positive multiples of the scaling factor is
+
+$$
+d(D_r)=\lim_{X\to\infty}\frac{A_r(X)}{X}
+$$
+
+Using the exact counting formula,
+
+$$
+\boxed{d(D_r)=\frac{1}{4^r}}
+$$
+
+| r | Natural density |
+|---:|---:|
+| 0 | 1 |
+| 1 | 1/4 |
+| 2 | 1/16 |
+| 3 | 1/64 |
+| 4 | 1/256 |
+| 5 | 1/1,024 |
+
+The scaled domains become progressively sparser within the positive integers.
+
+Nevertheless, every scaled domain is countably infinite and dynamically conjugate to the base domain.
+
+---
+
+## 46. Original Computational Verification Through 10⁹
+
+[![Original Research](https://zenodo.org/badge/DOI/10.5281/zenodo.22195651.svg)](https://doi.org/10.5281/zenodo.22195651)
+
+The earlier computational study reported verification of every positive starting value satisfying
+
+$$
+1\leq k\leq10^9
+$$
+
+The number of starting values was
 
 $$
 \boxed{1{,}000{,}000{,}000}
 $$
 
-Every tested trajectory reached one.
+Every starting value in this reported finite range reached one.
 
-The principal reported records are:
+The present scaled-family article uses this earlier computation as its original numerical foundation.
 
-| Computational quantity | Reported value |
-|---|---:|
-| Inclusive verification cutoff | 1,000,000,000 |
-| Tested starting values | 1,000,000,000 |
-| Starts reaching one | 1,000,000,000 |
-| Counterexamples found | 0 |
-| Maximum stopping time | 540 |
-| Stopping-time record start | 972,526,420 |
-| Maximum intermediate value | 193,592,042,138,992,737 |
-| Peak record start | 918,487,522 |
+The structural conjugacy theorem is independent of the finite computational cutoff.
 
-These are finite computational results reported in the earlier research.
+---
 
-They do not constitute a proof of universal convergence.
+## 47. Original Maximum Stopping-Time Record
 
-## 56. Original Maximum Stopping-Time Record
-
-The reported maximum stopping time is
+The original computational investigation reported a maximum stopping time of
 
 $$
 \boxed{\tau_{\max}=540}
 $$
 
-The corresponding starting value is
+The corresponding starting value was
 
 $$
-\boxed{k_{\tau}=972{,}526{,}420}
+\boxed{k=972{,}526{,}420}
 $$
 
-The record trajectory satisfies
+This record refers to the original verification through one billion positive starting values.
+
+The corresponding scaled starting value is
 
 $$
-T^{540}(972{,}526{,}420)=1
+n_r=4^r\cdot972{,}526{,}420
 $$
 
-The first arrival at one occurs after exactly 540 iterations.
-
-A separate reference calculation of this individual trajectory also gives the maximum intermediate value
+By stopping-time invariance,
 
 $$
-18{,}094{,}445{,}548{,}713
+\boxed{\tau_r(n_r)=540}
 $$
 
-This additional trajectory statistic is obtained by direct evaluation of the map.
+The record transfers to every corresponding scaled finite verification set.
 
-It is distinct from the global finite maximum-peak record.
+---
 
-## 57. Original Maximum Intermediate-Value Record
+## 48. Original Maximum Intermediate-Value Record
 
-The largest intermediate value reported in the base verification is
-
-$$
-\boxed{P_{\max}=193{,}592{,}042{,}138{,}992{,}737}
-$$
-
-The corresponding starting value is
+The largest intermediate value reported in the original computation was
 
 $$
-\boxed{k_P=918{,}487{,}522}
+\boxed{M_{\max}=193{,}592{,}042{,}138{,}992{,}737}
 $$
 
-A separate reference calculation of this individual trajectory gives a terminal stopping time of
+The corresponding starting value was
 
 $$
-\tau(k_P)=333
+\boxed{k=918{,}487{,}522}
 $$
 
-The stopping-time record holder and maximum-peak record holder are different trajectories.
-
-Reproducing either individual trajectory confirms its reported trajectory statistic but does not independently establish maximality over all one billion starting values.
-
-## 58. Definition of the Transferred Verification Set
-
-Define the original finite verification set by
+The corresponding scaled starting value is
 
 $$
-F_0=\{1,2,3,\ldots,10^9\}
+n_r=4^r\cdot918{,}487{,}522
 $$
 
-For every nonnegative scaling exponent, define
+The scaled maximum intermediate value is
 
 $$
-\boxed{F_r=4^r F_0}
+\boxed{M_r(n_r)=4^r\cdot193{,}592{,}042{,}138{,}992{,}737}
+$$
+
+The maximum stopping-time record and maximum intermediate-value record arise from different starting values.
+
+Both records refer specifically to the original verification through 10⁹.
+
+---
+
+## 49. Consolidated Original Computational Results
+
+| Computational quantity | Reported value |
+|---|---:|
+| Inclusive verification cutoff | 1,000,000,000 |
+| Positive starting values | 1,000,000,000 |
+| Reported terminal attractor | 1 |
+| Maximum stopping time | 540 |
+| Starting value for maximum stopping time | 972,526,420 |
+| Maximum intermediate value | 193,592,042,138,992,737 |
+| Starting value for maximum intermediate value | 918,487,522 |
+| Counterexamples within verified range | None reported |
+
+These results are finite computational observations.
+
+They do not establish the absence of additional periodic orbits or divergent trajectories outside the verified range.
+
+---
+
+## 50. Transfer of the Original Finite Verification
+
+Define the original finite base verification set by
+
+$$
+F_0=\{k\in\mathbb{N}:k\leq10^9\}
+$$
+
+The corresponding scaled finite set is
+
+$$
+F_r=4^r F_0
 $$
 
 Equivalently,
 
 $$
-F_r=\{4^r,2\cdot4^r,\ldots,10^9\cdot4^r\}
+F_r=\{n\in D_r:n\leq4^r\cdot10^9\}
 $$
 
-The absolute inclusive verification cutoff becomes
+The scaling bijection restricts to a bijection between the finite sets.
 
-$$
-\boxed{X_r=4^r\cdot10^9}
-$$
-
-The number of corresponding admissible starting values remains
+Therefore,
 
 $$
 \boxed{|F_r|=1{,}000{,}000{,}000}
 $$
 
-The transferred finite set consists only of multiples of the scaling factor.
+Every starting value in the corresponding scaled finite set reaches the fixed point 4ʳ, provided the reported base verification is correct.
 
-It does not contain every positive integer below the absolute scaled cutoff.
+The finite verification transfers algebraically.
 
-## 59. Transferred Absolute Verification Cutoffs
+No independently executed exhaustive scan is required at every scaling level.
 
-| r | Scaling factor | Inclusive scaled cutoff | Corresponding starts |
+---
+
+## 51. Original Verification Cutoffs Across Scaling Levels
+
+The original corresponding absolute cutoff is
+
+$$
+X_r=4^r\cdot10^9
+$$
+
+| r | Scaling factor | Inclusive scaled cutoff | Admissible starts |
 |---:|---:|---:|---:|
 | 0 | 1 | 1,000,000,000 | 1,000,000,000 |
 | 1 | 4 | 4,000,000,000 | 1,000,000,000 |
@@ -1930,174 +2427,182 @@ It does not contain every positive integer below the absolute scaled cutoff.
 | 9 | 262,144 | 262,144,000,000,000 | 1,000,000,000 |
 | 10 | 1,048,576 | 1,048,576,000,000,000 | 1,000,000,000 |
 
-Every row represents an exact transfer of the same original finite computational verification.
+Every row represents the same normalized finite collection of base trajectories.
 
-These rows are not independent exhaustive scans.
+These are inherited verification results, not separate independent exhaustive computations.
 
-## 60. Inherited Maximum Stopping-Time Record
+---
 
-Since stopping times are invariant,
+## 52. Transfer of the Original Maximum Stopping-Time Record
 
-$$
-\boxed{\tau_{\max,r}=540}
-$$
-
-for every corresponding finite scaled domain.
-
-The scaled record-holder starting value is
+The original maximum stopping time remains unchanged at every scaling level.
 
 $$
-\boxed{n_{\tau,r}=4^r\cdot972{,}526{,}420}
+\boxed{\tau_{r,\max}=540}
 $$
 
-| r | Scaled record-holder start | Maximum stopping time |
-|---:|---:|---:|
-| 0 | 972,526,420 | 540 |
-| 1 | 3,890,105,680 | 540 |
-| 2 | 15,560,422,720 | 540 |
-| 3 | 62,241,690,880 | 540 |
-| 4 | 248,966,763,520 | 540 |
-| 5 | 995,867,054,080 | 540 |
-
-The stopping-time record is inherited exactly.
-
-No additional exhaustive computation is required to derive the corresponding scaled record.
-
-## 61. Inherited Maximum Intermediate-Value Record
-
-The maximum intermediate-value record scales according to
+The corresponding record-producing starting value scales according to
 
 $$
-\boxed{P_{\max,r}=4^r\cdot193{,}592{,}042{,}138{,}992{,}737}
+n_{r,\max}=4^r\cdot972{,}526{,}420
 $$
 
-The corresponding scaled starting value is
+| r | Scaling factor | Corresponding record-producing start | Maximum stopping time |
+|---:|---:|---:|---:|
+| 0 | 1 | 972,526,420 | 540 |
+| 1 | 4 | 3,890,105,680 | 540 |
+| 2 | 16 | 15,560,422,720 | 540 |
+| 3 | 64 | 62,241,690,880 | 540 |
+| 4 | 256 | 248,966,763,520 | 540 |
+| 5 | 1,024 | 995,867,054,080 | 540 |
+| 6 | 4,096 | 3,983,468,216,320 | 540 |
+
+These records apply to the scaled copies of the original 10⁹ verification set.
+
+---
+
+## 53. Transfer of the Original Maximum Intermediate-Value Record
+
+Let
 
 $$
-\boxed{n_{P,r}=4^r\cdot918{,}487{,}522}
+P=193{,}592{,}042{,}138{,}992{,}737
 $$
 
-| r | Scaled peak-holder start | Maximum intermediate value |
+The corresponding scaled record is
+
+$$
+\boxed{P_r=4^r P}
+$$
+
+The starting value is
+
+$$
+n_r=4^r\cdot918{,}487{,}522
+$$
+
+| r | Corresponding starting value | Corresponding maximum intermediate value |
 |---:|---:|---:|
 | 0 | 918,487,522 | 193,592,042,138,992,737 |
 | 1 | 3,673,950,088 | 774,368,168,555,970,948 |
 | 2 | 14,695,800,352 | 3,097,472,674,223,883,792 |
 | 3 | 58,783,201,408 | 12,389,890,696,895,535,168 |
 | 4 | 235,132,805,632 | 49,559,562,787,582,140,672 |
+| 5 | 940,531,222,528 | 198,238,251,150,328,562,688 |
 
-The corresponding trajectory stopping time remains 333.
+The absolute peak values increase with the scaling factor.
 
-The absolute peak grows proportionally to the scaling factor.
+The normalized peak-to-start ratio remains unchanged.
 
-## 62. Summary of Inherited Computational Records
+---
 
-| Quantity | Base value | Scaled value |
-|---|---|---|
-| Inclusive cutoff | 10⁹ | 4ʳ times 10⁹ |
-| Number of tested starts | 1,000,000,000 | 1,000,000,000 |
-| Observed attractor | 1 | 4ʳ |
-| Captured starts | 1,000,000,000 | 1,000,000,000 |
-| Finite capture proportion | 100% | 100% |
-| Counterexamples found | 0 | 0 inherited |
-| Maximum stopping time | 540 | 540 |
-| Stopping-time record start | 972,526,420 | Base value times 4ʳ |
-| Maximum intermediate value | 193,592,042,138,992,737 | Base value times 4ʳ |
-| Peak record start | 918,487,522 | Base value times 4ʳ |
-| Global convergence | Open | Equivalent to base conjecture |
+## 54. Subsequent Extended Computational Verification Through 10¹¹
 
-All scaled computational statistics are inherited through exact algebraic conjugacy.
+[![Extended Research DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22685074.svg)](https://doi.org/10.5281/zenodo.22685074)
+[![Extended Verification](https://img.shields.io/badge/Verification-100%20Billion%20Starting%20Values-brightgreen)](https://doi.org/10.5281/zenodo.22685074)
+[![128 Bit](https://img.shields.io/badge/Arithmetic-128--Bit-blue)](https://doi.org/10.5281/zenodo.22685074)
 
-They are not represented as newly executed independent production scans.
+A subsequent research publication extends the original computational investigation.
 
-## 63. Finite Verification Transfer Theorem
+**Extended Computational Verification of the Ternary (4k ± 1)/3 Collatz-Type Map up to 10¹¹: A 128-Bit Exhaustive Certification**
 
-**Theorem 3 — Exact finite transfer.**
+- Author: Farhad Banazadeh.
+- Publication year: 2026.
+- DOI: [10.5281/zenodo.22685074](https://doi.org/10.5281/zenodo.22685074).
+- Zenodo record: [22685074](https://zenodo.org/records/22685074).
+- Associated sequence: [OEIS A185023](https://oeis.org/A185023).
 
-Subject to the correctness and scope of the reported base computation, every state in the corresponding finite scaled verification set reaches the scaled fixed point.
-
-### Proof
-
-Every state in the finite scaled set has a unique representation
+The subsequent publication reports verification through
 
 $$
-n=4^r k
+10^{11}
 $$
 
-where
+The corresponding inclusive range is
 
 $$
-1\leq k\leq10^9
+1\leq k\leq10^{11}
 $$
 
-The reported base computation establishes the existence of an iteration index j satisfying
+The number of positive starting values is
 
 $$
-T^j(k)=1
+\boxed{100{,}000{,}000{,}000}
 $$
 
-By the all-iterate conjugacy,
+The extended verification is also identified in the research author's contributed comment within OEIS A185023.
+
+---
+
+## 55. Comparison of the Original and Extended Verification
+
+The original verification boundary was
 
 $$
-T_r^j(4^r k)=4^r T^j(k)
+N_0=10^9
+$$
+
+The subsequent verification boundary was
+
+$$
+N_1=10^{11}
+$$
+
+Their ratio is
+
+$$
+\frac{N_1}{N_0}=\frac{10^{11}}{10^9}
 $$
 
 Therefore,
 
 $$
-\boxed{T_r^j(4^r k)=4^r}
+\boxed{\frac{N_1}{N_0}=100}
 $$
 
-The stopping time is identical to that of the corresponding base trajectory.
+| Research stage | Verification cutoff | Number of positive starts |
+|---|---:|---:|
+| Original computational study | 10⁹ | 1,000,000,000 |
+| Subsequent extended study | 10¹¹ | 100,000,000,000 |
+| Increase factor | 100 | 100 |
 
-This establishes the exact algebraic transfer of the finite verification.
+The later study extends the original computational boundary by a factor of one hundred.
 
-## 64. Finite Exclusion of Additional Cycles
+The original maximum stopping time of 540 and the original maximum intermediate value remain historical records of the 10⁹ computation.
 
-The reported base verification excludes additional periodic orbits intersecting the verified base starting set.
+They are not automatically the maximum records of the extended 10¹¹ computation.
 
-If a distinct periodic orbit contained a tested starting value, that trajectory could not subsequently enter the fixed point at one.
+For the detailed extended computational methodology and its associated records, consult the separate extended research publication.
 
-This would contradict the reported finite computation.
+---
 
-By conjugacy, the same finite exclusion transfers to every corresponding scaled domain.
+## 56. Algebraic Transfer of the Extended Verification
 
-Any hypothetical additional scaled periodic orbit must lie entirely outside the corresponding verified finite set.
-
-This result does not exclude additional cycles outside the verified region.
-
-## 65. Strong Computational Conjecture
-
-**Conjecture — Strong 4ʳ-scaled reaching conjecture.**
-
-For every nonnegative integer r and every positive integer k, there exists a nonnegative iteration index j such that
+Define the extended finite base set by
 
 $$
-\boxed{T_r^j(4^r k)=4^r}
+E_0=\{k\in\mathbb{N}:k\leq10^{11}\}
 $$
 
-The scaling exponent is allowed to be arbitrarily large.
+The corresponding scaled set is
 
-There is no finite upper bound on r.
+$$
+E_r=4^r E_0
+$$
 
-If true, this conjecture would establish:
+Equivalently,
 
-- Universal capture in every scaled domain.
-- Global exhaustiveness of the displayed fixed-point attractor.
-- Absence of additional positive periodic orbits.
-- Absence of unbounded admissible trajectories.
-- Complete coverage of every scaled domain by its fixed-point basin.
+$$
+E_r=\{n\in D_r:n\leq4^r\cdot10^{11}\}
+$$
 
-The conjecture is supported by finite computation and exact structural equivalence.
+For every verified base starting value, there exists a nonnegative iteration index j satisfying
 
-It remains an unresolved global mathematical statement.
+$$
+T^j(k)=1
+$$
 
-## 66. Equivalence of the Base and Scaled Conjectures
-
-**Theorem 4 — Global convergence equivalence.**
-
-For every fixed nonnegative scaling exponent, the scaled reaching conjecture holds if and only if the base reaching-one conjecture holds.
-
-By the all-iterate identity,
+By exact conjugacy,
 
 $$
 T_r^j(4^r k)=4^r T^j(k)
@@ -2106,834 +2611,1248 @@ $$
 Consequently,
 
 $$
-T_r^j(4^r k)=4^r
+\boxed{T_r^j(4^r k)=4^r}
 $$
 
-if and only if
+The number of corresponding starting values is
 
 $$
-T^j(k)=1
+\boxed{|E_r|=100{,}000{,}000{,}000}
+$$
+
+The transfer is an exact mathematical consequence of the conjugacy theorem, conditional on the correctness of the reported extended base verification.
+
+---
+
+## 57. Extended Verification Cutoffs Across Scaling Levels
+
+The extended corresponding absolute cutoff is
+
+$$
+\boxed{Y_r=4^r\cdot10^{11}}
+$$
+
+| r | Scaling factor | Inclusive scaled cutoff |
+|---:|---:|---:|
+| 0 | 1 | 100,000,000,000 |
+| 1 | 4 | 400,000,000,000 |
+| 2 | 16 | 1,600,000,000,000 |
+| 3 | 64 | 6,400,000,000,000 |
+| 4 | 256 | 25,600,000,000,000 |
+| 5 | 1,024 | 102,400,000,000,000 |
+| 6 | 4,096 | 409,600,000,000,000 |
+| 7 | 16,384 | 1,638,400,000,000,000 |
+| 8 | 65,536 | 6,553,600,000,000,000 |
+| 9 | 262,144 | 26,214,400,000,000,000 |
+| 10 | 1,048,576 | 104,857,600,000,000,000 |
+| 11 | 4,194,304 | 419,430,400,000,000,000 |
+| 12 | 16,777,216 | 1,677,721,600,000,000,000 |
+
+Each row contains exactly one hundred billion corresponding admissible starting values.
+
+The increasing absolute cutoffs do not represent an increasing number of independently verified normalized trajectories.
+
+The inherited verification applies only to the appropriate scaled arithmetic domain and its induced map.
+
+---
+
+## 58. Arithmetic Precision and Computational Limitations
+
+The subsequent extended computational publication identifies its verification methodology as a 128-bit exhaustive certification.
+
+However, the exact conjugacy theorem applies to arbitrarily large scaling exponents.
+
+There is no fixed-width integer type capable of representing every state of the complete infinite scaled family.
+
+Even when all base states in a particular computation fit within a fixed-width representation, sufficiently large scaling factors may produce states outside that representation.
+
+For example, the maximum representable unsigned 128-bit integer is
+
+$$
+2^{128}-1
+$$
+
+Direct scaled computation requires sufficient arithmetic precision for the scaled states and intermediate affine numerators.
+
+The normalized computational method avoids unnecessary growth caused solely by scaling.
+
+One may compute the base trajectory and multiply its states by the scaling factor only when scaled output is required.
+
+Arbitrary-precision arithmetic is appropriate for general reference implementations.
+
+The absence of a finite upper bound on the mathematical scaling parameter must not be confused with unlimited fixed-width computational capacity.
+
+---
+
+## 59. Supplementary Probabilistic Drift Interpretation
+
+The following is a supplementary heuristic derived from the branch structure.
+
+It is not part of the exact conjugacy proof.
+
+Under a uniform residue-class model, the three residue classes modulo three each have probability
+
+$$
+\frac13
+$$
+
+The division branch has multiplier
+
+$$
+\frac13
+$$
+
+The two affine branches have asymptotic multiplier
+
+$$
+\frac43
+$$
+
+The idealized arithmetic mean multiplier is
+
+$$
+\frac13\cdot\frac13+\frac23\cdot\frac43
 $$
 
 Therefore,
 
 $$
+\boxed{\frac19+\frac89=1}
+$$
+
+The idealized geometric mean multiplier is
+
+$$
+G=\left(\frac13\right)^{1/3}\left(\frac43\right)^{2/3}
+$$
+
+Equivalently,
+
+$$
+\boxed{G=\frac{4^{2/3}}{3}}
+$$
+
+Numerically,
+
+$$
+G\approx0.8399473666
+$$
+
+The corresponding logarithmic drift is
+
+$$
+\mu=\frac13\log\left(\frac13\right)+\frac23\log\left(\frac43\right)
+$$
+
+Hence,
+
+$$
+\boxed{\mu=\frac23\log4-\log3}
+$$
+
+Numerically,
+
+$$
+\mu\approx-0.1744160479
+$$
+
+The negative idealized logarithmic drift suggests a tendency toward contraction.
+
+However, deterministic orbit residues need not behave as independent uniform random variables.
+
+The additive corrections also affect the exact multipliers.
+
+Therefore, this heuristic does not establish universal convergence.
+
+---
+
+## 60. Preservation of the Drift Model Under Scaling
+
+For corresponding states,
+
+$$
+n=4^r k
+$$
+
+The exact one-step ratio satisfies
+
+$$
+\frac{T_r(n)}{n}
+=
+\frac{4^r T(k)}{4^r k}
+$$
+
+Consequently,
+
+$$
+\boxed{\frac{T_r(n)}{n}=\frac{T(k)}{k}}
+$$
+
+The logarithmic increment is also preserved.
+
+$$
+\log\left(\frac{T_r(n)}{n}\right)
+=
+\log\left(\frac{T(k)}{k}\right)
+$$
+
+Thus the scaling transformation preserves the exact relative expansion and contraction behavior of corresponding states.
+
+Any probabilistic model based on the normalized branch dynamics transfers to the scaled family.
+
+Its heuristic status remains unchanged.
+
+---
+
+## 61. Strong Global Computational Conjecture
+
+The base reaching-one conjecture states:
+
+For every positive integer k, there exists a nonnegative integer j such that
+
+$$
+\boxed{T^j(k)=1}
+$$
+
+The corresponding strong scaled-family conjecture states:
+
+For every nonnegative integer r and every positive integer k, there exists a nonnegative integer j such that
+
+$$
+\boxed{T_r^j(4^r k)=4^r}
+$$
+
+There is no finite upper bound on the scaling exponent.
+
+The conjecture covers the complete infinite family of scaled arithmetic domains.
+
+The reported computational verification through 10¹¹ provides finite evidence for the base conjecture.
+
+It does not constitute a proof of the global statement.
+
+---
+
+## 62. Exact Equivalence of the Base and Scaled Conjectures
+
+Assume the base reaching-one conjecture is true.
+
+For every positive integer k, there exists a nonnegative integer j satisfying
+
+$$
+T^j(k)=1
+$$
+
+The exact iterate identity then gives
+
+$$
+T_r^j(4^r k)=4^r T^j(k)
+$$
+
+Therefore,
+
+$$
+T_r^j(4^r k)=4^r
+$$
+
+Thus the base conjecture implies the scaled conjecture at every scaling level.
+
+Conversely, suppose the reaching-fixed-point conjecture is true for any particular scaled domain.
+
+Then for every positive integer k,
+
+$$
+T_r^j(4^r k)=4^r
+$$
+
+for some nonnegative integer j.
+
+Dividing the exact iterate identity by the scaling factor gives
+
+$$
+T^j(k)=1
+$$
+
+Consequently, convergence on any complete scaled domain implies convergence on the base domain.
+
+The conjectures are exactly equivalent.
+
+$$
 \boxed{\text{Base convergence}\iff\text{Scaled convergence}}
 $$
 
-A proof of the base conjecture would simultaneously establish the scaled conjecture for every nonnegative integer r.
+The scaling family does not introduce an independent unresolved convergence problem at each scaling level.
 
-Conversely, a proof of the scaled conjecture for any single fixed scaling exponent would establish the base conjecture.
+---
 
-The scaling family introduces no independent global convergence problem.
+## 63. Finite Exclusion of Additional Periodic Orbits
 
-## 67. Propagation of Hypothetical Counterexamples
+Suppose a hypothetical periodic orbit of the base map contains a positive state within the verified finite range.
 
-Suppose a base trajectory never reaches one.
+If the reported exhaustive verification is correct, the trajectory beginning at that state reaches one.
 
-Its scaled copy never reaches the corresponding scaled fixed point.
+A periodic orbit containing such a state must therefore coincide with the fixed-point orbit at one.
 
-Suppose an additional base periodic orbit exists.
+Consequently, any additional positive periodic orbit must avoid the entire verified finite range.
 
-Its scaled copy exists in every corresponding scaled domain with the same minimal period.
+The same statement transfers to the corresponding scaled verification sets.
 
-Suppose an unbounded base trajectory exists.
+This is a finite exclusion result.
 
-Multiplication by a fixed positive scaling factor preserves unboundedness.
+It does not prove that no additional periodic orbit exists outside the verified range.
 
-Consequently, hypothetical base counterexamples propagate throughout the entire scaled family.
+---
 
-Scaling neither removes nor resolves the open global difficulties of the base system.
+## 64. Mathematical and Computational Status
 
-## 68. Interpretation of Computational Evidence
+| Statement | Status |
+|---|---|
+| Arithmetic well-definedness | Proved |
+| Closure of the base domain | Proved |
+| Unique positive base fixed point | Proved |
+| Closure of every scaled domain | Proved |
+| Modular scaling identity | Proved |
+| Scaling bijection | Proved |
+| Exact one-step conjugacy | Proved |
+| Exact iterate identity | Proved |
+| Complete orbit correspondence | Proved |
+| Preservation of minimal cycle periods | Proved |
+| Stopping-time invariance | Proved |
+| First-descent-time invariance | Derived exact consequence |
+| Scaling of maximum intermediate values | Proved consequence |
+| Preservation of normalized orbit geometry | Derived exact consequence |
+| Inverse-tree transport | Derived exact consequence |
+| Constant-term discrepancy | Proved |
+| Generalization to scaling factors congruent to one modulo three | Established algebraically |
+| Original verification through 10⁹ | Reported finite computation |
+| Extended verification through 10¹¹ | Reported subsequent finite computation |
+| Transfer of finite verification | Exact conditional consequence |
+| Negative logarithmic drift | Supplementary heuristic |
+| Universal convergence | Open |
+| Global absence of additional cycles | Open |
+| Global absence of divergent trajectories | Open |
 
-Three logically distinct levels must be maintained.
+The distinction between mathematical proof, finite computational evidence, and probabilistic heuristic is essential.
 
-### Finite computational evidence
+---
 
-The earlier production computation reports reaching one for every positive starting value through one billion.
+## 65. Python Reference Implementation
 
-### Exact mathematical theorem
+The following supplementary reference implementation uses Python arbitrary-precision integers.
 
-The conjugacy theorem proves that every scaled system is dynamically equivalent to the base system.
+It implements the base map, scaled maps, stopping times, orbit statistics, inverse branches, and exact conjugacy checks.
 
-### Open global conjecture
+It is intended for independent mathematical consistency checks and small-scale reproducibility.
 
-The universal reaching-one property for all positive integers remains unresolved.
+It is not the original 128-bit production implementation.
 
-The exact scaling theorem transfers established base behavior.
+```python
+from fractions import Fraction
 
-It does not independently establish unknown infinite base behavior.
 
-The absence of counterexamples in a finite interval is substantial computational evidence but is not a universal proof.
+def require_positive_integer(n):
+    if not isinstance(n, int) or n < 1:
+        raise ValueError("Expected a positive integer.")
 
-## 69. Python Reference Implementation
 
-The following standalone implementation provides an arbitrary-precision reference model.
+def require_scale(r):
+    if not isinstance(r, int) or r < 0:
+        raise ValueError("Expected a nonnegative integer scale.")
 
-It supports the base map, scaled maps, trajectory statistics, and cycle detection.
 
-    def base_step(n):
-        if not isinstance(n, int) or n < 1:
-            raise ValueError("Positive integer required")
+def scaling_factor(r):
+    require_scale(r)
+    return 4 ** r
 
-        residue = n % 3
 
-        if residue == 0:
-            return n // 3
+def base_map(n):
+    require_positive_integer(n)
 
-        if residue == 1:
-            return (4*n - 1) // 3
+    residue = n % 3
 
-        return (4*n + 1) // 3
+    if residue == 0:
+        return n // 3
 
+    if residue == 1:
+        return (4 * n - 1) // 3
 
-    def scale(r):
-        if not isinstance(r, int) or r < 0:
-            raise ValueError(
-                "Nonnegative integer exponent required"
-            )
+    return (4 * n + 1) // 3
 
-        return 4**r
 
+def admissible(n, r):
+    q = scaling_factor(r)
 
-    def admissible(n, r=0):
-        q = scale(r)
+    return (
+        isinstance(n, int)
+        and n >= 1
+        and n % q == 0
+    )
 
-        return (
-            isinstance(n, int)
-            and n > 0
-            and n % q == 0
-        )
 
+def scaled_map(n, r):
+    q = scaling_factor(r)
 
-    def scaled_step(n, r=0):
-        if not admissible(n, r):
-            raise ValueError(
-                "State outside scaled domain"
-            )
+    if not admissible(n, r):
+        raise ValueError("State is outside the scaled domain.")
 
-        q = scale(r)
-        residue = n % 3
+    residue = n % 3
 
-        if residue == 0:
-            result = n // 3
+    if residue == 0:
+        result = n // 3
 
-        elif residue == 1:
-            result = (4*n - q) // 3
+    elif residue == 1:
+        result = (4 * n - q) // 3
 
-        else:
-            result = (4*n + q) // 3
+    else:
+        result = (4 * n + q) // 3
 
-        assert admissible(result, r)
+    assert result >= 1
+    assert result % q == 0
 
-        return result
+    return result
 
 
-    def normalized_step(n, r=0):
-        if not admissible(n, r):
-            raise ValueError(
-                "State outside scaled domain"
-            )
+def normalized_scaled_map(n, r):
+    q = scaling_factor(r)
 
-        q = scale(r)
+    if not admissible(n, r):
+        raise ValueError("State is outside the scaled domain.")
 
-        return q * base_step(n // q)
+    return q * base_map(n // q)
 
 
-    def orbit_statistics(start, r=0, cap=10**6):
-        if not admissible(start, r):
-            raise ValueError(
-                "State outside scaled domain"
-            )
+def iterate_base(n, steps):
+    require_positive_integer(n)
 
-        target = scale(r)
+    if not isinstance(steps, int) or steps < 0:
+        raise ValueError("Invalid iteration count.")
 
-        n = start
-        path = [n]
-        seen = {n}
+    for _ in range(steps):
+        n = base_map(n)
 
-        branches = []
+    return n
 
-        first_descent = None
-        first_lower = None
 
-        for j in range(cap + 1):
+def iterate_scaled(n, r, steps):
+    if not admissible(n, r):
+        raise ValueError("State is outside the scaled domain.")
 
-            if n == target:
-                peak = max(path)
+    if not isinstance(steps, int) or steps < 0:
+        raise ValueError("Invalid iteration count.")
 
-                return {
-                    "status": "captured",
-                    "start": start,
-                    "target": target,
-                    "stopping_time": j,
-                    "peak": peak,
-                    "peak_step": path.index(peak),
-                    "orbit": path,
-                    "branches": branches,
-                    "first_descent": first_descent,
-                    "first_lower": first_lower,
-                }
+    for _ in range(steps):
+        n = scaled_map(n, r)
 
-            if j == cap:
-                break
+    return n
 
-            branches.append(n % 3)
 
-            n = scaled_step(n, r)
-            path.append(n)
+def orbit_statistics(n, r=0, max_steps=1000000):
+    q = scaling_factor(r)
 
-            if first_descent is None and n < start:
-                first_descent = j + 1
-                first_lower = n
+    if not admissible(n, r):
+        raise ValueError("State is outside the scaled domain.")
 
-            if n in seen and n != target:
-                return {
-                    "status": "additional_cycle",
-                    "orbit": path,
-                }
+    if not isinstance(max_steps, int) or max_steps < 0:
+        raise ValueError("Invalid step limit.")
 
-            seen.add(n)
+    start = n
+    peak = n
+    peak_step = 0
+    first_descent = None
+    steps = 0
+    trajectory = [n]
+    seen = {n}
 
-        return {
-            "status": "step_limit",
-            "orbit": path,
-        }
+    while n != q:
 
-The implementation uses Python arbitrary-precision integers.
+        if steps >= max_steps:
+            raise RuntimeError("Step limit reached.")
 
-It is intended for mathematical reference and finite consistency testing rather than billion-scale production performance.
+        n = scaled_map(n, r)
+        steps += 1
+        trajectory.append(n)
 
-## 70. Python Inverse-Branch Implementation
+        if n > peak:
+            peak = n
+            peak_step = steps
 
-The following functions may be appended to the reference implementation.
+        if first_descent is None and n < start:
+            first_descent = steps
 
-    def base_predecessors(z):
-        if not isinstance(z, int) or z < 1:
-            raise ValueError(
-                "Positive target required"
-            )
+        if n != q and n in seen:
+            raise RuntimeError("Additional cycle detected.")
 
-        result = [3*z]
+        seen.add(n)
 
-        if z % 4 == 1:
-            result.append((3*z + 1) // 4)
-
-        if z % 4 == 3:
-            result.append((3*z - 1) // 4)
-
-        for k in result:
-            assert base_step(k) == z
-
-        return sorted(result)
-
-
-    def scaled_predecessors(w, r=0):
-        if not admissible(w, r):
-            raise ValueError(
-                "Target outside scaled domain"
-            )
-
-        q = scale(r)
-        z = w // q
-
-        result = [
-            q*k for k in base_predecessors(z)
-        ]
-
-        for n in result:
-            assert scaled_step(n, r) == w
-
-        return result
-
-The implementation uses the normalized target to classify the inverse branches.
-
-Every generated predecessor is checked against the corresponding forward map.
-
-## 71. Independent Conjugacy Consistency Verifier
-
-The following functions provide finite checks of the exact algebraic identities.
-
-    def verify_conjugacy(
-        max_r=5,
-        limit=1000,
-        iterations=20
-    ):
-        for r in range(max_r + 1):
-
-            q = scale(r)
-
-            for k in range(1, limit + 1):
-
-                n = q*k
-
-                assert n % 3 == k % 3
-
-                assert (
-                    scaled_step(n, r)
-                    == q*base_step(k)
-                )
-
-                assert (
-                    scaled_step(n, r)
-                    == normalized_step(n, r)
-                )
-
-                u = k
-                v = n
-
-                for _ in range(iterations):
-
-                    u = base_step(u)
-                    v = scaled_step(v, r)
-
-                    assert v == q*u
-
-        print("Conjugacy checks passed")
-
-
-    def verify_constant_relation(
-        max_r=5,
-        limit=1000
-    ):
-        for r in range(max_r + 1):
-
-            q = scale(r)
-            delta = (q - 1) // 3
-
-            for k in range(1, limit + 1):
-
-                difference = (
-                    base_step(q*k)
-                    - scaled_step(q*k, r)
-                )
-
-                if k % 3 == 0:
-                    expected = 0
-
-                elif k % 3 == 1:
-                    expected = delta
-
-                else:
-                    expected = -delta
-
-                assert difference == expected
-
-        print("Constant-term checks passed")
-
-
-    def verify_fixed_points(max_r=10):
-
-        for r in range(max_r + 1):
-
-            q = scale(r)
-
-            assert scaled_step(q, r) == q
-
-        print("Fixed-point checks passed")
-
-
-    def verify_inverse_branches(
-        max_r=5,
-        limit=1000
-    ):
-        for r in range(max_r + 1):
-
-            q = scale(r)
-
-            for z in range(1, limit + 1):
-
-                expected = [
-                    q*k
-                    for k in base_predecessors(z)
-                ]
-
-                assert (
-                    scaled_predecessors(q*z, r)
-                    == expected
-                )
-
-        print("Inverse-branch checks passed")
-
-These finite tests are intended to validate the reference implementation.
-
-The algebraic proof itself does not depend on their execution.
-
-## 72. Verification of Orbit-Statistic Invariance
-
-The following additional verifier compares complete matched trajectories.
-
-    def verify_statistics(
-        max_r=4,
-        limit=1000
-    ):
-        for k in range(1, limit + 1):
-
-            base = orbit_statistics(k)
-
-            assert base["status"] == "captured"
-
-            for r in range(max_r + 1):
-
-                q = scale(r)
-
-                other = orbit_statistics(q*k, r)
-
-                assert other["status"] == "captured"
-
-                assert (
-                    other["stopping_time"]
-                    == base["stopping_time"]
-                )
-
-                assert (
-                    other["peak"]
-                    == q*base["peak"]
-                )
-
-                assert (
-                    other["peak_step"]
-                    == base["peak_step"]
-                )
-
-                assert (
-                    other["branches"]
-                    == base["branches"]
-                )
-
-                assert other["orbit"] == [
-                    q*z for z in base["orbit"]
-                ]
-
-                assert (
-                    other["first_descent"]
-                    == base["first_descent"]
-                )
-
-                if base["first_lower"] is None:
-
-                    assert other["first_lower"] is None
-
-                else:
-
-                    assert (
-                        other["first_lower"]
-                        == q*base["first_lower"]
-                    )
-
-        print("Orbit-statistic checks passed")
-
-The verifier distinguishes iteration-based invariants from quantities that scale with the state space.
-
-## 73. Reproduction of the Published Record Trajectories
-
-The following function checks the two principal record trajectories.
-
-    def verify_record_trajectories(max_r=5):
-
-        records = [
-            (
-                972526420,
-                540,
-                18094445548713,
-            ),
-            (
-                918487522,
-                333,
-                193592042138992737,
-            ),
-        ]
-
-        for r in range(max_r + 1):
-
-            q = scale(r)
-
-            for k, expected_time, expected_peak in records:
-
-                result = orbit_statistics(q*k, r)
-
-                assert result["status"] == "captured"
-
-                assert (
-                    result["stopping_time"]
-                    == expected_time
-                )
-
-                assert (
-                    result["peak"]
-                    == q*expected_peak
-                )
-
-                print(
-                    "r =", r,
-                    "start =", q*k,
-                    "steps =", result["stopping_time"],
-                    "peak =", result["peak"],
-                )
-
-        print("Record trajectory checks passed")
-
-The two principal published record trajectories were independently evaluated using the stated base arithmetic rule.
-
-The stopping-time record holder reaches one after 540 iterations.
-
-The maximum-peak record holder reaches one after 333 iterations and attains the reported maximum intermediate value.
-
-These individual trajectory checks do not independently reproduce the exhaustive one-billion-start computation.
-
-## 74. Running the Reference Verifier
-
-Save the preceding Python functions in a single file, for example:
-
-    verify_4r_scaled_family.py
-
-Append the following entry point.
-
-    if __name__ == "__main__":
-
-        verify_conjugacy()
-
-        verify_constant_relation()
-
-        verify_fixed_points()
-
-        verify_inverse_branches()
-
-        verify_statistics()
-
-        verify_record_trajectories()
-
-Run the script using Python 3.
-
-    python3 verify_4r_scaled_family.py
-
-No external Python libraries are required.
-
-The verifier uses exact integer arithmetic.
-
-The suggested filename is illustrative and does not imply that a file with this name is already present in the original research archive.
-
-## 75. Machine-Readable Research Summary
-
-The following JSON example summarizes the central definitions and computational records.
-
-    {
-      "research_author": "Farhad Banazadeh",
-      "related_oeis": "A085023",
-      "oeis_role": "contributor",
-      "original_oeis_authorship_claimed": false,
-      "publication_doi": "10.5281/zenodo.22228200",
-      "base_computation_doi": "10.5281/zenodo.22195651",
-      "related_note_doi": "10.5281/zenodo.22195652",
-      "base_domain": "positive integers",
-      "base_map": {
-        "0_mod_3": "n/3",
-        "1_mod_3": "(4*n-1)/3",
-        "2_mod_3": "(4*n+1)/3"
-      },
-      "scaling_factor": "4^r",
-      "parameter_domain": "nonnegative integers",
-      "scaled_domain": "4^r times positive integers",
-      "scaled_map": {
-        "0_mod_3": "n/3",
-        "1_mod_3": "(4*n-4^r)/3",
-        "2_mod_3": "(4*n+4^r)/3"
-      },
-      "conjugacy": "T_r(4^r*k) = 4^r*T(k)",
-      "base_inclusive_cutoff": 1000000000,
-      "verified_starts": 1000000000,
-      "reported_counterexamples": 0,
-      "base_attractor": 1,
-      "scaled_attractor": "4^r",
-      "maximum_stopping_time": 540,
-      "stopping_time_record_start": 972526420,
-      "maximum_intermediate_value": 193592042138992737,
-      "peak_record_start": 918487522,
-      "peak_record_stopping_time": 333,
-      "scaled_verification_type": "algebraic transfer",
-      "global_convergence": "open"
+    return {
+        "scale": r,
+        "scaling_factor": q,
+        "start": start,
+        "terminal": n,
+        "stopping_time": steps,
+        "first_descent": first_descent,
+        "peak": peak,
+        "peak_step": peak_step,
+        "peak_ratio": Fraction(peak, start),
+        "trajectory": trajectory,
     }
 
-This JSON is a repository documentation example.
 
-It is not represented as a verbatim copy of an archived data file.
+def stopping_time(n, r=0, max_steps=1000000):
+    result = orbit_statistics(n, r, max_steps)
+    return result["stopping_time"]
 
-## 76. Computational Reproducibility and Research Materials
 
-The research publications identify the original computational materials as publicly available through GitHub and Zenodo.
+def base_predecessors(y):
+    require_positive_integer(y)
 
-The documented research resources include:
+    result = {3 * y}
 
-| Resource | Purpose |
-|---|---|
-| Original computational article | Finite verification methodology and results |
-| Scientific PDF | Mathematical research documentation |
-| LaTeX source | Reproduction of the manuscript |
-| Data and code archive | Computational reproducibility |
-| Related scaled-family note | Earlier structural development |
-| Present scaled-family article | Exact conjugacy and constant-term analysis |
-| Python reference implementation | Supplementary consistency testing |
-| OEIS entry A085023 | Related sequence and contribution history |
+    if y % 4 == 1:
+        result.add((3 * y + 1) // 4)
 
-### Original computational publication
+    elif y % 4 == 3:
+        result.add((3 * y - 1) // 4)
 
-https://doi.org/10.5281/zenodo.22195651
+    return result
 
-### Related scaled-family note
 
-https://doi.org/10.5281/zenodo.22195652
+def scaled_predecessors(w, r):
+    q = scaling_factor(r)
 
-### Present research publication
+    if not admissible(w, r):
+        raise ValueError("Target is outside the scaled domain.")
 
-https://doi.org/10.5281/zenodo.22228200
+    y = w // q
 
-### Research repository
+    result = {3 * w}
 
-https://github.com/FarhadBanazadeh/sequence-computations
+    if y % 4 == 1:
+        result.add((3 * w + q) // 4)
 
-The supplementary Python examples in this README are reference implementations.
+    elif y % 4 == 3:
+        result.add((3 * w - q) // 4)
 
-They should not be confused with the original production computation unless explicitly identified as such.
+    return result
 
-## 77. Arithmetic Precision and Implementation Limitations
 
-The mathematical scaling theorem applies to arbitrarily large finite nonnegative scaling exponents.
+def constant_discrepancy(r):
+    q = scaling_factor(r)
+    return (q - 1) // 3
 
-Computer implementations using fixed-width integer types have finite representable ranges.
 
-Multiplication by powers of four can cause scaled state values to exceed those ranges.
+def verify_constant_discrepancy(k, r):
+    q = scaling_factor(r)
+    delta = constant_discrepancy(r)
 
-For example, the inherited maximum intermediate value at scaling level four exceeds the maximum representable unsigned 64-bit integer.
+    left = base_map(q * k)
+    right = q * base_map(k)
 
-Therefore, practical implementations may require:
+    residue = k % 3
 
-- Arbitrary-precision integer arithmetic.
-- Explicit overflow protection.
-- Normalized base-state computations.
-- Exact multiplication of final state-space statistics.
-- Separation of iteration counts from absolute numerical magnitudes.
+    if residue == 0:
+        assert left == right
 
-Python arbitrary-precision integers are suitable for finite reference checks.
+    elif residue == 1:
+        assert left == right + delta
 
-The limitations of a particular computer integer type do not restrict the mathematical conjugacy theorem.
+    else:
+        assert left == right - delta
 
-## 78. Mathematical Status and Logical Classification
 
-| Mathematical statement | Status |
-|---|---|
-| Base map definition | Exact |
-| Base arithmetic closure | Proved |
-| Positive fixed-point uniqueness | Elementary consequence |
-| Scaled domain definition | Exact |
-| Residue preservation modulo 3 | Proved |
-| Scaling bijection | Proved |
-| Explicit scaled branch formulas | Proved |
-| Scaled arithmetic closure | Proved |
-| One-step algebraic conjugacy | Proved |
-| All-iterate conjugacy | Proved |
-| Complete orbit correspondence | Proved |
-| Cycle correspondence | Proved |
-| Minimal period preservation | Proved |
-| Scaled fixed-point existence | Proved |
-| Scaled fixed-point uniqueness | Consequence of conjugacy |
-| Terminal stopping-time invariance | Proved |
-| First-descent invariance | Derived consequence |
-| First-lower value scaling | Derived consequence |
-| Maximum intermediate-value scaling | Proved |
-| Normalized orbit-profile invariance | Derived consequence |
-| Peak iteration preservation | Derived consequence |
-| Constant-term discrepancy | Proved |
-| Unscaled lattice noninvariance | Proved |
-| Inverse-branch correspondence | Derived consequence |
-| Basin correspondence | Derived consequence |
-| Generalization to q congruent to 1 modulo 3 | Established algebraically |
-| Base verification through 10⁹ | Published computational result |
-| Scaled finite verification | Exact algebraic transfer |
-| Individual record trajectory checks | Independently evaluated |
-| Related OEIS sequence | A085023 |
-| Researcher's OEIS role | Contributor |
-| Global conjecture equivalence | Proved |
-| Universal reaching-one property | Open |
-| Global absence of additional cycles | Open |
-| Global absence of unbounded trajectories | Open |
+def verify_one_step(k, r):
+    q = scaling_factor(r)
 
-This classification separates original computational evidence, exact mathematical results, additional elementary consequences, and unresolved conjectures.
+    assert q % 3 == 1
+    assert (q * k) % 3 == k % 3
 
-## 79. Future Research Directions
+    assert scaled_map(q * k, r) == q * base_map(k)
 
-The present research suggests several directions for further investigation.
+    assert scaled_map(q * k, r) == normalized_scaled_map(
+        q * k, r
+    )
+
+
+def verify_iterates(k, r, steps):
+    q = scaling_factor(r)
+
+    left = iterate_scaled(q * k, r, steps)
+    right = q * iterate_base(k, steps)
+
+    assert left == right
+
+
+def verify_orbit_statistics(k, r):
+    q = scaling_factor(r)
+
+    base = orbit_statistics(k)
+    scaled = orbit_statistics(q * k, r)
+
+    assert scaled["terminal"] == q
+
+    assert (
+        scaled["stopping_time"]
+        == base["stopping_time"]
+    )
+
+    assert (
+        scaled["first_descent"]
+        == base["first_descent"]
+    )
+
+    assert scaled["peak"] == q * base["peak"]
+
+    assert scaled["peak_step"] == base["peak_step"]
+
+    assert scaled["peak_ratio"] == base["peak_ratio"]
+
+    assert scaled["trajectory"] == [
+        q * x for x in base["trajectory"]
+    ]
+
+
+def verify_inverse_branches(y, r):
+    q = scaling_factor(r)
+
+    base = base_predecessors(y)
+    scaled = scaled_predecessors(q * y, r)
+
+    assert scaled == {q * x for x in base}
+
+    for x in base:
+        assert base_map(x) == y
+
+    for x in scaled:
+        assert scaled_map(x, r) == q * y
+
+
+def count_admissible(cutoff, r):
+    if not isinstance(cutoff, int) or cutoff < 0:
+        raise ValueError("Invalid cutoff.")
+
+    return cutoff // scaling_factor(r)
+
+
+def scaled_verification_cutoff(base_cutoff, r):
+    require_positive_integer(base_cutoff)
+
+    return scaling_factor(r) * base_cutoff
+
+
+def verify_counting_identity(base_cutoff, r):
+    cutoff = scaled_verification_cutoff(
+        base_cutoff, r
+    )
+
+    assert count_admissible(cutoff, r) == base_cutoff
+
+
+def verify_oeis_initial_terms():
+    expected = [
+        0, 2, 1, 5, 4, 3, 3, 7, 2, 21,
+        6, 6, 20, 10, 5, 5, 19, 4, 9, 4,
+        4, 23, 18, 8, 8, 8, 3, 27, 22, 22,
+        17, 12, 7, 7, 7, 7, 26, 21, 21, 16
+    ]
+
+    calculated = [
+        stopping_time(n)
+        for n in range(1, len(expected) + 1)
+    ]
+
+    assert calculated == expected
+
+    print("OEIS initial-term check passed.")
+
+
+def verify_original_records():
+    stopping_record = orbit_statistics(
+        972526420
+    )
+
+    assert stopping_record["stopping_time"] == 540
+
+    peak_record = orbit_statistics(
+        918487522
+    )
+
+    assert (
+        peak_record["peak"]
+        == 193592042138992737
+    )
+
+    print("Original record trajectory checks passed.")
+
+
+def verify_scaled_records(max_scale=8):
+    for r in range(max_scale + 1):
+        q = scaling_factor(r)
+
+        stopping_record = orbit_statistics(
+            q * 972526420, r
+        )
+
+        assert (
+            stopping_record["stopping_time"]
+            == 540
+        )
+
+        peak_record = orbit_statistics(
+            q * 918487522, r
+        )
+
+        assert (
+            peak_record["peak"]
+            == q * 193592042138992737
+        )
+
+    print("Scaled record trajectory checks passed.")
+
+
+def verify_family(max_start=1000, max_scale=8):
+    for r in range(max_scale + 1):
+
+        q = scaling_factor(r)
+
+        assert scaled_map(q, r) == q
+
+        for k in range(1, max_start + 1):
+
+            verify_one_step(k, r)
+
+            verify_iterates(k, r, 20)
+
+            verify_constant_discrepancy(k, r)
+
+            verify_orbit_statistics(k, r)
+
+            verify_inverse_branches(k, r)
+
+        verify_counting_identity(10 ** 9, r)
+
+        verify_counting_identity(10 ** 11, r)
+
+    print("Exact family consistency checks passed.")
+
+
+def finite_scan(limit):
+    require_positive_integer(limit)
+
+    max_steps = -1
+    max_steps_start = None
+
+    max_peak = -1
+    max_peak_start = None
+
+    for n in range(1, limit + 1):
+
+        result = orbit_statistics(n)
+
+        if result["stopping_time"] > max_steps:
+            max_steps = result["stopping_time"]
+            max_steps_start = n
+
+        if result["peak"] > max_peak:
+            max_peak = result["peak"]
+            max_peak_start = n
+
+    return {
+        "inclusive_cutoff": limit,
+        "starting_values": limit,
+        "maximum_stopping_time": max_steps,
+        "maximum_stopping_time_start": max_steps_start,
+        "maximum_peak": max_peak,
+        "maximum_peak_start": max_peak_start,
+    }
+
+
+if __name__ == "__main__":
+
+    verify_oeis_initial_terms()
+
+    verify_original_records()
+
+    verify_scaled_records(max_scale=8)
+
+    verify_family(
+        max_start=1000,
+        max_scale=8
+    )
+
+    print(finite_scan(10000))
+
+    print("All requested reference checks completed.")
+```
+
+The reference program uses a finite step limit and explicit repeated-state detection.
+
+Reaching the step limit is treated as an unresolved computation, not as proof of divergence.
+
+---
+
+## 66. Expected Reference Verification Results
+
+The Python reference implementation is designed to check:
+
+- The initial 40 terms of OEIS A185023.
+- The original maximum stopping-time trajectory.
+- The original maximum intermediate-value trajectory.
+- Scaled copies of both original record trajectories.
+- One-step conjugacy.
+- Exact iterate identities.
+- Modular branch preservation.
+- Arithmetic closure.
+- Stopping-time invariance.
+- First-descent-time invariance.
+- Maximum intermediate-value scaling.
+- Peak-index invariance.
+- Normalized peak-ratio invariance.
+- Inverse-branch transport.
+- Constant-term discrepancy.
+- Finite-domain counting identities.
+
+If all assertions succeed, the expected messages include:
+
+    OEIS initial-term check passed.
+    Original record trajectory checks passed.
+    Scaled record trajectory checks passed.
+    Exact family consistency checks passed.
+    All requested reference checks completed.
+
+The small finite scan additionally prints its independently calculated record statistics.
+
+Verifying the two published record-producing trajectories confirms their individual trajectory statistics.
+
+It does not independently establish that they are global maxima over the entire original one-billion-start verification range.
+
+The reference checks are not a replacement for the original exhaustive production computations.
+
+---
+
+## 67. C Implementation Contributed to OEIS
+
+The following elementary C implementation reproduces the stopping-time generation algorithm contributed by Farhad Banazadeh to OEIS A185023.
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    long long n, k, s;
+
+    for (n = 1; n <= 100; n++) {
+
+        k = n;
+        s = 0;
+
+        while (k != 1) {
+
+            if (k % 3 == 0) {
+
+                k = k / 3;
+
+            } else if (k % 3 == 1) {
+
+                k = (4 * k - 1) / 3;
+
+            } else {
+
+                k = (4 * k + 1) / 3;
+
+            }
+
+            s++;
+        }
+
+        printf("%lld, ", s);
+    }
+
+    return 0;
+}
+```
+
+**Contribution attribution: Farhad Banazadeh, September 15, 2026.**
+
+The program generates the elementary stopping-time sequence for the first 100 positive starting values.
+
+It assumes that the evaluated trajectories reach one.
+
+For unrestricted inputs, additional cycle detection, step limits, and overflow protection are required.
+
+This elementary implementation must not be confused with the separate 128-bit exhaustive production computation.
+
+---
+
+## 68. Computational Reproducibility
+
+The original research materials are associated with the following public archives:
+
+- [Original computational article and materials](https://doi.org/10.5281/zenodo.22195651).
+- [Related scaled-family note](https://doi.org/10.5281/zenodo.22195652).
+- [Present structural research article](https://doi.org/10.5281/zenodo.22228200).
+- [Extended 128-bit computational research](https://doi.org/10.5281/zenodo.22685074).
+- [GitHub research repository](https://github.com/FarhadBanazadeh/sequence-computations).
+
+The present article identifies the availability of the research article, LaTeX source, and computational data/code archive associated with the original investigation.
+
+The supplementary reference implementation included in this README provides an additional transparent method for checking the mathematical identities.
+
+A complete reproduction of the large-scale exhaustive computations should use the corresponding archived production source, documented execution parameters, and computational outputs.
+
+No specific production filenames or command-line parameters are asserted here without inspection of the corresponding archive.
+
+---
+
+## 69. Machine-Readable Research and Attribution Metadata
+
+```json
+{
+  "research_author": "Farhad Banazadeh",
+  "orcid": "0009-0004-7023-0298",
+  "manuscript_date": "2026-09-01",
+  "article_doi": "10.5281/zenodo.22228200",
+  "base_map": {
+    "domain": "positive integers",
+    "modulus": 3,
+    "division_branch": "n/3",
+    "negative_affine_branch": "(4*n-1)/3",
+    "positive_affine_branch": "(4*n+1)/3",
+    "unique_positive_fixed_point": 1
+  },
+  "scaled_family": {
+    "scaling_factor": "4^r",
+    "parameter": "nonnegative integer",
+    "domain": "4^r times the positive integers",
+    "fixed_point": "4^r",
+    "exact_conjugacy": true,
+    "stopping_time_invariance": true,
+    "minimal_period_invariance": true,
+    "peak_scaling": "4^r",
+    "global_convergence_status": "open"
+  },
+  "oeis": {
+    "active_identifier": "A185023",
+    "original_author": "Michel Lagneau",
+    "original_registration_date": "2012-02-04",
+    "current_status": "approved",
+    "independent_rediscovery": {
+      "researcher": "Farhad Banazadeh",
+      "year": 2026,
+      "prior_awareness_of_existing_entry": false,
+      "source": "research author's account"
+    },
+    "former_independent_submission": {
+      "identifier": "A399797",
+      "submitted_by": "Farhad Banazadeh",
+      "reported_initial_publication": true,
+      "publication_source": "author's editorial correspondence",
+      "subsequent_status": "removed as duplicate",
+      "retained_identifier": "A185023",
+      "recorded_deletion_date": "2026-09-30",
+      "recorded_deletion_time": "14:53 EDT",
+      "recorded_by": "Alois P. Heinz"
+    },
+    "official_contributions": {
+      "contributor": "Farhad Banazadeh",
+      "date": "2026-09-15",
+      "convergence_conjecture": true,
+      "recursive_formulas": true,
+      "c_implementation": true,
+      "extended_verification_cutoff": 100000000000
+    },
+    "original_oeis_authorship_claimed": false,
+    "historical_priority_acknowledged": true
+  },
+  "original_computation": {
+    "doi": "10.5281/zenodo.22195651",
+    "inclusive_cutoff": 1000000000,
+    "starting_values": 1000000000,
+    "maximum_stopping_time": 540,
+    "maximum_stopping_time_start": 972526420,
+    "maximum_intermediate_value": "193592042138992737",
+    "maximum_intermediate_value_start": 918487522
+  },
+  "extended_computation": {
+    "doi": "10.5281/zenodo.22685074",
+    "reported_inclusive_cutoff": 100000000000,
+    "reported_starting_values": 100000000000,
+    "arithmetic_precision": "128-bit",
+    "increase_factor": 100
+  }
+}
+```
+
+This metadata is provided for research documentation and historical provenance.
+
+It is not represented as an official OEIS data export.
+
+---
+
+## 70. Scientific Significance
+
+The central scientific contribution of the present article is the exact structural reduction of an infinite family of arithmetic dynamical systems to a single base system.
+
+The family contains infinitely many numerical domains.
+
+Nevertheless, the conjugacy theorem establishes that their normalized dynamics are identical.
+
+The scaling transformation preserves complete trajectories and all corresponding combinatorial orbit properties.
+
+The result eliminates the mathematical need to establish the same dynamical equivalence separately for every scaling exponent.
+
+The independent computational investigation provides substantial finite evidence for convergence.
+
+The subsequent extension from 10⁹ to 10¹¹ strengthens the available finite computational evidence.
+
+The original OEIS sequence registration provides the historical context of the stopping-time sequence.
+
+The independently developed mathematical and computational research provides additional structural results, computational extensions, and reproducibility materials.
+
+These contributions are scientifically distinct from the original sequence registration.
+
+---
+
+## 71. Open Mathematical Problems
+
+The following questions remain unresolved within the scope of the present research.
 
 ### Global convergence
 
-Develop deterministic arguments establishing whether every positive base state eventually reaches one.
+Does every positive integer reach one under the base ternary map?
 
-### Periodic-orbit exclusion
+### Additional periodic orbits
 
-Investigate whether additional positive periodic orbits can be excluded through arithmetic or Diophantine methods.
+Does any positive periodic orbit other than the fixed point at one exist?
 
-### Extended computational verification
+### Divergent trajectories
 
-Increase the verified base interval while preserving reproducible computational methodology and reliable arithmetic precision.
+Can any positive starting value produce an orbit that never reaches one and never enters a periodic cycle?
 
-### General scaling factors
+### Deterministic residue statistics
 
-Investigate the broader family indexed by positive integers congruent to one modulo three.
+Can the long-term residue-class behavior of individual trajectories be controlled rigorously?
 
-### Unscaled lattice departure
+### Stopping-time bounds
 
-Study trajectories generated when the original map is applied directly to multiples of powers of four.
+Can a universal upper bound for the stopping time be established as a function of the starting value?
 
-### Inverse-tree structure
+### Maximum intermediate-value bounds
 
-Investigate the arithmetic organization and growth of the inverse structure rooted at the fixed point.
+Can the maximum intermediate value be bounded rigorously for every positive starting value?
 
-### Formal verification
+### Unscaled dynamics on scaled inputs
 
-Develop machine-checkable formalizations of arithmetic closure, exact conjugacy, cycle preservation, and finite transfer theorems.
+What additional arithmetic structure arises when the original map is applied directly to multiples of powers of four rather than using the induced scaled map?
 
-These directions are prospective research questions rather than established global results.
+### Broader scaled families
 
-## 80. Conclusion
+Can analogous structural results be developed for other residue-dependent affine arithmetic systems?
 
-This research combines an extended computational investigation of a ternary Collatz-type map with an exact structural analysis of its infinite scaled family.
+A proof of the base reaching-one conjecture would immediately establish the corresponding convergence theorem for every scaled domain.
 
-The associated arithmetic dynamics are related to the existing OEIS sequence [A085023](https://oeis.org/A085023), to which Farhad Banazadeh has contributed.
+---
 
-The base arithmetic map acts on all positive integers through three residue-dependent branches.
+## 72. Conclusion
 
-For every nonnegative integer r, the scaled domain is
+The present research investigates a ternary Collatz-type arithmetic system and its infinite family of scaled domains.
 
-$$
-D_r=4^r\mathbb{N}
-$$
+The original map is based on division by three and two affine branches involving multiplication by four.
 
-The central mathematical theorem establishes the exact conjugacy
+The associated stopping-time sequence is currently recorded as OEIS A185023.
+
+The historical priority of the original sequence registration belongs to Michel Lagneau, whose entry is dated February 4, 2012.
+
+According to the research author's account, the 2026 investigation originated independently, without prior knowledge of the existing OEIS entry.
+
+The independently generated sequence was submitted under A399797 and was reportedly accepted and published before being identified as equivalent to A185023.
+
+The subsequent editorial consolidation retained A185023 as the official sequence identifier.
+
+The duplicate-removal record dated September 30, 2026 documents the relationship between the two identifiers.
+
+The contributions attributed to Farhad Banazadeh on September 15, 2026 include recursive stopping-time formulas, a C implementation, the global convergence conjecture, and extended computational verification through 10¹¹.
+
+The present structural article establishes the exact conjugacy
 
 $$
 \boxed{T_r=S_r\circ T\circ S_r^{-1}}
 $$
 
-where
-
-$$
-S_r(k)=4^r k
-$$
-
-The complete iterate identity is
+and the complete iterate identity
 
 $$
 \boxed{T_r^j(4^r k)=4^r T^j(k)}
 $$
 
-Consequently, every scaled trajectory is an exact numerical copy of its corresponding base trajectory.
+Consequently, every scaled system is an exact dynamical copy of the base system.
 
-The residue sequence, branch sequence, minimal cycle period, and stopping time are preserved.
+Stopping times and minimal cycle periods are preserved.
 
-Absolute state values and maximum intermediate values are multiplied by the scaling factor.
+Maximum intermediate values scale linearly.
 
-The unique positive fixed point of the base map is one.
+The original finite computational verification through 10⁹ and the subsequent reported extension through 10¹¹ transfer to every corresponding scaled domain.
 
-Its scaled counterpart is
+The global convergence problem remains open.
 
-$$
-\boxed{4^r}
-$$
+The mathematical theorem, finite computational evidence, and historical research attribution are maintained as separate but complementary aspects of the investigation.
 
-The original exhaustive verification through
+---
 
-$$
-10^9
-$$
+## 73. Citation of the Present Research Article
 
-positive starting values transfers exactly to every corresponding finite scaled domain.
+Banazadeh, Farhad (2026).
 
-The inherited maximum stopping time remains
+**A Ternary (4k ± 1)/3 Collatz-Type Map and Its (4n ± 4ʳ)/3 Scaled Family.**
 
-$$
-540
-$$
+Zenodo.
 
-The inherited maximum intermediate value becomes
+Manuscript dated September 1, 2026.
 
-$$
-4^r\cdot193{,}592{,}042{,}138{,}992{,}737
-$$
+DOI: [10.5281/zenodo.22228200](https://doi.org/10.5281/zenodo.22228200).
 
-The research also establishes the exact discrepancy between the original unscaled map and the induced scaled map.
+### BibTeX
 
-The discrepancy magnitude is
+```bibtex
+@misc{Banazadeh2026Ternary4rScaled,
+  author = {Banazadeh, Farhad},
+  title = {A Ternary {$(4k \pm 1)/3$}
+           Collatz-Type Map and Its
+           {$(4n \pm 4^r)/3$} Scaled Family},
+  year = {2026},
+  month = sep,
+  publisher = {Zenodo},
+  doi = {10.5281/zenodo.22228200},
+  url = {https://zenodo.org/records/22228200},
+  note = {Exact algebraic conjugacy and scaled
+          arithmetic dynamics.
+          Related OEIS sequence A185023.
+          Former independent submission A399797}
+}
+```
 
-$$
-\frac{4^r-1}{3}
-$$
+---
 
-This explains why the original map does not preserve the scaled arithmetic lattice, whereas the conjugate scaled map does.
+## 74. Citation of the Original Computational Research
 
-The global reaching-one conjecture remains open.
+Banazadeh, Farhad (2026).
 
-The corresponding global reaching-4ʳ conjecture is exactly equivalent to the base conjecture.
+**A Ternary (4k ± 1)/3 Collatz-Type Map: Computational Verification up to 10⁹.**
 
-A proof of the base conjecture would simultaneously establish the convergence of every member of the infinite scaled family.
+Zenodo.
 
-The scaling construction therefore represents an exact arithmetic symmetry rather than an independent source of dynamical complexity.
+DOI: [10.5281/zenodo.22195651](https://doi.org/10.5281/zenodo.22195651).
 
-## 81. Citation
+### BibTeX
 
-If this research is used in mathematical, computational, or academic work, please cite the corresponding research publication.
+```bibtex
+@misc{Banazadeh2026Ternary4kOriginal,
+  author = {Banazadeh, Farhad},
+  title = {A Ternary {$(4k \pm 1)/3$}
+           Collatz-Type Map:
+           Computational Verification up to {$10^9$}},
+  year = {2026},
+  publisher = {Zenodo},
+  doi = {10.5281/zenodo.22195651},
+  url = {https://zenodo.org/records/22195651}
+}
+```
 
-Banazadeh, Farhad (2026). *A Ternary (4k ± 1)/3 Collatz-Type Map and Its (4n ± 4ʳ)/3 Scaled Family*. Zenodo.
+---
 
-- **DOI:** [10.5281/zenodo.22228200](https://doi.org/10.5281/zenodo.22228200)
-- **Earlier computational publication:** [10.5281/zenodo.22195651](https://doi.org/10.5281/zenodo.22195651)
-- **Related scaled-family note:** [10.5281/zenodo.22195652](https://doi.org/10.5281/zenodo.22195652)
-- **Related OEIS sequence:** [A085023](https://oeis.org/A085023)
+## 75. Citation of the Extended Computational Research
 
-### BibTeX — Present research publication
+Banazadeh, Farhad (2026).
 
-    @misc{Banazadeh2026Ternary4rScaled,
-      author = {Banazadeh, Farhad},
-      title = {A Ternary {$(4k \pm 1)/3$}
-               Collatz-Type Map and Its
-               {$(4n \pm 4^r)/3$} Scaled Family},
-      year = {2026},
-      month = sep,
-      publisher = {Zenodo},
-      doi = {10.5281/zenodo.22228200},
-      url = {https://zenodo.org/records/22228200},
-      note = {Related OEIS sequence A085023;
-              author is an OEIS contributor}
-    }
+**Extended Computational Verification of the Ternary (4k ± 1)/3 Collatz-Type Map up to 10¹¹: A 128-Bit Exhaustive Certification.**
 
-### BibTeX — Earlier computational publication
+Zenodo.
 
-    @misc{Banazadeh2026Ternary4kVerification,
-      author = {Banazadeh, Farhad},
-      title = {A Ternary {$(4k \pm 1)/3$}
-               Collatz-Type Map:
-               Computational Verification
-               up to {$10^9$}},
-      year = {2026},
-      publisher = {Zenodo},
-      doi = {10.5281/zenodo.22195651},
-      url = {https://zenodo.org/records/22195651}
-    }
+DOI: [10.5281/zenodo.22685074](https://doi.org/10.5281/zenodo.22685074).
 
-### BibTeX — Related OEIS sequence
+### BibTeX
 
-    @misc{OEISA085023,
-      author = {{OEIS Foundation Inc.}},
-      title = {The On-Line Encyclopedia of
-               Integer Sequences, Sequence A085023},
-      url = {https://oeis.org/A085023},
-      note = {See the official sequence entry
-              for original authorship and
-              contributor attribution}
-    }
+```bibtex
+@misc{Banazadeh2026Ternary4kExtended,
+  author = {Banazadeh, Farhad},
+  title = {Extended Computational Verification
+           of the Ternary {$(4k \pm 1)/3$}
+           Collatz-Type Map up to {$10^{11}$}:
+           A 128-Bit Exhaustive Certification},
+  year = {2026},
+  publisher = {Zenodo},
+  doi = {10.5281/zenodo.22685074},
+  url = {https://zenodo.org/records/22685074},
+  note = {Related to OEIS A185023.
+          Independent rediscovery and subsequent
+          extended computational investigation}
+}
+```
 
-The citation of the present research article must not be interpreted as a claim of original authorship of OEIS sequence A085023.
+---
 
-## 82. References
+## 76. Citation of the Original OEIS Sequence
+
+Lagneau, Michel (2012).
+
+**OEIS Sequence A185023.**
+
+The On-Line Encyclopedia of Integer Sequences.
+
+Original entry dated February 4, 2012.
+
+With subsequent contributions by Farhad Banazadeh and other contributors.
+
+[https://oeis.org/A185023](https://oeis.org/A185023)
+
+### BibTeX
+
+```bibtex
+@misc{Lagneau2012A185023,
+  author = {Lagneau, Michel},
+  title = {OEIS Sequence A185023},
+  year = {2012},
+  month = feb,
+  publisher = {OEIS Foundation Inc.},
+  url = {https://oeis.org/A185023},
+  note = {Original entry dated February 4, 2012.
+          Includes subsequent contributions by
+          Farhad Banazadeh dated September 15, 2026,
+          and contributions by other researchers}
+}
+```
+
+---
+
+## 77. Citation of the OEIS Editorial Record
+
+OEIS Foundation Inc. (2026).
+
+**Deleted Sequences — September 2026.**
+
+Historical editorial record connecting A399797 with A185023.
+
+Recorded by Alois P. Heinz on September 30, 2026, at 14:53 EDT.
+
+[Official archival source](https://oeis.org/wiki/Deleted_sequences#September_2026)
+
+### BibTeX
+
+```bibtex
+@misc{OEIS2026A399797EditorialRecord,
+  author = {{OEIS Foundation Inc.}},
+  title = {Deleted Sequences:
+           September 2026},
+  year = {2026},
+  month = sep,
+  url = {https://oeis.org/wiki/Deleted_sequences#September_2026},
+  note = {A399797, submitted by Farhad Banazadeh,
+          recorded as a duplicate of A185023
+          by Alois P. Heinz on September 30, 2026}
+}
+```
+
+---
+
+## 78. References
 
 1. Banazadeh, F. (2026). *A Ternary (4k ± 1)/3 Collatz-Type Map: Computational Verification up to 10⁹*. Zenodo. [DOI: 10.5281/zenodo.22195651](https://doi.org/10.5281/zenodo.22195651).
 
@@ -2941,52 +3860,104 @@ The citation of the present research article must not be interpreted as a claim 
 
 3. Banazadeh, F. (2026). *A Ternary (4k ± 1)/3 Collatz-Type Map and Its (4n ± 4ʳ)/3 Scaled Family*. Zenodo. [DOI: 10.5281/zenodo.22228200](https://doi.org/10.5281/zenodo.22228200).
 
-4. Lagarias, J. C. (1985). The 3x + 1 problem and its generalizations. *The American Mathematical Monthly*, 92(1), 3–23. [DOI: 10.2307/2322189](https://doi.org/10.2307/2322189).
+4. Banazadeh, F. (2026). *Extended Computational Verification of the Ternary (4k ± 1)/3 Collatz-Type Map up to 10¹¹: A 128-Bit Exhaustive Certification*. Zenodo. [DOI: 10.5281/zenodo.22685074](https://doi.org/10.5281/zenodo.22685074).
 
-5. OEIS Foundation Inc. *The On-Line Encyclopedia of Integer Sequences*. Sequence [A085023](https://oeis.org/A085023). Original authorship and contributor attribution are documented in the official entry.
+5. Lagneau, M. (2012). *OEIS Sequence A185023*. The On-Line Encyclopedia of Integer Sequences. [A185023](https://oeis.org/A185023).
 
-6. Banazadeh, F. Research repository: [sequence-computations](https://github.com/FarhadBanazadeh/sequence-computations).
+6. OEIS Foundation Inc. (2026). *Deleted Sequences — September 2026*. [Official editorial register](https://oeis.org/wiki/Deleted_sequences#September_2026).
 
-## 83. Researcher Profiles and Resources
+7. Lagarias, J. C. (1985). The 3x + 1 problem and its generalizations. *The American Mathematical Monthly*, 92(1), 3–23. [DOI: 10.2307/2322189](https://doi.org/10.2307/2322189).
 
-**Research paper author:** Farhad Banazadeh
+8. The On-Line Encyclopedia of Integer Sequences. [A006369](https://oeis.org/A006369).
 
-**Affiliation:** Independent Researcher
+9. The On-Line Encyclopedia of Integer Sequences. [A006577](https://oeis.org/A006577).
 
-**Related OEIS role:** Contributor to A085023
-
-- **ORCID:** [0009-0004-7023-0298](https://orcid.org/0009-0004-7023-0298)
-- **GitHub:** [FarhadBanazadeh](https://github.com/FarhadBanazadeh)
-- **Research repository:** [sequence-computations](https://github.com/FarhadBanazadeh/sequence-computations)
-- **DataCite Commons:** [Researcher profile](https://commons.datacite.org/orcid.org/0009-0004-7023-0298)
-- **Present publication:** [Zenodo 22228200](https://zenodo.org/records/22228200)
-- **Present DOI:** [10.5281/zenodo.22228200](https://doi.org/10.5281/zenodo.22228200)
-- **Earlier computational publication:** [Zenodo 22195651](https://zenodo.org/records/22195651)
-- **Related scaled-family note:** [Zenodo 22195652](https://zenodo.org/records/22195652)
-- **Related OEIS entry:** [A085023](https://oeis.org/A085023)
-- **OEIS contribution history:** [A085023/internal](https://oeis.org/A085023/internal)
-- **Email:** [fn.bana@hotmail.com](mailto:fn.bana@hotmail.com)
-
-## 84. Acknowledgment and Attribution
-
-The author acknowledges the existing OEIS sequence A085023 and the work of its original author and subsequent contributors.
-
-The present research represents an extended computational and mathematical investigation of the associated arithmetic dynamics.
-
-The author's contributions concern computational verification, structural analysis, exact scaling conjugacy, and the mathematical development documented in the cited research publications.
-
-No claim of original authorship of OEIS sequence A085023 is made.
-
-Original sequence attribution remains with the respective authors and contributors documented by the OEIS Foundation.
-
-## 85. Keywords
-
-OEIS A085023, OEIS contributor, existing integer sequences, computational extension, ternary Collatz-type maps, generalized Collatz problem, Syracuse algorithm, 4k ± 1 arithmetic map, division by three, multiplication by four, positive integers, modular arithmetic, residue classes modulo three, ternary arithmetic dynamics, affine branches, additive corrections, arithmetic closure, powers of four, 4ʳ-scaled family, infinite arithmetic families, scaled arithmetic domains, invariant lattices, scaling bijection, exact algebraic conjugacy, scale isomorphism, dynamical equivalence, all-iterate conjugacy, orbit correspondence, cycle preservation, minimal period invariance, unique positive fixed point, scaled fixed-point attractor, reaching-one conjecture, reaching-4ʳ conjecture, terminal stopping time, first-descent stopping time, stopping-time invariance, first-lower values, maximum intermediate values, normalized orbit profiles, peak/start ratios, branch-sequence invariance, constant-term discrepancy, lattice noninvariance, inverse branches, inverse trees, predecessor sets, basin transport, directed functional graph isomorphism, generalized scaling factors, finite computational verification, one billion starting values, 10⁹ verification, inherited computational records, finite verification transfer, arbitrary-precision arithmetic, reproducible computational mathematics, arithmetic dynamics, discrete dynamical systems, computational number theory, global convergence equivalence, open mathematical conjectures.
+10. The On-Line Encyclopedia of Integer Sequences. [A006666](https://oeis.org/A006666).
 
 ---
 
-Research article and extended computational investigation by Farhad Banazadeh.
+## 79. Acknowledgments and Historical Research Integrity
 
-Related OEIS sequence A085023 — contribution and extension, not original sequence authorship.
+The research author acknowledges the original historical registration of OEIS A185023 by Michel Lagneau in 2012.
 
-**Ternary arithmetic dynamics • OEIS A085023 contributor • 4ʳ-scaled family • Exact algebraic conjugacy • Unique positive fixed point • Exact cycle preservation • Constant-term discrepancy • Stopping-time invariance • Verification through 1,000,000,000 starting values • Maximum stopping time 540 • Global convergence remains open**
+The contributions of T. D. Noe, Harvey P. Dale, Alois P. Heinz, and other contributors to the existing OEIS entry are also acknowledged.
+
+The editorial work associated with the identification and consolidation of the equivalent independent submission is acknowledged.
+
+The former identifier A399797 is retained in this documentation to preserve the historical provenance of the independent submission.
+
+This repository does not attempt to reinstate the former identifier as an active OEIS entry.
+
+It does not claim original authorship of A185023.
+
+The purpose of the historical documentation is to distinguish the earlier registration from the independent mathematical reconstruction and subsequent scientific contributions.
+
+The initial publication notification and subsequent editorial correspondence are described according to the research author's retained correspondence and personal account.
+
+The public OEIS records provide the documentary basis for the original attribution, contributed material, and recorded duplicate removal.
+
+Historical priority is acknowledged.
+
+Independent research provenance is preserved.
+
+Subsequent mathematical and computational contributions are explicitly attributed.
+
+---
+
+## 80. Author Information and Research Resources
+
+**Farhad Banazadeh**
+
+Independent Mathematical Researcher
+
+- ORCID: [0009-0004-7023-0298](https://orcid.org/0009-0004-7023-0298)
+- Email: [fn.bana@hotmail.com](mailto:fn.bana@hotmail.com)
+- GitHub: [FarhadBanazadeh](https://github.com/FarhadBanazadeh)
+- Research repository: [sequence-computations](https://github.com/FarhadBanazadeh/sequence-computations)
+- OEIS profile: [Farhad Banazadeh](https://oeis.org/wiki/User:Farhad_Banazadeh)
+- Associated OEIS entry: [A185023](https://oeis.org/A185023)
+- Historical independent submission: A399797
+- Original computational publication: [22195651](https://zenodo.org/records/22195651)
+- Related structural note: [22195652](https://zenodo.org/records/22195652)
+- Present structural article: [22228200](https://zenodo.org/records/22228200)
+- Extended computational publication: [22685074](https://zenodo.org/records/22685074)
+
+---
+
+## 81. Keywords
+
+Collatz-type map; generalized Collatz problem; ternary arithmetic dynamics; integer dynamical systems; modular arithmetic; residue-dependent affine transformations; division by three; multiplication by four; independent rediscovery; OEIS A185023; former OEIS A399797; OEIS contribution; historical research provenance; algebraic conjugacy; exact scaling; powers of four; invariant arithmetic domains; functional graph isomorphism; inverse trees; periodic orbits; fixed points; minimal periods; stopping-time invariance; first-descent times; maximum intermediate values; normalized orbit geometry; computational number theory; exhaustive verification; 128-bit arithmetic; computational reproducibility; probabilistic contraction; logarithmic drift; convergence conjecture; infinite scaled families.
+
+---
+
+## 82. Final Scientific Statement
+
+The original historical authorship of OEIS A185023 belongs to Michel Lagneau.
+
+The independently developed 2026 research, former independent submission A399797, subsequent computational investigations, officially attributed OEIS contributions, and the mathematical development presented in this scaled-family article are attributed to Farhad Banazadeh.
+
+The exact structural theorem is
+
+$$
+\boxed{T_r^j(4^r k)=4^r T^j(k)}
+$$
+
+The corresponding global conjecture is
+
+$$
+\boxed{T_r^j(4^r k)=4^r}
+$$
+
+for some nonnegative iteration index j for every admissible starting value.
+
+The structural equivalence is proved.
+
+The original verification through 10⁹ and subsequent reported verification through 10¹¹ provide finite computational evidence.
+
+Universal convergence remains an open mathematical problem.
+
+---
+
+**Original OEIS registration: A185023 (2012) • Independent rediscovery: Farhad Banazadeh (2026) • Former independent submission: A399797 • Official contributions: September 15, 2026 • Recorded duplicate removal: September 30, 2026 • Original verification: 10⁹ • Extended verification: 10¹¹ • Exact algebraic conjugacy • Infinite 4ʳ-scaled family • Global convergence open**
+
+---
