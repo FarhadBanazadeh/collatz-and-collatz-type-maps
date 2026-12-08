@@ -1187,12 +1187,7 @@ according to the selected affine branch.
 Then the exact identity is
 
 $$
-\boxed{
-\log\left(\frac{x_L}{x_0}\right)
-=
-B\log4-L\log3+
-\sum_{j\in I}\log\left(1+\frac{\varepsilon_j}{4x_j}\right)
-}
+\log\left(\frac{x_L}{x_0}\right)=B\log 4-L\log 3+\sum_{j\in I}\log\left(1+\frac{\varepsilon_j}{4x_j}\right)
 $$
 
 The final summation accounts for the additive corrections.
@@ -2382,11 +2377,7 @@ The peak iteration remains unchanged.
 The normalized peak ratio is preserved:
 
 $$
-\boxed{
-\frac{P_r(4^rk)}{4^rk}
-=
-\frac{P(k)}{k}
-}
+\frac{P_r(4^r k)}{4^r k}=\frac{P(k)}{k}
 $$
 
 The scaling transformation also preserves:
