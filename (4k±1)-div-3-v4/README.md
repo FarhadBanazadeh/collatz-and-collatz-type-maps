@@ -1,9 +1,9 @@
 
-# Phase-Modulated Strict Barrier Asymptotics for the (4k ± 1)/3 Domain
+# Phase-Modulated Strict Barrier Asymptotics for the (4k±1)/3 Domain
 
 ## An IID Geometric Valuation Model
 
-### Version 4 — V4 [NT] — November 9, 2026
+### Version 4 — V4 
 
 **Farhad Banazadeh — Independent Mathematical Researcher**
 
