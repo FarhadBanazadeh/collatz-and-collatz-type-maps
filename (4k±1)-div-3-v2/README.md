@@ -1201,7 +1201,7 @@ $$
 Thus,
 
 $$
-\boxed{\text{Certification rate}=100\%}
+\boxed{\mathrm{Certification\ rate}=100\%}
 $$
 
 Every tested starting value entered the previously verified base interval.
@@ -2714,13 +2714,13 @@ They do not represent separately executed exhaustive scans at every scaling leve
 For corresponding reaching trajectories,
 
 $$
-\boxed{\sigma_r(4^rk)=\sigma(k)}
+\tau_r(4^r k)=\tau(k)
 $$
 
 The maximum intermediate value satisfies
 
 $$
-\boxed{P_r(4^rk)=4^rP(k)}
+P_r(4^r k)=4^r P(k)
 $$
 
 The peak iteration remains unchanged.
@@ -2728,11 +2728,7 @@ The peak iteration remains unchanged.
 The normalized peak ratio is preserved:
 
 $$
-\boxed{
-\frac{P_r(4^rk)}{4^rk}
-=
-\frac{P(k)}{k}
-}
+\boxed{\frac{P_r(4^r k)}{4^r k}=\frac{P(k)}{k}}
 $$
 
 The scaling transformation also preserves:
