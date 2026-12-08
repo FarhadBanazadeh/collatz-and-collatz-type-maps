@@ -1,40 +1,40 @@
 
-# Phase-Modulated Strict Barrier Asymptotics for the (4k±1)/3 Domain
+# Phase-Modulated Strict Barrier Asymptotics for the (4k ± 1)/3 Domain
 
 ## An IID Geometric Valuation Model
 
-### Version 4 — V4 
+### Version 4 — V4 [NT]
 
 **Farhad Banazadeh — Independent Mathematical Researcher**
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24079772.svg)](https://doi.org/10.5281/zenodo.24079772)
 [![Version](https://img.shields.io/badge/Version-V4-blue)](https://doi.org/10.5281/zenodo.24079772)
-[![Research](https://img.shields.io/badge/Research-Number%20Theory-purple)](https://doi.org/10.5281/zenodo.24079772)
-[![Model](https://img.shields.io/badge/Model-IID%20Geometric%20Valuations-blue)](https://doi.org/10.5281/zenodo.24079772)
-[![Phase Asymptotic](https://img.shields.io/badge/Phase--Modulated%20Asymptotic-Proved-brightgreen)](https://doi.org/10.5281/zenodo.24079772)
-[![Polynomial Exponent](https://img.shields.io/badge/Polynomial%20Exponent--3%2F2-purple)](https://doi.org/10.5281/zenodo.24079772)
-[![Nonconstant Phase](https://img.shields.io/badge/Nonconstant%20Phase-Proved-brightgreen)](https://doi.org/10.5281/zenodo.24079772)
-[![Analytic Lower Bound](https://img.shields.io/badge/Analytic%20Lower%20Bound-0.69401745-brightgreen)](https://doi.org/10.5281/zenodo.24079772)
-[![Certified Upper Bound](https://img.shields.io/badge/Certified%20Upper%20Bound-W%20%3C%202.572-brightgreen)](https://doi.org/10.5281/zenodo.24079772)
-[![Phase Distribution](https://img.shields.io/badge/Phase%20Distribution-Atom--Free-brightgreen)](https://doi.org/10.5281/zenodo.24079772)
-[![Total Variation](https://img.shields.io/badge/Total%20Variation-Exact-purple)](https://doi.org/10.5281/zenodo.24079772)
-[![Covariance](https://img.shields.io/badge/Covariance-Exact%20Spectral%20Identity-purple)](https://doi.org/10.5281/zenodo.24079772)
-[![Covariance Cusp](https://img.shields.io/badge/Covariance%20Cusp-Proved-brightgreen)](https://doi.org/10.5281/zenodo.24079772)
-[![Positive Definiteness](https://img.shields.io/badge/Strict%20Positive%20Definiteness-Proved-brightgreen)](https://doi.org/10.5281/zenodo.24079772)
-[![Arithmetic](https://img.shields.io/badge/Arithmetic-Exact%20Rational%20and%20Directed%20Decimal-blue)](https://doi.org/10.5281/zenodo.24079772)
-[![Certificate](https://img.shields.io/badge/Certificate-Standalone%20Python-brightgreen)](https://doi.org/10.5281/zenodo.24079772)
-[![Formal Verification](https://img.shields.io/badge/Formal%20Verification-Not%20Machine%20Checked-orange)](https://doi.org/10.5281/zenodo.24079772)
 [![OEIS](https://img.shields.io/badge/OEIS-A185023-blue)](https://oeis.org/A185023)
-[![Former OEIS Registration](https://img.shields.io/badge/Former%20OEIS-A399797-orange)](https://oeis.org/wiki/Deleted_sequences#September_2026)
-[![Independent Rediscovery](https://img.shields.io/badge/Independent%20Rediscovery-2026-purple)](https://github.com/FarhadBanazadeh)
-[![OEIS Contributor](https://img.shields.io/badge/OEIS%20Contributor-Farhad%20Banazadeh-blue)](https://oeis.org/A185023)
-[![Version 1](https://img.shields.io/badge/V1-10%5E9-blue)](https://doi.org/10.5281/zenodo.22195652)
-[![Version 2](https://img.shields.io/badge/V2-10%5E11-blue)](https://doi.org/10.5281/zenodo.22685074)
-[![Version 3](https://img.shields.io/badge/V3-Exact%20Symbolic%20Dynamics-blue)](https://doi.org/10.5281/zenodo.22964212)
-[![Scaled Family](https://img.shields.io/badge/Scaled%20Family-4%5Er-purple)](https://doi.org/10.5281/zenodo.22228200)
-[![Global Convergence](https://img.shields.io/badge/Global%20Convergence-Open-orange)](https://doi.org/10.5281/zenodo.22964212)
-[![ORCID](https://img.shields.io/badge/ORCID-0009--0004--7023--0298-A6CE39)](https://orcid.org/0009-0004-7023-0298)
-[![GitHub](https://img.shields.io/badge/GitHub-FarhadBanazadeh-black?logo=github)](https://github.com/FarhadBanazadeh)
+[![Former OEIS](https://img.shields.io/badge/Former_OEIS-A399797-lightgrey)](https://oeis.org/wiki/Deleted_sequences#September_2026)
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0004--7023--0298-green)](https://orcid.org/0009-0004-7023-0298)
+[![GitHub](https://img.shields.io/badge/GitHub-FarhadBanazadeh-black)](https://github.com/FarhadBanazadeh)
+![Research](https://img.shields.io/badge/Research-Number_Theory-purple)
+![Model](https://img.shields.io/badge/Model-IID_Geometric-blue)
+![Asymptotic](https://img.shields.io/badge/Asymptotic-Phase_Modulated-blue)
+![Exponent](https://img.shields.io/badge/Polynomial_Exponent-minus_3_over_2-blue)
+![Phase](https://img.shields.io/badge/Phase-Nonconstant-green)
+![Lower Bound](https://img.shields.io/badge/Analytic_Lower_Bound-0.69401745-green)
+![Upper Bound](https://img.shields.io/badge/Certified_Upper_Bound-2.572-green)
+![Distribution](https://img.shields.io/badge/Phase_Distribution-Atom_Free-green)
+![Variation](https://img.shields.io/badge/Total_Variation-Exact-green)
+![Covariance](https://img.shields.io/badge/Covariance-Exact-green)
+![Cusp](https://img.shields.io/badge/Covariance_Cusp-Exact-green)
+![Positive Definiteness](https://img.shields.io/badge/Positive_Definiteness-Strict-green)
+![Certificate](https://img.shields.io/badge/Certificate-Directed_Decimal-blue)
+![Rediscovery](https://img.shields.io/badge/Independent_Rediscovery-2026-blue)
+![Contributor](https://img.shields.io/badge/OEIS-Contributor-blue)
+![Formal Verification](https://img.shields.io/badge/Formal_Verification-Not_Established-lightgrey)
+![Convergence](https://img.shields.io/badge/Global_Convergence-Open-orange)
+
+[![Version 1](https://img.shields.io/badge/Version_1-Zenodo-blue)](https://doi.org/10.5281/zenodo.22195652)
+[![Version 2](https://img.shields.io/badge/Version_2-Zenodo-blue)](https://doi.org/10.5281/zenodo.22685074)
+[![Version 3](https://img.shields.io/badge/Version_3-Zenodo-blue)](https://doi.org/10.5281/zenodo.22964212)
+[![Scaled Family](https://img.shields.io/badge/Scaled_Family-Zenodo-blue)](https://doi.org/10.5281/zenodo.22228200)
 
 ---
 
@@ -47,12 +47,12 @@
 | Publication version | V4 [NT] |
 | Manuscript date | November 9, 2026 |
 | Manuscript length | 33 pages |
-| Research areas | Number theory, probability theory, arithmetic dynamics, Fourier analysis |
+| Research areas | Number theory, probability, arithmetic dynamics, Fourier analysis |
 | Publication platform | Zenodo |
 | Current DOI | [10.5281/zenodo.24079772](https://doi.org/10.5281/zenodo.24079772) |
-| Version 1 DOI | [10.5281/zenodo.22195652](https://doi.org/10.5281/zenodo.22195652) |
-| Version 2 DOI | [10.5281/zenodo.22685074](https://doi.org/10.5281/zenodo.22685074) |
-| Version 3 DOI | [10.5281/zenodo.22964212](https://doi.org/10.5281/zenodo.22964212) |
+| Version 1 | [10.5281/zenodo.22195652](https://doi.org/10.5281/zenodo.22195652) |
+| Version 2 | [10.5281/zenodo.22685074](https://doi.org/10.5281/zenodo.22685074) |
+| Version 3 | [10.5281/zenodo.22964212](https://doi.org/10.5281/zenodo.22964212) |
 | Related scaled family | [10.5281/zenodo.22228200](https://doi.org/10.5281/zenodo.22228200) |
 | Associated base OEIS sequence | [A185023](https://oeis.org/A185023) |
 | Original OEIS author | Michel Lagneau |
@@ -61,17 +61,17 @@
 | Former independent submission | A399797 |
 | OEIS contribution date | September 15, 2026 |
 | Recorded duplicate removal | September 30, 2026 |
-| Probabilistic model | IID geometric valuation symbols |
+| Probabilistic model | IID geometric valuations |
 | Critical slope | log₃ 4 |
 | Original valuation mean | 1.5 |
 | Original valuation variance | 0.75 |
 | Exponential decay factor | Approximately 0.9523926526 |
 | Polynomial decay exponent | -3/2 |
 | Leading coefficient | Positive, bounded, nonconstant, periodic |
-| Analytic oscillation lower bound | Approximately 0.6940174507 |
+| Analytical oscillation lower bound | Approximately 0.6940174507 |
 | Certified oscillation upper bound | Strictly below 2.572 |
-| Finite phase truncation | N = 400 |
-| Number of retained phase jumps | 401 |
+| Phase truncation | N = 400 |
+| Retained phase jumps | 401 |
 | Endpoint-tail cutoff | M = 3200 |
 | Limiting phase distribution | Atom-free |
 | Distributional derivative | Exact |
@@ -85,7 +85,7 @@
 | Independent external peer review | Not established |
 | Global integer convergence | Open |
 | ORCID | [0009-0004-7023-0298](https://orcid.org/0009-0004-7023-0298) |
-| Email | [fn.bana@hotmail.com](mailto:fn.bana@hotmail.com) |
+| Email | fn.bana@hotmail.com |
 | GitHub | [FarhadBanazadeh](https://github.com/FarhadBanazadeh) |
 
 ---
@@ -94,39 +94,40 @@
 
 Version 4 develops a probabilistic and analytical continuation of the ternary (4k ± 1)/3 Collatz-type research program.
 
-Unlike Versions 1 and 2, which primarily investigate exhaustive finite computational verification, and Version 3, which establishes exact 3-adic symbolic dynamics and density-one first descent, Version 4 studies the long-time persistence probability of the associated iid geometric valuation model.
+Versions 1 and 2 primarily investigate exhaustive finite computational verification. Version 3 establishes exact 3-adic symbolic dynamics, density-one first descent, cycle constraints, and fresh audited computational certification.
 
-The principal contributions include:
+Version 4 studies the long-time persistence probability of the associated iid geometric valuation model.
+
+Its principal contributions include:
 
 - Exact rational finite-horizon persistence probabilities.
 - Strict Spitzer–Sparre Andersen factorization.
-- Exact endpoint probability formulas.
+- Exact negative-binomial endpoint probabilities.
 - Exponential change of measure.
 - A tilted geometric distribution with critical mean.
-- A lattice local central limit theorem.
+- Lattice local central limit analysis.
 - Discontinuous-phase convolution transfer.
 - Phase-modulated exponential-polynomial asymptotics.
-- An explicit positive nonconstant periodic coefficient.
+- A positive nonconstant periodic coefficient.
 - Exact Fourier coefficients.
-- Analytic lower and upper oscillation bounds.
+- Analytical oscillation bounds.
 - Exact phase discontinuities.
 - Exact distributional derivative.
 - Exact total variation.
-- An atom-free limiting phase distribution.
-- Uniform convergence of empirical distribution functions.
+- Atom-free limiting phase distribution.
+- Uniform empirical distribution convergence.
 - Exact spectral variance.
 - Exact real-space second moments.
 - Exact shifted covariance.
-- Strict positive definiteness of the covariance kernel.
-- An exact one-sided covariance cusp.
-- Integer-exact ordering of phase discontinuities.
-- A reproducible finite-jump interval certificate.
-- An independent directed-decimal numerical implementation.
+- Strict positive definiteness.
+- Exact local covariance cusp.
+- Integer-exact phase ordering.
+- Reproducible directed-decimal numerical certification.
 
 The principal asymptotic result is
 
 $$
-h_n=\rho^n n^{-3/2}(K(\{\alpha n\})+o(1))
+h_n=\rho^n n^{-3/2}(K(\theta_n)+o(1))
 $$
 
 where
@@ -135,19 +136,25 @@ $$
 \alpha=\log_3 4
 $$
 
-and K is an explicitly defined nonconstant periodic function.
+and
+
+$$
+\theta_n=\alpha n-\lfloor\alpha n\rfloor
+$$
+
+The function K is explicitly defined, positive, bounded, periodic, and nonconstant.
 
 The final oscillation bounds are
 
 $$
-\frac{1}{\sqrt{2\pi\alpha(\alpha-1)}}\leq W\lt2.572
+\frac{1}{\sqrt{2\pi\alpha(\alpha-1)}}\leq W\lt 2.572
 $$
 
 The lower bound is analytical.
 
-The upper bound is established by the reported reproducible directed-rounding computation together with the analytical inequalities.
+The upper bound is supported by the reported reproducible directed-decimal computation and the associated analytical inequalities.
 
-These statements concern the iid symbolic model. They do not prove universal convergence of deterministic integer trajectories.
+These statements concern the iid symbolic model and do not establish universal deterministic integer convergence.
 
 ---
 
@@ -155,15 +162,9 @@ These statements concern the iid symbolic model. They do not prove universal con
 
 ### 3.1. Original Historical OEIS Registration
 
-The currently approved OEIS sequence associated with the arithmetic map investigated in this repository is
+The currently approved OEIS sequence associated with the arithmetic map investigated in this repository is [A185023](https://oeis.org/A185023).
 
-**[A185023](https://oeis.org/A185023).**
-
-The original sequence was registered by
-
-**[Michel Lagneau](https://oeis.org/wiki/User:Michel_Lagneau)**
-
-on February 4, 2012.
+The original sequence was registered by **Michel Lagneau** on February 4, 2012.
 
 The historical priority of this original OEIS registration is fully acknowledged.
 
@@ -177,7 +178,7 @@ The present research has its own independent mathematical and computational deve
 
 According to the research author's account, the arithmetic domain investigated in this repository was independently conceived, formulated, constructed, implemented, and computationally studied without prior knowledge of the existence of OEIS A185023.
 
-The mathematical idea and the development of the arithmetic transformation were not derived from the work of Michel Lagneau.
+The mathematical idea and development of the arithmetic transformation were not derived from the work of Michel Lagneau.
 
 At the time of the independent construction, the research author was unaware that an equivalent arithmetic system and stopping-time sequence had already been registered in OEIS in 2012.
 
@@ -197,7 +198,7 @@ The independent investigation involved:
 
 The earlier OEIS entry was identified only during the subsequent editorial process.
 
-Accordingly, the research presented here is described as an independent rediscovery followed by mathematical, structural, and computational development.
+Accordingly, the research presented here is described as an independent rediscovery followed by mathematical, structural, analytical, and computational development.
 
 This independent origin is compatible with full acknowledgment of the historical priority of the earlier registration.
 
@@ -209,11 +210,7 @@ The independently generated stopping-time sequence was submitted to OEIS under t
 
 According to the author's retained editorial correspondence, the submission was initially accepted and published by OEIS in September 2026.
 
-The research author received an official publication notification from
-
-[Sean A. Irvine](https://oeis.org/wiki/User:Sean_A._Irvine),
-
-an OEIS Editor-in-Chief.
+The research author received an official publication notification from Sean A. Irvine, an OEIS Editor-in-Chief.
 
 At the time of this independent submission, the research author had not been aware of the previously existing sequence A185023.
 
@@ -229,11 +226,7 @@ According to the research author's account, less than two days after the initial
 
 The communication explained that the independently submitted sequence corresponded to a previously registered sequence.
 
-The earlier sequence was
-
-[A185023](https://oeis.org/A185023),
-
-originally registered by Michel Lagneau on February 4, 2012.
+The earlier sequence was A185023, originally registered by Michel Lagneau on February 4, 2012.
 
 The relevant contributions were subsequently incorporated into the existing OEIS entry.
 
@@ -249,7 +242,7 @@ Nor does the removal of the duplicate identifier invalidate the subsequent mathe
 
 The historical relationship between A399797 and A185023 is documented in the official OEIS deleted-sequences register.
 
-**Official archival source:**
+Official archival source:
 
 [OEIS Deleted Sequences — September 2026](https://oeis.org/wiki/Deleted_sequences#September_2026)
 
@@ -269,7 +262,7 @@ The recorded duplicate-removal date is distinct from the September 15, 2026 date
 
 | Date | Event | Attribution |
 |---|---|---|
-| February 4, 2012 | Original OEIS registration of A185023 | Michel Lagneau |
+| February 4, 2012 | Original registration of A185023 | Michel Lagneau |
 | February 6, 2012 | Additional OEIS comment | T. D. Noe |
 | July 20, 2013 | Mathematica implementation | Harvey P. Dale |
 | 2026 | Independent mathematical rediscovery | Farhad Banazadeh |
@@ -277,10 +270,11 @@ The recorded duplicate-removal date is distinct from the September 15, 2026 date
 | September 1, 2026 | Related scaled-family manuscript | Farhad Banazadeh |
 | September 10, 2026 | Extended V2 computational manuscript | Farhad Banazadeh |
 | September 2026 | Independent submission and reported initial publication under A399797 | Farhad Banazadeh |
-| September 15, 2026 | Officially attributed contributions within A185023 | Farhad Banazadeh |
-| September 25, 2026 | V3.0 analytical and audited computational manuscript | Farhad Banazadeh |
-| September 30, 2026 | Recorded removal of A399797 as a duplicate of A185023 | Alois P. Heinz |
+| September 15, 2026 | Attributed contributions within A185023 | Farhad Banazadeh |
+| September 25, 2026 | V3 analytical and audited computational manuscript | Farhad Banazadeh |
+| September 30, 2026 | Recorded removal of A399797 as a duplicate | Alois P. Heinz |
 | September 30, 2026 | Additional Maple implementation | Alois P. Heinz |
+| November 9, 2026 | V4 probabilistic and analytical manuscript | Farhad Banazadeh |
 
 The initial publication and subsequent editorial correspondence are described according to the author's account and retained correspondence.
 
@@ -300,6 +294,7 @@ The initial publication and subsequent editorial correspondence are described ac
 | Version 2 research | Farhad Banazadeh |
 | Version 3 analytical research | Farhad Banazadeh |
 | Fresh audited accelerated computation | Farhad Banazadeh |
+| Version 4 probabilistic research | Farhad Banazadeh |
 | Related scaled-family research | Farhad Banazadeh |
 | Current approved OEIS identifier | A185023 |
 
@@ -324,7 +319,7 @@ No claim is made concerning absolute historical priority for every related mathe
 ### 3.9. Historical and Editorial Sources
 
 - [Current approved OEIS sequence A185023](https://oeis.org/A185023)
-- [A185023 revision history](https://oeis.org/history?seq=A185023)
+- [A185023 revision history](https://oeis.org/A185023/history)
 - [A185023 internal format](https://oeis.org/A185023/internal)
 - [Former identifier A399797](https://oeis.org/A399797)
 - [Official OEIS deleted-sequences register](https://oeis.org/wiki/Deleted_sequences#September_2026)
@@ -337,48 +332,43 @@ No claim is made concerning absolute historical priority for every related mathe
 
 ## 4. Evolution of the Research Program
 
-| Version | Principal contribution | DOI |
+| Version | Principal contribution | Publication |
 |---|---|---|
-| V1 | Original arithmetic definition, heuristic analysis, verification through 10⁹ | [22195652](https://doi.org/10.5281/zenodo.22195652) |
-| V2 | Extended 128-bit exhaustive certification through 10¹¹ | [22685074](https://doi.org/10.5281/zenodo.22685074) |
-| V3 | Exact 3-adic symbolic dynamics, density-one first descent, cycle constraints, fresh audited certification | [22964212](https://doi.org/10.5281/zenodo.22964212) |
-| V4 | Phase-modulated strict barrier asymptotics, phase geometry, limiting distribution, covariance, and numerical oscillation certificate | [24079772](https://doi.org/10.5281/zenodo.24079772) |
-| Scaled family | Exact algebraic conjugacy under powers of four | [22228200](https://doi.org/10.5281/zenodo.22228200) |
-
-The Version 4 manuscript is dated November 9, 2026.
+| V1 | Original definition, heuristic analysis, verification through 10⁹ | [Zenodo](https://doi.org/10.5281/zenodo.22195652) |
+| V2 | Extended 128-bit certification through 10¹¹ | [Zenodo](https://doi.org/10.5281/zenodo.22685074) |
+| V3 | Exact 3-adic dynamics, density-one descent, cycle constraints, fresh audited certification | [Zenodo](https://doi.org/10.5281/zenodo.22964212) |
+| V4 | Phase asymptotics, Fourier analysis, limiting distribution, covariance, oscillation certificate | [Zenodo](https://doi.org/10.5281/zenodo.24079772) |
+| Scaled family | Exact algebraic conjugacy under powers of four | [Zenodo](https://doi.org/10.5281/zenodo.22228200) |
 
 Version 4 does not report a new exhaustive integer verification cutoff beyond 10¹¹.
 
-Instead, it develops a separate probabilistic analysis of the valuation-symbol process associated with Version 3.
+It develops a separate probabilistic analysis of the valuation-symbol process associated with Version 3.
 
 ---
 
 ## 5. Original Arithmetic Map
 
-Define the positive-integer transformation by
+Define the positive-integer transformation F by its three residue-dependent branches.
 
 $$
-F(n)=
-\begin{cases}
-n/3,&n\equiv0\pmod3,\\
-(4n-1)/3,&n\equiv1\pmod3,\\
-(4n+1)/3,&n\equiv2\pmod3.
-\end{cases}
-$$
-
-The equivalent quotient-based identities are
-
-$$
-F(3m)=m
+F(3k)=k
 $$
 
 $$
-F(3m+1)=4m+1
+F(3k+1)=4k+1
 $$
 
 $$
-F(3m+2)=4m+3
+F(3k+2)=4k+3
 $$
+
+Equivalently:
+
+| Residue of n modulo 3 | F(n) |
+|---|---|
+| 0 | n/3 |
+| 1 | (4n-1)/3 |
+| 2 | (4n+1)/3 |
 
 The unique positive fixed point is
 
@@ -394,9 +384,7 @@ That conjecture remains open.
 
 ## 6. Association with OEIS A185023
 
-[![OEIS A185023](https://img.shields.io/badge/Integer%20Sequence-A185023-blue)](https://oeis.org/A185023)
-
-OEIS A185023 records the number of original-map iterations required to reach one.
+[OEIS A185023](https://oeis.org/A185023) records the number of original-map iterations required to reach one.
 
 Define the full stopping-time function by
 
@@ -456,11 +444,11 @@ The updated OEIS entry attributes the following contributions to Farhad Banazade
 - C programming implementation.
 - Bibliographic link to the extended computational publication.
 
-The associated computational publication is Version 2:
+Associated publication:
 
-[10.5281/zenodo.22685074](https://doi.org/10.5281/zenodo.22685074)
+[Version 2 — Extended Computational Verification](https://doi.org/10.5281/zenodo.22685074)
 
-The exact conditional recurrences are
+For reaching trajectories, the recurrences are
 
 $$
 s(1)=0
@@ -485,18 +473,16 @@ The final recursive input form allows nonnegative integers n.
 | Input | Condition | Result |
 |---|---|---|
 | 1 | Initial condition | 0 |
-| 3n | s(n) is nonnegative | s(n) + 1 |
+| 3n | s(n) is nonnegative | s(n)+1 |
 | 3n | Otherwise | -1 |
-| 3n + 1 | s(4n + 1) is nonnegative | s(4n + 1) + 1 |
-| 3n + 1 | Otherwise | -1 |
-| 3n + 2 | s(4n + 3) is nonnegative | s(4n + 3) + 1 |
-| 3n + 2 | Otherwise | -1 |
+| 3n+1 | s(4n+1) is nonnegative | s(4n+1)+1 |
+| 3n+1 | Otherwise | -1 |
+| 3n+2 | s(4n+3) is nonnegative | s(4n+3)+1 |
+| 3n+2 | Otherwise | -1 |
 
 The value minus one is a convention for a hypothetical non-reaching classification.
 
 It does not indicate that a non-reaching trajectory has been discovered.
-
-These identities do not independently establish universal convergence.
 
 The subsequent Version 3 and Version 4 analytical results are not represented as separately approved OEIS contributions.
 
@@ -513,12 +499,10 @@ The following elementary implementation illustrates the contributed original-map
         long long n, k, s;
 
         for (n = 1; n <= 100; n++) {
-
             k = n;
             s = 0;
 
             while (k != 1) {
-
                 if (k % 3 == 0) {
                     k = k / 3;
                 } else if (k % 3 == 1) {
@@ -536,7 +520,7 @@ The following elementary implementation illustrates the contributed original-map
         return 0;
     }
 
-**Contribution attribution:** Farhad Banazadeh, September 15, 2026.
+Contribution attribution: Farhad Banazadeh, September 15, 2026.
 
 This elementary implementation is intended for generating initial sequence terms.
 
@@ -549,17 +533,17 @@ It assumes termination and is distinct from the checked unsigned 128-bit product
 Define the admissible positive-integer domain by
 
 $$
-S=\{n\geq1:3\nmid n\}
+D=\{n\geq1:3\nmid n\}
 $$
 
 Define the signed residue function by
 
 $$
-\sigma(n)=
-\begin{cases}
-1,&n\equiv1\pmod3,\\
--1,&n\equiv2\pmod3.
-\end{cases}
+\sigma(n)=1,\qquad n\equiv1\pmod3
+$$
+
+$$
+\sigma(n)=-1,\qquad n\equiv2\pmod3
 $$
 
 The complete valuation is
@@ -579,7 +563,7 @@ Version 3 establishes exact iid signed symbolic dynamics under normalized Haar m
 The exact valuation distribution is
 
 $$
-\mathbb{P}(a=j)=\frac{2}{3^j}
+P(a=j)=\frac{2}{3^j}
 $$
 
 for every positive integer j.
@@ -601,16 +585,10 @@ $$
 be independent and identically distributed positive-integer random variables with
 
 $$
-\mathbb{P}(a_i=j)=\frac{2}{3^j}
+P(a_i=j)=\frac{2}{3^j},\qquad j\geq1
 $$
 
-for
-
-$$
-j=1,2,3,\ldots
-$$
-
-The distribution is normalized because
+The distribution is normalized:
 
 $$
 \sum_{j=1}^{\infty}\frac{2}{3^j}=1
@@ -619,7 +597,7 @@ $$
 Its expectation and variance are
 
 $$
-\mathbb{E}[a_i]=\frac32
+E[a_i]=\frac32
 $$
 
 $$
@@ -665,7 +643,7 @@ the strict persistence event requires the valuation process to remain below its 
 Define the strict persistence probability by
 
 $$
-h_n=\mathbb{P}(A_t\lt\alpha t,\ 1\leq t\leq n)
+h_n=P(A_j\lt\alpha j,\ 1\leq j\leq n)
 $$
 
 with
@@ -677,13 +655,12 @@ $$
 Define the endpoint probability by
 
 $$
-b_n=\mathbb{P}(A_n\lt\alpha n)
+b_n=P(A_n\lt\alpha n)
 $$
 
-The distinction is essential:
+The endpoint probability tests only the final accumulated valuation.
 
-- The endpoint probability tests only the final accumulated valuation.
-- The persistence probability requires every intermediate partial sum to remain below the barrier.
+The persistence probability requires every intermediate partial sum to remain below the barrier.
 
 Consequently,
 
@@ -694,10 +671,10 @@ $$
 The strict barrier is equivalent to
 
 $$
-3^{A_t}\lt4^t
+3^{A_j}\lt4^j
 $$
 
-This is the same multiplicative barrier investigated in the Version 3 symbolic analysis.
+This is the multiplicative barrier investigated in the Version 3 symbolic analysis.
 
 ---
 
@@ -725,23 +702,19 @@ $$
 m_n=\lfloor\alpha n\rfloor
 $$
 
-Since the accumulated valuation is integer-valued,
+For positive n, the strict barrier is equivalent to
 
 $$
-A_n\lt\alpha n\iff A_n\leq m_n
+A_n\leq m_n
 $$
 
-The threshold can be computed without floating-point logarithms.
-
-For every positive integer n,
+The threshold can be computed without floating-point logarithms:
 
 $$
 3^{m_n}\lt4^n\lt3^{m_n+1}
 $$
 
-The initial thresholds are
-
-| n | mₙ |
+| n | Threshold |
 |---:|---:|
 | 1 | 1 |
 | 2 | 2 |
@@ -761,22 +734,20 @@ Exact integer-power comparisons avoid ambiguity near irrational barrier boundari
 Let
 
 $$
-D_n(s)=\mathbb{P}(A_n=s,\ A_t\lt\alpha t,\ 1\leq t\leq n)
+p_n(s)=P(A_n=s,\ A_j\lt\alpha j,\ 1\leq j\leq n)
 $$
 
 Initialize
 
 $$
-D_0(0)=1
+p_0(0)=1
 $$
 
 and
 
 $$
-D_0(s)=0
+p_0(s)=0,\qquad s\neq0
 $$
-
-for every nonzero s.
 
 For admissible totals satisfying
 
@@ -787,32 +758,26 @@ $$
 the exact recurrence is
 
 $$
-D_n(s)=\sum_{j=1}^{s}D_{n-1}(s-j)\frac{2}{3^j}
+p_n(s)=\sum_{j=1}^{s}p_{n-1}(s-j)\frac{2}{3^j}
 $$
 
-Outside this range,
-
-$$
-D_n(s)=0
-$$
+Outside the admissible range, the coefficient is zero.
 
 The persistence probability is
 
 $$
-h_n=\sum_{s=n}^{m_n}D_n(s)
+h_n=\sum_{s=n}^{m_n}p_n(s)
 $$
 
 Every quantity in this recurrence is rational.
 
-The calculation requires no random sampling, Monte Carlo simulation, or asymptotic approximation.
+The calculation requires no random sampling or Monte Carlo simulation.
 
 ---
 
 ## 14. Exact Finite-Horizon Examples
 
 At the first three horizons, the only surviving valuation words consist entirely of ones.
-
-Therefore,
 
 $$
 h_1=\frac23
@@ -826,16 +791,12 @@ $$
 h_3=\frac8{27}
 $$
 
-At the fourth horizon,
+At the fourth horizon, the threshold is five.
 
-$$
-m_4=5
-$$
+The surviving words are:
 
-The surviving words are
-
-    (1, 1, 1, 1)
-    (1, 1, 1, 2)
+- (1,1,1,1)
+- (1,1,1,2)
 
 Thus,
 
@@ -854,8 +815,6 @@ The endpoint probability is larger:
 $$
 b_4=\frac{112}{243}
 $$
-
-It includes words that violate an earlier barrier before satisfying the final endpoint constraint.
 
 | Horizon | Threshold | Endpoint probability | Persistence probability |
 |---:|---:|---:|---:|
@@ -891,18 +850,16 @@ $$
 Consequently,
 
 $$
-\mathbb{P}(A_n=s)=\binom{s-1}{n-1}\frac{2^n}{3^s}
+P(A_n=s)=\binom{s-1}{n-1}\frac{2^n}{3^s}
 $$
 
-The endpoint probability is therefore
+The endpoint probability is
 
 $$
 b_n=\sum_{s=n}^{m_n}\binom{s-1}{n-1}\frac{2^n}{3^s}
 $$
 
-This provides an independent exact-rational route to the endpoint probabilities.
-
-It is distinct from the direct persistence dynamic program.
+This provides an independent exact-rational route to endpoint probabilities.
 
 ---
 
@@ -930,11 +887,9 @@ Since alpha is irrational, a nonempty partial sum cannot equal zero.
 
 Thus the strict and weak barrier conventions coincide for this model.
 
-The Spitzer–Sparre Andersen factorization is classical.
+The Spitzer–Sparre Andersen factorization is classical and is not claimed as a new theorem of the present research.
 
-It is not claimed as a new theorem of the present research.
-
-The model-specific asymptotic phase structure and its consequences are the focus of Version 4.
+The model-specific asymptotic phase structure is the focus of Version 4.
 
 ---
 
@@ -943,7 +898,7 @@ The model-specific asymptotic phase structure and its consequences are the focus
 Differentiating the formal generating-function identity gives
 
 $$
-H'(z)=H(z)\sum_{k=1}^{\infty}b_kz^{k-1}
+H'(z)=H(z)\sum_{n=1}^{\infty}b_nz^{n-1}
 $$
 
 Comparison of coefficients yields
@@ -964,23 +919,19 @@ $$
 h_0=1
 $$
 
-This recurrence is exact.
-
-It can be evaluated using rational arithmetic alone.
-
 For example,
 
 $$
 2h_2=b_1h_1+b_2h_0
 $$
 
-and hence
+Therefore,
 
 $$
 2h_2=\frac49+\frac49=\frac89
 $$
 
-Therefore,
+and
 
 $$
 h_2=\frac49
@@ -1004,8 +955,6 @@ $$
 r=\frac q3=1-\frac1\alpha
 $$
 
-These parameters must not be confused.
-
 Under the tilted probability measure Q,
 
 $$
@@ -1015,7 +964,7 @@ $$
 The tilted mean is
 
 $$
-\mathbb{E}_Q[a]=\alpha
+E_Q[a]=\alpha
 $$
 
 The tilted variance is
@@ -1044,8 +993,6 @@ $$
 0\lt q\lt1
 $$
 
-and
-
 $$
 0\lt\rho\lt1
 $$
@@ -1057,15 +1004,13 @@ $$
 For a valuation word of length n with total s, the likelihood ratio is
 
 $$
-\frac{P(a_1,\ldots,a_n)}{Q(a_1,\ldots,a_n)}
-=
-\left(\frac{2q}{3-q}\right)^nq^{-s}
+\frac{P(a_1,\ldots,a_n)}{Q(a_1,\ldots,a_n)}=\left(\frac{2q}{3-q}\right)^nq^{-s}
 $$
 
 Define the fractional phase by
 
 $$
-\theta_n=\{\alpha n\}
+\theta_n=\alpha n-\lfloor\alpha n\rfloor
 $$
 
 Since
@@ -1077,14 +1022,12 @@ $$
 the exact tilted endpoint identity becomes
 
 $$
-\frac{b_n}{\rho^n}
-=
-q^{\theta_n}\sum_{j=0}^{\infty}q^jQ(A_n=m_n-j)
+\frac{b_n}{\rho^n}=q^{\theta_n}\sum_{j=0}^{\infty}q^jQ(A_n=m_n-j)
 $$
 
 Terms outside the support of the tilted distribution vanish automatically.
 
-This identity separates the exponential decay factor, the irrational phase, and the local tilted probabilities.
+This identity separates exponential decay, irrational phase, and local tilted probabilities.
 
 ---
 
@@ -1093,7 +1036,7 @@ This identity separates the exponential decay factor, the irrational phase, and 
 Under Q, the accumulated valuation has mean
 
 $$
-\mathbb{E}_Q[A_n]=n\alpha
+E_Q[A_n]=\alpha n
 $$
 
 and variance
@@ -1145,7 +1088,7 @@ The function is extended periodically to the real line.
 The periodic phase kernel is
 
 $$
-f(\theta)=\frac{C_0q^{\{\theta\}}}{1-q}
+f(\theta)=\frac{C_0q^{\theta-\lfloor\theta\rfloor}}{1-q}
 $$
 
 The fractional phase is deterministic.
@@ -1172,13 +1115,7 @@ $$
 
 At every integer phase, the kernel has an upward jump of size exactly C₀.
 
-The phase sequence
-
-$$
-\{\alpha n\}
-$$
-
-is dense and equidistributed on the unit circle.
+The phase sequence is dense and equidistributed on the unit circle.
 
 ---
 
@@ -1190,13 +1127,11 @@ $$
 u_n=\frac{h_n}{\rho^n}
 $$
 
-and
+and, for positive n,
 
 $$
 c_n=\frac{b_n}{n\rho^n}
 $$
-
-for positive n.
 
 Set
 
@@ -1242,41 +1177,50 @@ $$
 \sum_{n=0}^{\infty}u_n=e^S
 $$
 
-The notation S in the remainder of this probabilistic analysis denotes the Spitzer exponent rather than the earlier admissible integer domain.
+The notation S denotes the Spitzer exponent throughout the remaining probabilistic analysis.
 
 ---
 
 ## 23. Discontinuous-Phase Convolution Transfer
 
-Consider two nonnegative sequences aₙ and bₙ satisfying a common summable polynomial bound with exponent
+Consider two nonnegative sequences aₙ and bₙ satisfying a common summable polynomial decay bound with exponent p greater than one.
+
+More precisely, suppose that a finite constant C exists such that
+
+$$
+0\leq a_n,b_n\leq C(n+1)^{-p}
+$$
+
+where
 
 $$
 p\gt1
 $$
 
-Suppose
+Suppose also that
 
 $$
-n^pa_n=g(\{\alpha n\})+o(1)
+n^pa_n=g(\alpha n)+o(1)
 $$
 
 and
 
 $$
-n^pb_n=h(\{\alpha n\})+o(1)
+n^pb_n=h(\alpha n)+o(1)
 $$
 
-where g and h are bounded periodic functions.
+where g and h are bounded one-periodic functions.
+
+The convolution is defined by
+
+$$
+(a*b)_n=\sum_{k=0}^{n}a_kb_{n-k}
+$$
 
 The two-factor convolution principle gives
 
 $$
-n^p(a*b)_n
-=
-\sum_{k=0}^{\infty}b_kg(\{\alpha(n-k)\})
-+
-\sum_{k=0}^{\infty}a_kh(\{\alpha(n-k)\})
-+o(1)
+n^p(a*b)_n=\sum_{k=0}^{\infty}b_kg(\alpha(n-k))+\sum_{k=0}^{\infty}a_kh(\alpha(n-k))+o(1)
 $$
 
 The proof separates the convolution into:
@@ -1295,31 +1239,25 @@ This feature is essential for the present irrational lattice model.
 
 ## 24. Exponential Convolution Transfer
 
-Let cₙ be a nonnegative summable sequence with
+Let cₙ be a nonnegative summable sequence satisfying
 
 $$
-c_n=O(n^{-p})
-$$
-
-where
-
-$$
-p\gt1
+c_n=O(n^{-p}),\qquad p\gt1
 $$
 
 Assume
 
 $$
-n^pc_n=f(\{\alpha n\})+o(1)
+n^pc_n=f(\alpha n)+o(1)
 $$
 
 For every fixed positive convolution order l, the transfer argument yields
 
 $$
-n^p(c^{*l})_n
-=
-l\sum_{k=0}^{\infty}(c^{*(l-1)})_kf(\{\alpha(n-k)\})+o(1)
+n^p(c^{*l})_n=l\sum_{k=0}^{\infty}(c^{*(l-1)})_kf(\alpha(n-k))+o(1)
 $$
+
+The zeroth convolution power is the unit mass at index zero.
 
 The factor l counts the possible positions of the large-index contribution.
 
@@ -1328,7 +1266,7 @@ A uniform convolution majorant permits summation over all convolution orders aft
 The resulting phase coefficient is
 
 $$
-K(\theta)=\sum_{k=0}^{\infty}u_kf(\{\theta-\alpha k\})
+K(\theta)=\sum_{k=0}^{\infty}u_kf(\theta-\alpha k)
 $$
 
 The series converges uniformly because f is bounded and the nonnegative coefficients uₖ are summable.
@@ -1340,13 +1278,19 @@ The series converges uniformly because f is bounded and the nonnegative coeffici
 The principal theorem of Version 4 is
 
 $$
-h_n=\rho^n n^{-3/2}(K(\{\alpha n\})+o(1))
+h_n=\rho^n n^{-3/2}(K(\theta_n)+o(1))
 $$
 
 where
 
 $$
-K(\theta)=\frac{C_0}{1-q}\sum_{k=0}^{\infty}u_kq^{\{\theta-\alpha k\}}
+K(\theta)=\sum_{k=0}^{\infty}u_kf(\theta-\alpha k)
+$$
+
+Equivalently,
+
+$$
+K(\theta)=\frac{C_0}{1-q}\sum_{k=0}^{\infty}u_kq^{\theta-\alpha k-\lfloor\theta-\alpha k\rfloor}
 $$
 
 The coefficient K is:
@@ -1362,13 +1306,13 @@ The coefficient K is:
 Define the normalized persistence observable by
 
 $$
-R_n=\frac{n^{3/2}h_n}{\rho^n}
+R_n=n^{3/2}\frac{h_n}{\rho^n}
 $$
 
 Then
 
 $$
-R_n=K(\{\alpha n\})+o(1)
+R_n=K(\theta_n)+o(1)
 $$
 
 The normalized sequence does not converge to a single constant.
@@ -1379,13 +1323,11 @@ The leading asymptotic amplitude depends on the irrational lattice phase.
 
 ## 26. Exponential Decay and Polynomial Correction
 
-The asymptotic contains three mathematically distinct components:
-
 | Component | Expression | Interpretation |
 |---|---|---|
 | Exponential decay | rho raised to n | Dominant decay scale |
 | Polynomial correction | n raised to -3/2 | Persistence correction |
-| Phase coefficient | K({alpha n}) | Irrational lattice modulation |
+| Phase coefficient | K(theta_n) | Irrational lattice modulation |
 
 Since K is bounded above and bounded away from zero,
 
@@ -1405,7 +1347,7 @@ $$
 \lim_{n\to\infty}h_n^{1/n}=\rho
 $$
 
-However, replacing the phase-dependent coefficient by a single asymptotic constant would lose essential information.
+Replacing the phase-dependent coefficient by a single asymptotic constant would lose essential information.
 
 ---
 
@@ -1432,10 +1374,7 @@ $$
 Equivalently,
 
 $$
-\widehat K(j)
-=
-\frac{C_0}{-\log q+2\pi ij}
-\exp\left(\sum_{n=1}^{\infty}c_ne^{-2\pi ij\alpha n}\right)
+\widehat K(j)=\frac{C_0}{-\log q+2\pi ij}\exp\left(\sum_{n=1}^{\infty}c_ne^{-2\pi ij\alpha n}\right)
 $$
 
 Every Fourier coefficient is nonzero.
@@ -1459,9 +1398,7 @@ The result is analytical and does not rely on finite numerical plots.
 Weyl equidistribution gives
 
 $$
-\lim_{M\to\infty}\frac1M\sum_{n=1}^{M}K(\{\alpha n\})e^{-2\pi i\alpha n}
-=
-\widehat K(1)
+\lim_{M\to\infty}\frac1M\sum_{n=1}^{M}K(\theta_n)e^{-2\pi i\alpha n}=\widehat K(1)
 $$
 
 The right-hand side is nonzero.
@@ -1470,13 +1407,7 @@ If Rₙ converged to a constant, the corresponding weighted average would conver
 
 This contradicts the nonvanishing Fourier coefficient.
 
-Therefore,
-
-$$
-R_n=\frac{n^{3/2}h_n}{\rho^n}
-$$
-
-does not converge to a constant.
+Therefore, the normalized persistence sequence does not converge to a constant.
 
 Define the asymptotic oscillation width by
 
@@ -1497,23 +1428,19 @@ $$
 Define the finite harmonic sum
 
 $$
-Z_{N,j}=\sum_{n=1}^{N}c_n\cos(2\pi j\alpha n)
+B_{j,N}=\sum_{n=1}^{N}c_n\cos(2\pi j\alpha n)
 $$
 
 Suppose the omitted coefficient tail satisfies
 
 $$
-\sum_{n>N}c_n\leq E_N
+\sum_{n=N+1}^{\infty}c_n\leq E_N
 $$
 
 Parseval's identity and Popoviciu's variance inequality yield
 
 $$
-W\geq2\sqrt{
-2C_0^2\sum_{j=1}^{J}
-\frac{\exp(2(Z_{N,j}-E_N))}
-{(\log q)^2+4\pi^2j^2}
-}
+W\geq2\sqrt{2C_0^2\sum_{j=1}^{J}\frac{\exp(2(B_{j,N}-E_N))}{(\log q)^2+4\pi^2j^2}}
 $$
 
 This provides a computable lower bound using finitely many Fourier harmonics and an analytical tail allowance.
@@ -1524,8 +1451,6 @@ $$
 W\gt0.29107
 $$
 
-It is retained as a Fourier-based consistency check.
-
 The stronger analytical jump bound developed below supersedes it as the principal lower bound.
 
 ---
@@ -1535,7 +1460,7 @@ The stronger analytical jump bound developed below supersedes it as the principa
 Define the jump locations by
 
 $$
-\beta_k=\{\alpha k\}
+\beta_k=\alpha k-\lfloor\alpha k\rfloor
 $$
 
 The irrationality of alpha implies that these phases are pairwise distinct.
@@ -1569,7 +1494,7 @@ The range of a function must be at least as large as any one of its jumps.
 Therefore,
 
 $$
-W\geq C_0\max_{k\geq0}u_k
+W\geq C_0\sup_{k\geq0}u_k
 $$
 
 Since
@@ -1596,7 +1521,7 @@ $$
 C_0\approx0.6940174507
 $$
 
-This is the strongest principal analytical lower bound stated in the final manuscript.
+This is the principal analytical lower bound stated in the final manuscript.
 
 It requires no numerical interval certificate.
 
@@ -1607,7 +1532,7 @@ It requires no numerical interval certificate.
 Let the phase space be the unit circle
 
 $$
-\mathbb{T}=\mathbb{R}/\mathbb{Z}
+\mathbb T=\mathbb R/\mathbb Z
 $$
 
 The base kernel has distributional derivative
@@ -1621,9 +1546,7 @@ Here delta denotes a unit point mass.
 Summing the translated derivatives gives
 
 $$
-DK=(\log q)K(\theta)\,d\theta
-+
-C_0\sum_{k=0}^{\infty}u_k\delta_{\beta_k}
+DK=(\log q)K(\theta)\,d\theta+C_0\sum_{k=0}^{\infty}u_k\delta_{\beta_k}
 $$
 
 The two components are mutually singular:
@@ -1650,15 +1573,13 @@ The total downward variation is exactly the same.
 Therefore, the total variation on the circle is
 
 $$
-\mathrm{Var}_{\mathbb{T}}(K)=2C_0e^S
+\mathrm{Var}_{\mathbb T}(K)=2C_0e^S
 $$
 
 Equivalently,
 
 $$
-\mathrm{Var}_{\mathbb{T}}(K)
-=
-\frac{2e^S}{\sqrt{2\pi\alpha(\alpha-1)}}
+\mathrm{Var}_{\mathbb T}(K)=\frac{2e^S}{\sqrt{2\pi\alpha(\alpha-1)}}
 $$
 
 Total variation measures the accumulated upward and downward change of the phase function.
@@ -1685,8 +1606,6 @@ This provides an exact mean-value identity for the phase coefficient.
 
 It is also an independent consistency check for numerical approximations.
 
-The mean is not generally equal to either endpoint of the phase range.
-
 ---
 
 ## 35. Limiting Phase Distribution
@@ -1704,9 +1623,7 @@ The limiting phase law is the pushforward of uniform phase measure under K.
 For every bounded continuous function g,
 
 $$
-\lim_{M\to\infty}\frac1M\sum_{n=1}^{M}g(R_n)
-=
-\int_0^1g(K(\theta))\,d\theta
+\lim_{M\to\infty}\frac1M\sum_{n=1}^{M}g(R_n)=\int_0^1g(K(\theta))\,d\theta
 $$
 
 This follows from irrational equidistribution, Riemann integrability, and the asymptotic error tending to zero.
@@ -1724,22 +1641,18 @@ It is not a probability distribution of deterministic integer trajectories.
 For every positive integer p,
 
 $$
-\lim_{M\to\infty}\frac1M\sum_{n=1}^{M}R_n^p
-=
-\int_0^1K(\theta)^p\,d\theta
+\lim_{M\to\infty}\frac1M\sum_{n=1}^{M}R_n^p=\int_0^1K(\theta)^p\,d\theta
 $$
 
 In particular,
 
 $$
-\lim_{M\to\infty}\frac1M\sum_{n=1}^{M}R_n
-=
-\frac{C_0e^S}{-\log q}
+\lim_{M\to\infty}\frac1M\sum_{n=1}^{M}R_n=\frac{C_0e^S}{-\log q}
 $$
 
 The second moment and variance admit both spectral and real-space representations.
 
-These independent representations provide complementary analytical consistency checks.
+These provide complementary analytical consistency checks.
 
 ---
 
@@ -1784,13 +1697,13 @@ The limiting distribution of X is atom-free.
 Define the limiting distribution function by
 
 $$
-G(x)=\mathbb{P}(K(\Theta)\leq x)
+G(x)=P(K(\Theta)\leq x)
 $$
 
 Define the empirical distribution function by
 
 $$
-G_M(x)=\frac1M\sum_{n=1}^{M}1_{\{R_n\leq x\}}
+G_M(x)=\frac1M\sum_{n=1}^{M}\mathbf1_{\{R_n\leq x\}}
 $$
 
 Because the limiting distribution is atom-free, G is continuous.
@@ -1830,7 +1743,7 @@ $$
 The limiting phase mean is
 
 $$
-\mathbb{E}[X]=\frac{C_0e^S}{L}
+E[X]=\frac{C_0e^S}{L}
 $$
 
 Parseval's identity yields
@@ -1842,13 +1755,7 @@ $$
 Substitution of the exact Fourier coefficients gives
 
 $$
-\mathrm{Var}(X)
-=
-2C_0^2\sum_{j=1}^{\infty}
-\frac{
-\exp\left(2\sum_{n=1}^{\infty}c_n\cos(2\pi j\alpha n)\right)
-}
-{L^2+4\pi^2j^2}
+\mathrm{Var}(X)=2C_0^2\sum_{j=1}^{\infty}\frac{\exp\left(2\sum_{n=1}^{\infty}c_n\cos(2\pi j\alpha n)\right)}{L^2+4\pi^2j^2}
 $$
 
 Every summand is positive.
@@ -1886,27 +1793,19 @@ $$
 For a finite harmonic cutoff J, define
 
 $$
-V_{N,J}^{\pm}
-=
-2C_0^2\sum_{j=1}^{J}
-\frac{e^{2B_{j,N}\pm2E_N}}
-{L^2+4\pi^2j^2}
+V_{N,J}^{\pm}=2C_0^2\sum_{j=1}^{J}\frac{e^{2B_{j,N}\pm2E_N}}{L^2+4\pi^2j^2}
 $$
 
-The exact two-sided enclosure is
+The exact lower enclosure is
 
 $$
 V_{N,J}^{-}\leq\mathrm{Var}(X)
 $$
 
-and
+The exact upper enclosure is
 
 $$
-\mathrm{Var}(X)
-\leq
-V_{N,J}^{+}
-+
-\frac{C_0^2e^{2(S_N+E_N)}}{2\pi^2J}
+\mathrm{Var}(X)\leq V_{N,J}^{+}+\frac{C_0^2e^{2(S_N+E_N)}}{2\pi^2J}
 $$
 
 The inequalities are analytical.
@@ -1920,25 +1819,27 @@ A numerical certificate additionally requires outward-rounded evaluation of all 
 Define the base-kernel autocorrelation by
 
 $$
-F(d)=\int_0^1f(x)f(\{x+d\})\,dx
+F(t)=\int_0^1f(\theta)f(\theta+t)\,d\theta
 $$
+
+Here F denotes the autocorrelation kernel, rather than the original arithmetic map.
 
 For
 
 $$
-0\leq d\lt1
+0\leq t\lt1
 $$
 
 splitting the integral at the fractional-part wrap gives
 
 $$
-F(d)=\frac{C_0^2(q^d+q^{1-d})}{2(1-q)L}
+F(t)=\frac{C_0^2(q^t+q^{1-t})}{2(1-q)L}
 $$
 
 The kernel is symmetric on the circle:
 
 $$
-F(d)=F(1-d)
+F(t)=F(1-t)
 $$
 
 with periodic interpretation at the endpoints.
@@ -1958,17 +1859,13 @@ $$
 The second moment of the limiting phase law is
 
 $$
-\mathbb{E}[X^2]
-=
-\sum_{k,l\geq0}u_ku_lF(\{\alpha(k-l)\})
+E[X^2]=\sum_{k,l\geq0}u_ku_lF(\alpha(k-l))
 $$
 
 The variance is therefore
 
 $$
-\mathrm{Var}(X)
-=
-\mathbb{E}[X^2]-\frac{C_0^2U^2}{L^2}
+\mathrm{Var}(X)=E[X^2]-\frac{C_0^2U^2}{L^2}
 $$
 
 The double series converges absolutely.
@@ -1988,15 +1885,13 @@ $$
 The second-moment truncation error satisfies
 
 $$
-0\leq\mathbb{E}[X^2]-\mathbb{E}[K_N(\Theta)^2]
+0\leq E[X^2]-E[K_N(\Theta)^2]
 $$
 
 and
 
 $$
-\mathbb{E}[X^2]-\mathbb{E}[K_N(\Theta)^2]
-\leq
-\frac{C_0^2}{(1-q)^2}(2U_NT_N+T_N^2)
+E[X^2]-E[K_N(\Theta)^2]\leq\frac{C_0^2}{(1-q)^2}(2U_NT_N+T_N^2)
 $$
 
 Thus a certified tail bound also controls the finite real-space second-moment approximation.
@@ -2008,7 +1903,7 @@ Thus a certified tail bound also controls the finite real-space second-moment ap
 Define the stationary phase process
 
 $$
-X_t=K(\{\Theta+t\})
+X_t=K(\Theta+t)
 $$
 
 Its mean is independent of t.
@@ -2022,11 +1917,7 @@ $$
 The real-space covariance identity is
 
 $$
-C(t)
-=
-\sum_{k,l\geq0}u_ku_lF(\{t+\alpha(k-l)\})
--
-\frac{C_0^2U^2}{L^2}
+C(t)=\sum_{k,l\geq0}u_ku_lF(t+\alpha(k-l))-\frac{C_0^2U^2}{L^2}
 $$
 
 The spectral representation is
@@ -2066,14 +1957,13 @@ $$
 not all zero, the covariance quadratic form is
 
 $$
-\sum_{r,s=1}^{m}v_rv_sC(t_r-t_s)
+Q_v=\sum_{r,s=1}^{m}v_rv_sC(t_r-t_s)
 $$
 
 The spectral representation gives
 
 $$
-\sum_{j\neq0}|\widehat K(j)|^2
-\left|\sum_{r=1}^{m}v_re^{2\pi ijt_r}\right|^2
+Q_v=\sum_{j\neq0}|\widehat K(j)|^2\left|\sum_{r=1}^{m}v_re^{2\pi ijt_r}\right|^2
 $$
 
 Every nonzero-frequency spectral weight is positive.
@@ -2084,7 +1974,13 @@ The distinctness of the phases and the Vandermonde argument force every coeffici
 
 This is a contradiction.
 
-Therefore, the covariance matrix at distinct phases is strictly positive definite.
+Therefore,
+
+$$
+Q_v\gt0
+$$
+
+The covariance matrix at distinct phases is strictly positive definite.
 
 ---
 
@@ -2093,7 +1989,7 @@ Therefore, the covariance matrix at distinct phases is strictly positive definit
 The phase function has summable jumps of amplitudes
 
 $$
-d_k=C_0u_k
+J_k=C_0u_k
 $$
 
 The small-lag covariance behavior is determined by the sum of their squared amplitudes.
@@ -2101,22 +1997,13 @@ The small-lag covariance behavior is determined by the sum of their squared ampl
 The exact one-sided cusp identity is
 
 $$
-\lim_{t\downarrow0}\frac{C(0)-C(t)}{t}
-=
-\frac{C_0^2}{2}\sum_{k=0}^{\infty}u_k^2
+\lim_{t\downarrow0}\frac{C(0)-C(t)}{t}=\frac{C_0^2}{2}\sum_{k=0}^{\infty}u_k^2
 $$
 
 Equivalently,
 
 $$
-C(t)
-=
-C(0)
--
-\frac{C_0^2}{2}
-\left(\sum_{k=0}^{\infty}u_k^2\right)|t|
-+
-o(|t|)
+C(t)=C(0)-\frac{C_0^2}{2}\left(\sum_{k=0}^{\infty}u_k^2\right)|t|+o(|t|)
 $$
 
 The coefficient is strictly positive.
@@ -2144,15 +2031,12 @@ $$
 Retaining only these two nonnegative squared coefficients gives
 
 $$
-\lim_{t\downarrow0}\frac{C(0)-C(t)}{t}
-\geq
-\frac{C_0^2}{2}
-\left(1+\frac{4}{9\rho^2}\right)
+\lim_{t\downarrow0}\frac{C(0)-C(t)}{t}\geq\frac{C_0^2}{2}\left(1+\frac4{9\rho^2}\right)
 $$
 
 The right-hand side is strictly positive.
 
-The total variation depends on the sum of the jump amplitudes.
+Total variation depends on the sum of the jump amplitudes.
 
 The covariance cusp depends on the sum of their squares.
 
@@ -2165,17 +2049,13 @@ These are different structural invariants of the same phase function.
 The tilted geometric characteristic function satisfies
 
 $$
-|\phi(t)|
-=
-(1+4\sigma^2\sin^2(t/2))^{-1/2}
+|\phi(t)|=(1+4\sigma^2\sin^2(t/2))^{-1/2}
 $$
 
 Define
 
 $$
-C_{\mathrm{loc}}
-=
-\frac{\sqrt{\pi(1+4\sigma^2)}}{2\sqrt{2\sigma^2}}
+C_{\mathrm{loc}}=\frac{\sqrt{\pi(1+4\sigma^2)}}{2\sqrt{2\sigma^2}}
 $$
 
 Fourier inversion and a Gaussian integral yield the uniform estimate
@@ -2209,28 +2089,28 @@ $$
 Define
 
 $$
-S_M=\sum_{n=1}^{M}c_n
+S_N=\sum_{n=1}^{N}c_n
 $$
 
 The omitted tail satisfies
 
 $$
-0\leq S-S_M\leq E_M
+0\leq S-S_N\leq E_N
 $$
 
 where
 
 $$
-E_M=\frac{2C_{\mathrm{loc}}}{(1-q)\sqrt M}
+E_N=\frac{2C_{\mathrm{loc}}}{(1-q)\sqrt N}
 $$
 
 This follows from the integral comparison
 
 $$
-\sum_{n>M}n^{-3/2}\leq\frac2{\sqrt M}
+\sum_{n=N+1}^{\infty}n^{-3/2}\leq\frac2{\sqrt N}
 $$
 
-The explicit tail bound is one of the essential analytical components of the final numerical certificate.
+The explicit tail bound is an essential analytical component of the final numerical certificate.
 
 ---
 
@@ -2253,7 +2133,7 @@ $$
 Using the explicit Spitzer tail estimate gives
 
 $$
-W\leq C_0e^{S_M+E_M}
+W\leq C_0e^{S_N+E_N}
 $$
 
 This controls the complete phase range.
@@ -2267,13 +2147,13 @@ It is mathematically rigorous but can be numerically conservative because it ign
 Define the truncated phase function by
 
 $$
-K_N(\theta)=\sum_{k=0}^{N}u_kf(\{\theta-\alpha k\})
+K_N(\theta)=\sum_{k=0}^{N}u_kf(\theta-\alpha k)
 $$
 
 Define the coefficient tail by
 
 $$
-T_N=\sum_{k>N}u_k
+T_N=\sum_{k=N+1}^{\infty}u_k
 $$
 
 Then
@@ -2295,7 +2175,7 @@ The distinction between the uniform function-value error and the range error is 
 The normalized persistence observable satisfies
 
 $$
-R_n=K_N(\{\alpha n\})+(K-K_N)(\{\alpha n\})+o(1)
+R_n=K_N(\theta_n)+(K-K_N)(\theta_n)+o(1)
 $$
 
 Thus finite-phase approximation errors and asymptotic errors are mathematically separate.
@@ -2313,7 +2193,7 @@ $$
 and
 
 $$
-\beta_i=\{\alpha i\}
+\beta_i=\alpha i-m_i
 $$
 
 Then
@@ -2322,11 +2202,17 @@ $$
 \beta_i=\log_3\left(\frac{4^i}{3^{m_i}}\right)
 $$
 
-The ordering of two phases can be determined exactly:
+The ordering of two phases can be determined exactly.
+
+Specifically,
 
 $$
 \beta_i\lt\beta_j
-\iff
+$$
+
+if and only if
+
+$$
 4^i3^{m_j}\lt4^j3^{m_i}
 $$
 
@@ -2343,13 +2229,13 @@ The phases are pairwise distinct by unique prime factorization.
 For a finite truncation Kₙ, define the right-continuous jump values by
 
 $$
-V_i=K_N(\beta_i)
+R_i^{(N)}=K_N(\beta_i)
 $$
 
 The corresponding left limits are
 
 $$
-B_i=V_i-C_0u_i
+L_i^{(N)}=R_i^{(N)}-C_0u_i
 $$
 
 Between consecutive retained jump locations, the truncated phase function is strictly decreasing.
@@ -2357,19 +2243,19 @@ Between consecutive retained jump locations, the truncated phase function is str
 Consequently,
 
 $$
-\sup K_N=\max_{0\leq i\leq N}V_i
+\sup_\theta K_N(\theta)=\max_{0\leq i\leq N}R_i^{(N)}
 $$
 
 and
 
 $$
-\inf K_N=\min_{0\leq i\leq N}(V_i-C_0u_i)
+\inf_\theta K_N(\theta)=\min_{0\leq i\leq N}L_i^{(N)}
 $$
 
 Define the exact finite-phase range by
 
 $$
-\Delta_N=\max_iV_i-\min_i(V_i-C_0u_i)
+\Delta_N=\max_{0\leq i\leq N}R_i^{(N)}-\min_{0\leq i\leq N}L_i^{(N)}
 $$
 
 The infimum need not be attained at a right-continuous phase value.
@@ -2385,7 +2271,7 @@ A numerical phase grid could miss the extrema, whereas the finite-jump method ev
 The range inequality gives
 
 $$
-\max\{0,\Delta_N-C_0T_N\}\leq W
+\max(0,\Delta_N-C_0T_N)\leq W
 $$
 
 and
@@ -2406,7 +2292,7 @@ $$
 U_N=\sum_{k=0}^{N}u_k
 $$
 
-Combining the tail bound with the finite-jump range gives
+For an independently chosen endpoint-tail cutoff M,
 
 $$
 T_N\leq e^{S_M+E_M}-U_N
@@ -2485,9 +2371,13 @@ was an uncertified upper-bound evaluation.
 
 It is not an estimate of W and is not used as the final certified result.
 
-The accepted final numerical statement of Version 4 is:
+The final numerical statement of Version 4 is
 
-**Oscillation width strictly below 2.572, subject to the correctness of the reported interval implementation and analytical inequalities.**
+$$
+W\lt2.572
+$$
+
+subject to the correctness of the reported interval implementation and analytical inequalities.
 
 The final analytical lower bound is
 
@@ -2501,7 +2391,7 @@ $$
 
 The manuscript identifies the standalone certificate script as
 
-    v4_zenodo_certificate.py
+`v4_zenodo_certificate.py`
 
 The accompanying implementation uses only the Python standard library.
 
@@ -2527,9 +2417,9 @@ The reported successful terminal message is
 
 Use the actual deposited filename if the archive displays a different spacing or underscore convention.
 
-The canonical archive is
+Canonical archive:
 
-[Zenodo record 24079772](https://zenodo.org/records/24079772).
+[Zenodo record 24079772](https://zenodo.org/records/24079772)
 
 The release materials are described as including the certificate source, captured output, and a cryptographic hash manifest.
 
@@ -2680,7 +2570,6 @@ It does not reproduce the directed-decimal certificate for the oscillation width
         ]
 
         assert direct[:7] == expected
-
         assert endpoints[4] == Fraction(112, 243)
 
         for n in range(1, depth + 1):
@@ -2814,11 +2703,7 @@ $$
 10^{11}
 $$
 
-The previously reported admissible starting-value count was
-
-$$
-66{,}666{,}666{,}667
-$$
+The previously reported admissible starting-value count was 66,666,666,667.
 
 The principal inherited results are:
 
@@ -2836,11 +2721,13 @@ The principal inherited results are:
 | Hybrid minimum hypothetical reduced cycle period | 150,997 |
 | Hybrid minimum hypothetical total cycle valuation | 190,537 |
 
-These are Version 3 results.
+These are inherited Version 3 results.
 
 They are not presented as a newly executed exhaustive scan in Version 4.
 
 Version 4 investigates the asymptotic persistence of the associated iid valuation model.
+
+[Version 3 publication](https://doi.org/10.5281/zenodo.22964212)
 
 ---
 
@@ -2851,10 +2738,10 @@ The related scaled-family publication establishes exact algebraic conjugacy unde
 For every nonnegative integer r, define
 
 $$
-D_r=4^r\mathbb{N}^{+}
+D_r=4^r\mathbb Z_{>0}
 $$
 
-and
+and the scaling transformation
 
 $$
 S_r(n)=4^rn
@@ -2875,7 +2762,7 @@ $$
 Because
 
 $$
-\nu_3(4^ru)=\nu_3(u)
+\nu_3(4^rn)=\nu_3(n)
 $$
 
 the valuation words are preserved under scaling.
@@ -2897,21 +2784,21 @@ Related publication:
 | Property | V1 | V2 | V3 | V4 |
 |---|---|---|---|---|
 | Original arithmetic map | Yes | Yes | Yes | Related base |
-| Finite verification through 10⁹ | Reported | Inherited | Fresh | Inherited context |
-| Finite verification through 10¹¹ | No | Reported | Fresh | Inherited context |
+| Verification through 10⁹ | Reported | Inherited | Fresh | Context |
+| Verification through 10¹¹ | No | Reported | Fresh | Context |
 | Exact Haar-symbol dynamics | No | No | Proved | Starting model |
 | Density-one first descent | No | No | Proved | Related result |
 | Exact rational persistence | No | No | Established | Expanded |
 | Phase-modulated asymptotic | No | No | No | Proved |
-| Exact phase Fourier coefficients | No | No | No | Proved |
-| Exact phase jump structure | No | No | No | Proved |
+| Exact Fourier coefficients | No | No | No | Proved |
+| Exact phase jumps | No | No | No | Proved |
 | Exact total variation | No | No | No | Proved |
 | Atom-free phase distribution | No | No | No | Proved |
 | Exact spectral variance | No | No | No | Proved |
 | Exact shifted covariance | No | No | No | Proved |
 | Strict positive definiteness | No | No | No | Proved |
 | Exact covariance cusp | No | No | No | Proved |
-| Directed-decimal oscillation certificate | No | No | No | Reported |
+| Directed-decimal certificate | No | No | No | Reported |
 | Universal integer convergence | Open | Open | Open | Open |
 
 ---
@@ -2958,6 +2845,8 @@ Related publication:
 | Universal integer first descent | Open |
 | Universal integer convergence | Open |
 
+The analytical classifications describe the results established in the manuscript within the stated probabilistic model.
+
 ---
 
 ## 64. Open Mathematical Problems
@@ -2987,8 +2876,6 @@ The principal unresolved questions include:
 11. Can universal first descent for the original arithmetic map be proved?
 
 12. Can the unrestricted global convergence conjecture be resolved?
-
-These are open research directions rather than established conclusions.
 
 ---
 
@@ -3077,8 +2964,7 @@ The present research does not prove the classical Collatz conjecture.
         "exact_finite_jump_range": true
       },
       "oscillation_certificate": {
-        "analytic_lower_bound":
-          "1/sqrt(2*pi*alpha*(alpha-1))",
+        "analytic_lower_bound": "1/sqrt(2*pi*alpha*(alpha-1))",
         "analytic_lower_bound_approx": 0.6940174507,
         "certified_upper_threshold": 2.572,
         "upper_bound_is_strict": true,
@@ -3121,7 +3007,7 @@ Version 4 [NT]. Zenodo.
 
 Manuscript dated November 9, 2026.
 
-DOI: [10.5281/zenodo.24079772](https://doi.org/10.5281/zenodo.24079772).
+DOI: [10.5281/zenodo.24079772](https://doi.org/10.5281/zenodo.24079772)
 
 ### BibTeX
 
@@ -3136,19 +3022,16 @@ DOI: [10.5281/zenodo.24079772](https://doi.org/10.5281/zenodo.24079772).
       publisher = {Zenodo},
       version = {4},
       doi = {10.5281/zenodo.24079772},
-      url = {https://doi.org/10.5281/zenodo.24079772},
-      note = {Probabilistic continuation of the
-              ternary arithmetic research program
-              associated with OEIS A185023}
+      url = {https://doi.org/10.5281/zenodo.24079772}
     }
 
 ---
 
-## 68. Citation of Previous Versions and Related Research
+## 68. Citation of Previous Research Versions
 
 ### Version 1
 
-    @misc{Banazadeh2026Ternary4kBase,
+    @misc{Banazadeh2026Ternary4kV1,
       author = {Banazadeh, Farhad},
       title = {A Ternary {$(4k \pm 1)/3$}
                Collatz-Type Map:
@@ -3158,6 +3041,7 @@ DOI: [10.5281/zenodo.24079772](https://doi.org/10.5281/zenodo.24079772).
       year = {2026},
       month = aug,
       publisher = {Zenodo},
+      version = {1},
       doi = {10.5281/zenodo.22195652},
       url = {https://doi.org/10.5281/zenodo.22195652}
     }
@@ -3217,7 +3101,7 @@ DOI: [10.5281/zenodo.24079772](https://doi.org/10.5281/zenodo.24079772).
 
 Lagneau, Michel (2012).
 
-**OEIS Sequence A185023.**
+OEIS Sequence A185023.
 
 The On-Line Encyclopedia of Integer Sequences.
 
@@ -3225,7 +3109,7 @@ Original entry dated February 4, 2012.
 
 With subsequent contributions by Farhad Banazadeh and other contributors.
 
-[https://oeis.org/A185023](https://oeis.org/A185023)
+https://oeis.org/A185023
 
     @misc{Lagneau2012A185023,
       author = {Lagneau, Michel},
@@ -3246,7 +3130,7 @@ With subsequent contributions by Farhad Banazadeh and other contributors.
 
 OEIS Foundation Inc. (2026).
 
-**Deleted Sequences — September 2026.**
+Deleted Sequences — September 2026.
 
 Historical editorial record connecting A399797 with A185023.
 
@@ -3271,31 +3155,31 @@ Recorded by Alois P. Heinz on September 30, 2026, at 14:53 EDT.
 
 ### Classical Probability and Random-Walk Theory
 
-1. Feller, W. *An Introduction to Probability Theory and Its Applications*. Volume II, Chapter XII.
+1. Feller, W. An Introduction to Probability Theory and Its Applications. Volume II, Chapter XII.
 
-2. Doney, R. A. (1982). On the exact asymptotic behaviour of the distribution of ladder epochs. *Stochastic Processes and their Applications*, 12, 203–214.
+2. Doney, R. A. (1982). On the exact asymptotic behaviour of the distribution of ladder epochs. Stochastic Processes and their Applications, 12, 203–214.
 
-3. Doney, R. A. (1998). The Martin Boundary and Ratio Limit Theorems for Killed Random Walks. *Journal of the London Mathematical Society*, 58, 761–768.
+3. Doney, R. A. (1998). The Martin Boundary and Ratio Limit Theorems for Killed Random Walks. Journal of the London Mathematical Society, 58, 761–768.
 
-4. Doney, R. A., and Jones, E. (2012). Large deviation results for random walks conditioned to stay positive. *Electronic Communications in Probability*, 17, Article 38.
+4. Doney, R. A., and Jones, E. (2012). Large deviation results for random walks conditioned to stay positive. Electronic Communications in Probability, 17, Article 38.
 
-5. Spitzer, F. (1956). A combinatorial lemma and its application to probability theory. *Transactions of the American Mathematical Society*, 82, 323–339.
+5. Spitzer, F. (1956). A combinatorial lemma and its application to probability theory. Transactions of the American Mathematical Society, 82, 323–339.
 
-6. Sparre Andersen, E. (1953). On the fluctuations of sums of random variables. *Mathematica Scandinavica*, 1, 263–285.
+6. Sparre Andersen, E. (1953). On the fluctuations of sums of random variables. Mathematica Scandinavica, 1, 263–285.
 
-7. Janssen, A. J. E. M., and van Leeuwaarden, J. S. H. (2018). Spitzer's identity for discrete random walks. *Operations Research Letters*, 46, 168–172. [DOI: 10.1016/j.orl.2017.12.003](https://doi.org/10.1016/j.orl.2017.12.003).
+7. Janssen, A. J. E. M., and van Leeuwaarden, J. S. H. (2018). Spitzer's identity for discrete random walks. Operations Research Letters, 46, 168–172. [DOI](https://doi.org/10.1016/j.orl.2017.12.003).
 
 ### Ternary Arithmetic Research Program
 
-8. Banazadeh, F. (2026). *A Ternary (4k ± 1)/3 Collatz-Type Map: Definition, Heuristic Analysis, and Computational Verification up to 10⁹*. [DOI: 10.5281/zenodo.22195652](https://doi.org/10.5281/zenodo.22195652).
+8. Banazadeh, F. (2026). A Ternary (4k ± 1)/3 Collatz-Type Map: Definition, Heuristic Analysis, and Computational Verification up to 10⁹. [DOI](https://doi.org/10.5281/zenodo.22195652).
 
-9. Banazadeh, F. (2026). *Extended Computational Verification of the Ternary (4k ± 1)/3 Collatz-Type Map up to 10¹¹: A 128-Bit Exhaustive Certification*. [DOI: 10.5281/zenodo.22685074](https://doi.org/10.5281/zenodo.22685074).
+9. Banazadeh, F. (2026). Extended Computational Verification of the Ternary (4k ± 1)/3 Collatz-Type Map up to 10¹¹: A 128-Bit Exhaustive Certification. [DOI](https://doi.org/10.5281/zenodo.22685074).
 
-10. Banazadeh, F. (2026). *A Ternary (4k ± 1)/3 Collatz-Type Map: Exact 3-Adic Symbolic Dynamics, Density-One First Descent, Cycle Constraints, and an Audited Exhaustive Certification through 10¹¹*. [DOI: 10.5281/zenodo.22964212](https://doi.org/10.5281/zenodo.22964212).
+10. Banazadeh, F. (2026). A Ternary (4k ± 1)/3 Collatz-Type Map: Exact 3-Adic Symbolic Dynamics, Density-One First Descent, Cycle Constraints, and an Audited Exhaustive Certification through 10¹¹. [DOI](https://doi.org/10.5281/zenodo.22964212).
 
-11. Banazadeh, F. (2026). *Phase-Modulated Strict Barrier Asymptotics for the (4k ± 1)/3 Domain: An IID Geometric Valuation Model*. [DOI: 10.5281/zenodo.24079772](https://doi.org/10.5281/zenodo.24079772).
+11. Banazadeh, F. (2026). Phase-Modulated Strict Barrier Asymptotics for the (4k ± 1)/3 Domain: An IID Geometric Valuation Model. [DOI](https://doi.org/10.5281/zenodo.24079772).
 
-12. Banazadeh, F. (2026). *A Ternary (4k ± 1)/3 Collatz-Type Map and Its (4n ± 4ʳ)/3 Scaled Family*. [DOI: 10.5281/zenodo.22228200](https://doi.org/10.5281/zenodo.22228200).
+12. Banazadeh, F. (2026). A Ternary (4k ± 1)/3 Collatz-Type Map and Its (4n ± 4ʳ)/3 Scaled Family. [DOI](https://doi.org/10.5281/zenodo.22228200).
 
 ### OEIS Historical Sources
 
@@ -3303,7 +3187,7 @@ Recorded by Alois P. Heinz on September 30, 2026, at 14:53 EDT.
 
 14. OEIS Foundation Inc. (2026). [Deleted Sequences — September 2026](https://oeis.org/wiki/Deleted_sequences#September_2026).
 
-The classical bibliographic details follow the references supplied in the manuscript.
+The classical bibliographic details follow the supplied research documentation.
 
 Independent verification of complete bibliographic metadata and literature-priority claims remains a separate scholarly task.
 
@@ -3352,12 +3236,12 @@ Independent Mathematical Researcher
 - OEIS profile: [Farhad Banazadeh](https://oeis.org/wiki/User:Farhad_Banazadeh)
 - Associated OEIS sequence: [A185023](https://oeis.org/A185023)
 - Former independent submission: A399797
-- Version 1: [Zenodo 22195652](https://zenodo.org/records/22195652)
-- Version 2: [Zenodo 22685074](https://zenodo.org/records/22685074)
-- Version 3: [Zenodo 22964212](https://zenodo.org/records/22964212)
-- Version 4: [Zenodo 24079772](https://zenodo.org/records/24079772)
-- Related scaled family: [Zenodo 22228200](https://zenodo.org/records/22228200)
-- DataCite Commons: [Research publications and DOI records](https://commons.datacite.org/orcid.org/0009-0004-7023-0298)
+- Version 1: [Zenodo 22195652](https://doi.org/10.5281/zenodo.22195652)
+- Version 2: [Zenodo 22685074](https://doi.org/10.5281/zenodo.22685074)
+- Version 3: [Zenodo 22964212](https://doi.org/10.5281/zenodo.22964212)
+- Version 4: [Zenodo 24079772](https://doi.org/10.5281/zenodo.24079772)
+- Related scaled family: [Zenodo 22228200](https://doi.org/10.5281/zenodo.22228200)
+- DataCite Commons: [Research publications and DOI records](https://commons.datacite.org/)
 
 ---
 
@@ -3374,13 +3258,25 @@ Version 4 establishes a phase-sensitive asymptotic theory for the strict persist
 The exact asymptotic is
 
 $$
-h_n=\rho^n n^{-3/2}(K(\{\alpha n\})+o(1))
+h_n=\rho^n n^{-3/2}(K(\theta_n)+o(1))
 $$
 
 The periodic coefficient is
 
 $$
-K(\theta)=\frac{C_0}{1-q}\sum_{k=0}^{\infty}u_kq^{\{\theta-\alpha k\}}
+K(\theta)=\sum_{k=0}^{\infty}u_kf(\theta-\alpha k)
+$$
+
+where
+
+$$
+f(\theta)=\frac{C_0q^{\theta-\lfloor\theta\rfloor}}{1-q}
+$$
+
+and
+
+$$
+C_0=\frac1{\sqrt{2\pi\alpha(\alpha-1)}}
 $$
 
 The phase coefficient is positive, bounded, and nonconstant.
@@ -3388,13 +3284,13 @@ The phase coefficient is positive, bounded, and nonconstant.
 Its exact jump amplitudes are
 
 $$
-C_0u_k
+J_k=C_0u_k
 $$
 
 Its exact total variation is
 
 $$
-2C_0e^S
+\mathrm{Var}_{\mathbb T}(K)=2C_0e^S
 $$
 
 Its limiting phase distribution is atom-free.
@@ -3403,7 +3299,11 @@ Its spectral variance and shifted covariance admit exact representations.
 
 The covariance kernel is strictly positive definite at distinct phases.
 
-The covariance has an exact local cusp determined by the squared jump amplitudes.
+The covariance has an exact local cusp determined by the squared jump amplitudes:
+
+$$
+\lim_{t\downarrow0}\frac{C(0)-C(t)}{t}=\frac{C_0^2}{2}\sum_{k=0}^{\infty}u_k^2
+$$
 
 The final oscillation bounds are
 
@@ -3425,20 +3325,15 @@ Universal first descent and unrestricted global integer convergence remain open.
 
 ---
 
-**Version 1 DOI:** [10.5281/zenodo.22195652](https://doi.org/10.5281/zenodo.22195652)
+### Research Publications
 
-**Version 2 DOI:** [10.5281/zenodo.22685074](https://doi.org/10.5281/zenodo.22685074)
-
-**Version 3 DOI:** [10.5281/zenodo.22964212](https://doi.org/10.5281/zenodo.22964212)
-
-**Version 4 DOI:** [10.5281/zenodo.24079772](https://doi.org/10.5281/zenodo.24079772)
-
-**Related scaled family:** [10.5281/zenodo.22228200](https://doi.org/10.5281/zenodo.22228200)
-
-**Associated base OEIS sequence:** [A185023](https://oeis.org/A185023)
+- [Version 1 — DOI 10.5281/zenodo.22195652](https://doi.org/10.5281/zenodo.22195652)
+- [Version 2 — DOI 10.5281/zenodo.22685074](https://doi.org/10.5281/zenodo.22685074)
+- [Version 3 — DOI 10.5281/zenodo.22964212](https://doi.org/10.5281/zenodo.22964212)
+- [Version 4 — DOI 10.5281/zenodo.24079772](https://doi.org/10.5281/zenodo.24079772)
+- [Related scaled family — DOI 10.5281/zenodo.22228200](https://doi.org/10.5281/zenodo.22228200)
+- [Associated base OEIS sequence A185023](https://oeis.org/A185023)
 
 ---
 
-**OEIS A185023 • Independent rediscovery by Farhad Banazadeh • Former submission A399797 • IID geometric valuation model • Phase-modulated strict barrier asymptotics • Nonconstant periodic coefficient • Exact phase jumps • Atom-free limiting distribution • Exact covariance cusp • Reproducible directed-decimal oscillation certificate • Global integer convergence open**
-
----
+**OEIS A185023 | Independent rediscovery by Farhad Banazadeh | Former submission A399797 | IID geometric valuation model | Phase-modulated strict barrier asymptotics | Nonconstant periodic coefficient | Exact phase jumps | Atom-free limiting distribution | Exact covariance cusp | Reproducible directed-decimal oscillation certificate | Global integer convergence open**
