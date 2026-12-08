@@ -1187,7 +1187,7 @@ according to the selected affine branch.
 Then the exact identity is
 
 $$
-\log\left(\frac{x_L}{x_0}\right)=B\log 4-L\log 3+\sum_{j\in I}\log\left(1+\frac{\varepsilon_j}{4x_j}\right)
+\log\left(\frac{x_L}{x_0}\right)=\sum_{j=0}^{L-1}\log\left(\frac{x_{j+1}}{x_j}\right)
 $$
 
 The final summation accounts for the additive corrections.
