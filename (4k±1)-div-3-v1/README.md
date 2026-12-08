@@ -1186,9 +1186,11 @@ according to the selected affine branch.
 
 Then the exact identity is
 
-$$
-\log\left(\frac{x_L}{x_0}\right)=\sum_{j=0}^{L-1}\log\left(\frac{x_{j+1}}{x_j}\right)
-$$
+```math
+\log\left(\frac{x_L}{x_0}\right)
+=
+\sum_{j=0}^{L-1}\log\left(\frac{x_{j+1}}{x_j}\right)
+```
 
 The final summation accounts for the additive corrections.
 
