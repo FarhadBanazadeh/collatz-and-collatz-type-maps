@@ -1166,11 +1166,7 @@ $$
 
 For every finite orbit segment of length L,
 
-$$
-\log\left(\frac{x_L}{x_0}\right)
-=
-\sum_{j=0}^{L-1}\log\left(\frac{x_{j+1}}{x_j}\right)
-$$
+**log(xₗ / x₀) = ∑ⱼ₌₀ᴸ⁻¹ log(xⱼ₊₁ / xⱼ)**
 
 Let B denote the number of affine steps in this segment.
 
