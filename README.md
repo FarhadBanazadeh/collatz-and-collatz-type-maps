@@ -1583,7 +1583,7 @@ Researchers interested in discussing the mathematical constructions, reproducing
 | GitHub profile | [FarhadBanazadeh](https://github.com/FarhadBanazadeh) |
 | Main research repository | [Sequence Computations](https://github.com/FarhadBanazadeh/sequence-computations) |
 | Zenodo research publications | [Publication search](https://zenodo.org/search?q=Farhad%20Banazadeh) |
-[![OEIS](https://img.shields.io/badge/OEIS-Farhad_Banazadeh-005BBB)](https://oeis.org/search?q=farhad+banazadeh&language=english&go=Search)
+| OEIS Contributions | [Farhad Banazadeh — Integer Sequences](https://oeis.org/search?q=farhad+banazadeh&language=english&go=Search) |
 | Email | [fn.bana@hotmail.com](mailto:fn.bana@hotmail.com) |
 
 ### Scientific Archives
@@ -1591,7 +1591,7 @@ Researchers interested in discussing the mathematical constructions, reproducing
 [![ORCID](https://img.shields.io/badge/ORCID-Researcher_Profile-A6CE39?logo=orcid)](https://orcid.org/0009-0004-7023-0298)
 [![Zenodo](https://img.shields.io/badge/Zenodo-Research_Publications-1682D4?logo=zenodo)](https://zenodo.org/search?q=Farhad%20Banazadeh)
 [![GitHub](https://img.shields.io/badge/GitHub-Research_Repository-181717?logo=github)](https://github.com/FarhadBanazadeh/sequence-computations)
-| OEIS Contributions | [Farhad Banazadeh — Integer Sequences](https://oeis.org/search?q=farhad+banazadeh&language=english&go=Search) |
+[![OEIS](https://img.shields.io/badge/OEIS-Farhad_Banazadeh-005BBB)](https://oeis.org/search?q=farhad+banazadeh&language=english&go=Search)
 [![Email](https://img.shields.io/badge/Email-Scientific_Contact-red)](mailto:fn.bana@hotmail.com)
 
 ---
