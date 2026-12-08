@@ -1,5 +1,5 @@
 
-# Extended Computational Verification of the Ternary (4k ± 1)/3 Collatz-Type Map up to 10¹¹
+# Extended Computational Verification of the Ternary (4k±1)/3 Collatz-Type Map up to 10¹¹
 
 ## A 128-Bit Exhaustive Certification
 
