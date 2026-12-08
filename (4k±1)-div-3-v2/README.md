@@ -1200,9 +1200,7 @@ $$
 
 Thus,
 
-$$
-\boxed{\mathrm{Certification\ rate}=100\%}
-$$
+**Certification rate = 100%**
 
 Every tested starting value entered the previously verified base interval.
 
