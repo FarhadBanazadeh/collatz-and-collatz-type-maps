@@ -42,7 +42,6 @@
 | Article DOI | [10.5281/zenodo.22685074](https://doi.org/10.5281/zenodo.22685074) |
 | Zenodo record | [22685074](https://zenodo.org/records/22685074) |
 | Previous base-map publication | [10.5281/zenodo.22195652](https://doi.org/10.5281/zenodo.22195652) |
-| Related base publication record | [10.5281/zenodo.22195651](https://doi.org/10.5281/zenodo.22195651) |
 | Related scaled-family article | [10.5281/zenodo.22228200](https://doi.org/10.5281/zenodo.22228200) |
 | Associated OEIS sequence | [A185023](https://oeis.org/A185023) |
 | Original OEIS author | Michel Lagneau |
@@ -879,7 +878,6 @@ These results provide the verified base interval used in the present extension.
 
 Associated Zenodo records:
 
-- [10.5281/zenodo.22195651](https://doi.org/10.5281/zenodo.22195651)
 - [10.5281/zenodo.22195652](https://doi.org/10.5281/zenodo.22195652)
 
 ---
@@ -3415,23 +3413,21 @@ Recorded by Alois P. Heinz on September 30, 2026, at 14:53 EDT.
 
 2. Banazadeh, F. (2026). *A Ternary (4k ± 1)/3 Collatz-Type Map: Definition, Heuristic Analysis, and Computational Verification up to 10⁹*. Zenodo. [DOI: 10.5281/zenodo.22195652](https://doi.org/10.5281/zenodo.22195652).
 
-3. Banazadeh, F. (2026). Original base-map research, associated Zenodo record. [DOI: 10.5281/zenodo.22195651](https://doi.org/10.5281/zenodo.22195651).
+3. Banazadeh, F. (2026). *A Ternary (4k ± 1)/3 Collatz-Type Map and Its (4n ± 4ʳ)/3 Scaled Family*. Zenodo. [DOI: 10.5281/zenodo.22228200](https://doi.org/10.5281/zenodo.22228200).
 
-4. Banazadeh, F. (2026). *A Ternary (4k ± 1)/3 Collatz-Type Map and Its (4n ± 4ʳ)/3 Scaled Family*. Zenodo. [DOI: 10.5281/zenodo.22228200](https://doi.org/10.5281/zenodo.22228200).
+4. Lagneau, M. (2012). *OEIS Sequence A185023*. The On-Line Encyclopedia of Integer Sequences. [A185023](https://oeis.org/A185023).
 
-5. Lagneau, M. (2012). *OEIS Sequence A185023*. The On-Line Encyclopedia of Integer Sequences. [A185023](https://oeis.org/A185023).
+5. OEIS Foundation Inc. (2026). *Deleted Sequences — September 2026*. [Official editorial register](https://oeis.org/wiki/Deleted_sequences#September_2026).
 
-6. OEIS Foundation Inc. (2026). *Deleted Sequences — September 2026*. [Official editorial register](https://oeis.org/wiki/Deleted_sequences#September_2026).
+6. Lagarias, J. C. (1985). The 3x + 1 problem and its generalizations. *The American Mathematical Monthly*, 92(1), 3–23. [DOI: 10.2307/2322189](https://doi.org/10.2307/2322189).
 
-7. Lagarias, J. C. (1985). The 3x + 1 problem and its generalizations. *The American Mathematical Monthly*, 92(1), 3–23. [DOI: 10.2307/2322189](https://doi.org/10.2307/2322189).
+7. Banazadeh, F. (2026). *Ternary (4k ± 1)/3 Collatz-Type Map: Supplementary Computational Archive*. Computational materials accompanying the original research article.
 
-8. Banazadeh, F. (2026). *Ternary (4k ± 1)/3 Collatz-Type Map: Supplementary Computational Archive*. Computational materials accompanying the original research article.
+8. The On-Line Encyclopedia of Integer Sequences. [A006369](https://oeis.org/A006369).
 
-9. The On-Line Encyclopedia of Integer Sequences. [A006369](https://oeis.org/A006369).
+9. The On-Line Encyclopedia of Integer Sequences. [A006577](https://oeis.org/A006577).
 
-10. The On-Line Encyclopedia of Integer Sequences. [A006577](https://oeis.org/A006577).
-
-11. The On-Line Encyclopedia of Integer Sequences. [A006666](https://oeis.org/A006666).
+10. The On-Line Encyclopedia of Integer Sequences. [A006666](https://oeis.org/A006666).
 
 ---
 
